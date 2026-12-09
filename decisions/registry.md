@@ -26,6 +26,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-08-principles-are-defined-once-and-named-by-what-rests-on-them` | Principles are defined once, in principles modules, and named by every standard and Decision that rests on them |
 | `decision:2026-12-08-aws-is-registered-as-an-ecosystem` | The technology domain's sub-classification is the ecosystem, and AWS is registered as one |
 | `decision:2026-12-09-a-principle-set-aside-is-named-in-the-kernels-principles-set-aside` | A principle set aside is named in the kernel's principles_set_aside |
+| `decision:2026-12-09-a-cross-over-part-is-keyed-to-a-facet` | A cross-over part is keyed to the facet under which its rule applies, never to a slot or a particular standard |
 
 ## In the `use-case` Module
 

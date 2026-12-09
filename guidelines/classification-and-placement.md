@@ -11,6 +11,7 @@ governed_by:
   - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order"}
   - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification"}
   - {record_kind: decision, record_uuid: fe474dff-66f6-48c4-a6ba-d0650e8f0368, record_title: "The technology domain's sub-classification is the ecosystem, and AWS is registered as one"}
+  - {record_kind: decision, record_uuid: 16c8c02c-be28-41e0-b6f3-a1d698cc7adf, record_title: "A cross-over part is keyed to the facet under which its rule applies, never to a slot or a particular standard"}
 ---
 
 # Classification and Placement
@@ -42,7 +43,7 @@ How a standard is classified, how a domain or another classification value is ad
 A rule between two standards is placed by the first line that fits:
 
 1. it lives in the one that requires the other;
-2. if neither requires the other, it lives with the standard whose units it restricts, in a conditional part keyed to the facet under which the rule applies, never to a particular standard; a module the part cites is named in its `cites_modules` (`decision:2026-12-08-aws-is-registered-as-an-ecosystem`);
+2. if neither requires the other, it lives with the standard whose units it restricts, in a conditional part keyed to the facet instance under which the rule applies, never to a particular standard; a module the part cites is named in its `cites_modules` (`decision:2026-12-09-a-cross-over-part-is-keyed-to-a-facet`);
 3. if that standard's publisher will not carry it, an integration standard that requires both holds it.
 
 A conditional part may only add a restriction, never loosen the main text.
