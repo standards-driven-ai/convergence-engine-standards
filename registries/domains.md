@@ -14,4 +14,4 @@ Each domain is a line of work whose practice a standard governs: an occupation o
 
 | Domain | Sub-classification | Its values | Definition | Membership test |
 | --- | --- | --- | --- | --- |
-| `technology` | `stack` | `registry:stacks` | The practice of designing, building, testing and operating software, together with the hardware, networks and data work it runs on | Would only people who design, build, test or operate software, hardware, networks or data systems select this standard? |
+| `technology` | `ecosystem` | `registry:ecosystems` | The practice of designing, building, testing and operating software, together with the hardware, networks and data work it runs on | Would only people who design, build, test or operate software, hardware, networks or data systems select this standard? |

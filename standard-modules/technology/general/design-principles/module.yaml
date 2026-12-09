@@ -1,6 +1,6 @@
 # The technology domain's principles module (the kernel's artifact-types/registry.md § Module
 # Manifest). It holds the principles
-# of software design and building, one principle record each under principles/. It is tied to no single stack, so it
+# of software design and building, one principle record each under principles/. It is tied to no single ecosystem, so it
 # sits in technology/general/, and it requires only the broader principles module. Its version is carried only by the
 # release tag design-principles-{MAJOR.MINOR.PATCH}.
 module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d

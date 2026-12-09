@@ -1,0 +1,25 @@
+# A standard module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest): how DynamoDB
+# item schemas are designed, specified and keyed, with the catalogue of sort-key shapes a schema chooses from. Every
+# rule here depends on DynamoDB's limits and operations, so the module is tied to the `aws` ecosystem alone and sits in
+# technology/aws/. It requires the principles modules, whose principles its rules realize, and naming-rules. Its
+# version is carried only by the release tag dynamodb-item-design-{MAJOR.MINOR.PATCH}. Selecting it puts the
+# datastore-dynamodb facet in force; its paging rules are conditional parts for the paging-style facets.
+module_uuid: 4669bde4-091b-4277-b7d6-9fc5b966d56e
+module_slug: dynamodb-item-design
+module_name: "DynamoDB item design"
+module_purpose: "How DynamoDB item schemas are designed, specified and keyed, and the catalogue of sort-key shapes they choose from."
+standing: draft
+classifications:
+  domain: [technology]
+  ecosystem: [aws]
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
+  - {module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d, module_slug: design-principles}
+  - {module_uuid: 7aba3f24-bb93-40ee-a853-e4f26a9a798a, module_slug: naming-rules}
+  - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
+asserts_facets: [datastore-dynamodb]
+conditional_parts:
+  - facet_slug: paging-style-cursor
+  - facet_slug: paging-style-limit-offset
+    cites_modules:
+      - {module_uuid: 1add3ad3-c0d7-474b-b21d-d00a2aa24dba, module_slug: http-apis}
