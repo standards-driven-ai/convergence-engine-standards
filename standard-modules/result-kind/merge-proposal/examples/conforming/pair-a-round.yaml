@@ -1,0 +1,10 @@
+# A conforming merge-proposal result for design work (definition.md § Examples). Fictional: nothing here names a real
+# repository, design, commit or address.
+repository: {clone: "https://git.example.org/team/example-app.git", workspace_reference: example-app}
+proposal: {id: "12", address: "https://git.example.org/team/example-app/pulls/12"}
+head: {branch: feature/pairings, commit: 3f9c2a1e5b7d4c6a8e0f1b2c3d4e5f6a7b8c9d0e}
+base: {branch: main, commit: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b}
+implements: {design_uuid: 1b4e28ba-2fa1-4d3b-8a5f-6c2d9e0f7a31, fulfils: [pair-a-round, record-a-result]}
+checked_against: {kernel: 9ee3324761b3ba2c1aac9cb47848f4238f87ff20, standards: [{module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, module_slug: http-apis, version: 1.0.0}]}
+checks: [{check: tests, outcome: passed}, {check: types, outcome: passed}, {check: lint, outcome: passed}]
+state: {status: open}

@@ -4,7 +4,7 @@ principle_slug: vocabularies-are-closed-registered-sets
 title: "Vocabularies Are Closed, Registered Sets"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Vocabularies Are Closed, Registered Sets

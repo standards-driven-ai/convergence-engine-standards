@@ -4,7 +4,7 @@ principle_slug: vendor-independence
 title: "Vendor Independence"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Vendor Independence

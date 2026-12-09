@@ -3,7 +3,7 @@ registry_uuid: a533b590-555d-4193-bf3c-ec4fd6c8e1c3
 registry_slug: registries
 title: "Registry of Classification Registries"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Registry of Classification Registries
@@ -13,4 +13,4 @@ The vocabularies this repository registers for classifying its modules. A module
 | Registry | Title |
 | --- | --- |
 | `registry:domains` | Domains |
-| `registry:stacks` | Stacks |
+| `registry:ecosystems` | Ecosystems |

@@ -4,7 +4,7 @@ principle_slug: single-responsibility-first
 title: "Single Responsibility First"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Single Responsibility First

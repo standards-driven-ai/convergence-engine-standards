@@ -3,23 +3,24 @@ guideline_uuid: 68f77940-6f5f-4e6d-ac84-94eafd734aca
 guideline_slug: classification-and-placement
 title: "Classification and Placement"
 record_schema_version: 1
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 694a8579-c14a-4d9c-89f2-7d1aca6b1f85, record_title: "Build for Confirmed Needs"}
 related_records:
   - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order"}
   - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification"}
+  - {record_kind: decision, record_uuid: fe474dff-66f6-48c4-a6ba-d0650e8f0368, record_title: "The technology domain's sub-classification is the ecosystem, and AWS is registered as one"}
 ---
 
 # Classification and Placement
 
-How a standard is classified, how a domain or another classification value is admitted, where a rule between two standards lives, and which directory under `standard-modules/` a module sits in. Read it before classifying, placing or moving a module, or registering a value. The values themselves: `registry:domains`, `registry:stacks`.
+How a standard is classified, how a domain or another classification value is admitted, where a rule between two standards lives, and which directory under `standard-modules/` a module sits in. Read it before classifying, placing or moving a module, or registering a value. The values themselves: `registry:domains`, `registry:ecosystems`.
 
 ## Classification Types
 
 - Standards are classified by named types, each with a predefined list of values; a standard may carry several values. The list of types lives in the kernel; the values live in this repository's `registries/`.
-- The first types are `slot` (which job the standard fills; two standards in a slot that takes one is a conflict a program can find), `domain` (the line of work whose practice the standard governs) and each domain's own sub-classification; the first domain's is `stack` (§ Domains).
+- The first types are `slot` (which job the standard fills; two standards in a slot that takes one is a conflict a program can find), `domain` (the line of work whose practice the standard governs) and each domain's own sub-classification; the first domain's is `ecosystem` (§ Domains).
 - The form of what is delivered (writing, pictures, video, a site, an app) is a type of its own, open to every domain, and places nothing.
 - Another publisher's own values carry that publisher's prefix.
 - A type is added only when it answers a real question from a closed list.
@@ -34,14 +35,14 @@ How a standard is classified, how a domain or another classification value is ad
 
 - **The list of domains is closed, and it grows one domain at a time.** A domain is admitted only by a Decision at this repository's root, which gives its definition and membership test after comparing them with every existing domain: is there a standard rightly given both on the same grounds? The admitting Decision also names the domain's sub-classification and its registry.
 - **Before a second domain directory is created,** one more blind sort is run with the membership test as now worded, with an arm that places two-domain standards by a fixed order, so the test and the placement rule are checked before they decide a second directory (`backlog:third-blind-sort-of-domains`).
-- The values live in `registries/domains.md` and `registries/stacks.md`; each sub-value is a registered name, never a spelling chosen per module.
+- The values live in `registries/domains.md` and `registries/ecosystems.md`; each sub-value is a registered name, never a spelling chosen per module.
 
 ## Cross-Over Rules
 
 A rule between two standards is placed by the first line that fits:
 
 1. it lives in the one that requires the other;
-2. if neither requires the other, it lives with the standard whose units it restricts, in a separate part that loads only when the other slot is filled, its condition naming a slot, never a particular standard;
+2. if neither requires the other, it lives with the standard whose units it restricts, in a conditional part keyed to the facet under which the rule applies, never to a particular standard; a module the part cites is named in its `cites_modules` (`decision:2026-12-08-aws-is-registered-as-an-ecosystem`);
 3. if that standard's publisher will not carry it, an integration standard that requires both holds it.
 
 A conditional part may only add a restriction, never loosen the main text.

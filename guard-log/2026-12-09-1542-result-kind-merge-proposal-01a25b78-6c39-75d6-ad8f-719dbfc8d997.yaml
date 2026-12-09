@@ -1,0 +1,27 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b78-6c39-75d6-ad8f-719dbfc8d997
+ran_at: 2026-12-09T15:42:00Z
+branch: result-kind/merge-proposal
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: ruling-conformance, class: violation, note: "content exemptions for the result-kind examples and template had no reason; reason added"}
+  - {by: reference-semantics, class: violation, note: "semver credited to the kernel as kept for public releases; the kernel's Decision says interfaces and packages"}
+  - {by: decision-retrospective, class: violation, note: "departing from the implementation engine's design-version ruling left no follow-up; a consequence names its revision in that engine"}

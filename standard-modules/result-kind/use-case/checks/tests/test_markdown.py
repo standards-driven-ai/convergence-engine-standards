@@ -27,14 +27,19 @@ def test_split_front_matter_refuses_a_file_without_a_header(text: str) -> None:
 
 def test_read_header_reads_identity_confirmation_and_supersession() -> None:
     header = read_header(
-        "use_case_uuid: u2\nuse_case_slug: s-v2\nratified: {member_uuid: m}\n"
+        "use_case_uuid: u2\nuse_case_slug: s-replacing\nratified: {member_uuid: m}\n"
         'supersedes:\n  - {record_kind: use_case, record_uuid: u1, record_title: "T"}\n  - not a reference\n'
     )
 
-    assert (header.use_case_uuid, header.use_case_slug, header.is_confirmed, header.superseded_uuids) == ("u2", "s-v2", True, ("u1",))
+    assert (header.use_case_uuid, header.use_case_slug, header.is_confirmed, header.superseded_uuids) == (
+        "u2",
+        "s-replacing",
+        True,
+        ("u1",),
+    )
 
 
-def test_read_header_of_a_draft_first_version() -> None:
+def test_read_header_of_a_draft_that_supersedes_none() -> None:
     header = read_header("use_case_uuid: 7\ntitle: T\n")
 
     assert (header.use_case_uuid, header.use_case_slug, header.is_confirmed, header.superseded_uuids) == (None, None, False, ())

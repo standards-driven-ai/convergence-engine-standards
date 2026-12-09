@@ -4,7 +4,7 @@ principle_slug: follow-the-precedent-or-explain-the-deviation
 title: "Follow the Precedent or Explain the Deviation"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Follow the Precedent or Explain the Deviation

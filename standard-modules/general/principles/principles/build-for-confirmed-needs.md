@@ -4,7 +4,7 @@ principle_slug: build-for-confirmed-needs
 title: "Build for Confirmed Needs"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Build for Confirmed Needs

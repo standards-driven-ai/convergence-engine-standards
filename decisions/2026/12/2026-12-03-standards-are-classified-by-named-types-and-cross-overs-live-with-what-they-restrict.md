@@ -167,7 +167,7 @@ Top directories by kind of record (principles, rules, guidelines, decisions, reg
 
 ## Consequences
 
-- The kernel gains the list of classification types and the manifest's `classifications` (`domain` and the domain's sub-classification); this repository holds the values in `registries/domains.md`, `registries/stacks.md` and, once a slot is registered here, `registries/slots.md`.
+- The kernel gains the list of classification types and the manifest's `classifications` (`domain` and the domain's sub-classification); this repository holds the values in `registries/domains.md`, `registries/ecosystems.md` and, once a slot is registered here, `registries/slots.md`.
 - Modules move into the tree with `git mv`: `use-case` to `result-kind/use-case/`; the naming rules and the general principles stay in `general/`; the software design principles go to `technology/general/`.
 - Tools find modules by walking for `module.yaml`, never by depth.
 

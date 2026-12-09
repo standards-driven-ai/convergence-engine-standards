@@ -1,0 +1,31 @@
+# A merge-proposal result (definition.md § The Result). Template guidance, never kept in a result: delete every line
+# starting `#`, keep exactly one form of `implements`, and replace each {…}.
+repository:
+  clone: "{the repository's clone address}"
+  # workspace_reference: {the workspace's name for the repository, only where the workspace lists it}
+proposal:
+  id: "{the host's identifier for the proposal, as text}"
+  address: "{the proposal's web address}"
+head:
+  branch: {the head branch}
+  commit: {the one head commit this result describes, as a full commit hash}
+base:
+  branch: {the base branch it would merge into}
+  commit: {the base commit it was checked against, as a full commit hash}
+# For design work:
+implements:
+  design_uuid: {the ratified technical design's UUID}
+  fulfils: [{each use case or responsibility of the design it fulfils, by id}]
+# For upkeep, instead:
+# implements:
+#   standard: {module_uuid: {the standard module's UUID}, module_slug: {its slug}, version: {its version, MAJOR.MINOR.PATCH}}
+#   scope: "{what it changes, in one line}"
+checked_against:
+  kernel: {the kernel's full commit}
+  standards:
+    - {module_uuid: {each standard module's UUID}, module_slug: {its slug}, version: {its version, MAJOR.MINOR.PATCH}}
+checks:
+  - {check: {a check run on the head commit}, outcome: {passed or failed}}
+state:
+  status: {draft, open, merged or closed}
+  # merge_commit: {the merge commit, as a full commit hash, only when status is merged}

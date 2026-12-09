@@ -8,7 +8,7 @@ exclude-newer = "2026-11-11T00:00:00Z"
 [[package]]
 name = "convergence-engine-kernel"
 version = "0.1.0"
-source = { git = "https://github.com/standards-driven-ai/convergence-engine-kernel.git?rev=9ee3324761b3ba2c1aac9cb47848f4238f87ff20#9ee3324761b3ba2c1aac9cb47848f4238f87ff20" }
+source = { git = "https://github.com/standards-driven-ai/convergence-engine-kernel.git?rev=7a7156c74154d8573f1208eff86e581b6481bad4#7a7156c74154d8573f1208eff86e581b6481bad4" }
 dependencies = [
     { name = "pyyaml" },
 ]
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "convergence-engine-kernel", git = "https://github.com/standards-driven-ai/convergence-engine-kernel.git?rev=9ee3324761b3ba2c1aac9cb47848f4238f87ff20" }]
+requires-dist = [{ name = "convergence-engine-kernel", git = "https://github.com/standards-driven-ai/convergence-engine-kernel.git?rev=7a7156c74154d8573f1208eff86e581b6481bad4" }]
 
 [[package]]
 name = "pyyaml"
