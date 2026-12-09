@@ -2,12 +2,12 @@
 guideline_uuid: 68f77940-6f5f-4e6d-ac84-94eafd734aca
 guideline_slug: classification-and-placement
 title: "Classification and Placement"
-record_schema_version: 1
+record_schema_version: 2
 standing: active
 principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 694a8579-c14a-4d9c-89f2-7d1aca6b1f85, record_title: "Build for Confirmed Needs"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order"}
   - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification"}
   - {record_kind: decision, record_uuid: fe474dff-66f6-48c4-a6ba-d0650e8f0368, record_title: "The technology domain's sub-classification is the ecosystem, and AWS is registered as one"}

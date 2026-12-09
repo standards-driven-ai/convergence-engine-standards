@@ -2,13 +2,13 @@
 guideline_uuid: f05f62a5-8b31-4813-a8cd-54e327a17bf8
 guideline_slug: restful-endpoint-structure
 title: "RESTful Endpoint Structure"
-record_schema_version: 1
+record_schema_version: 2
 standing: draft
 principles:
   - {record_kind: principle, record_uuid: 90aed28f-0b42-4471-8404-6da27fc0116d, record_title: "Validate Once at the Boundary"}
   - {record_kind: principle, record_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420, record_title: "Fail Closed"}
   - {record_kind: principle, record_uuid: 9318b612-7fdc-409d-9afa-cb1dcb66a28e, record_title: "Typed Errors, Translated at the Edge"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
 

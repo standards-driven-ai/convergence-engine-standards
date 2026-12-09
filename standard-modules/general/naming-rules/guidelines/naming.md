@@ -2,11 +2,11 @@
 guideline_uuid: f94257bb-f645-4d3b-bddb-30afdee623de
 guideline_slug: naming
 title: "Naming"
-record_schema_version: 1
-standing: active
+record_schema_version: 2
+standing: draft
 principles:
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 7444230f-65b7-41fb-8a70-2b24a51fc777, record_title: "Naming rules are a default standards package"}
 ---
 

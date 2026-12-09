@@ -1,8 +1,9 @@
 # A standard module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest and § Facets
-# and Conditional Parts). It defines, once, the facets of technology work that this repository's modules key their
-# conditional parts to, as the rows of registries/facets.md. It asserts no facet and requires only the principles
-# modules, so a module that names one of its facets requires it without bringing any facet into force. Draft: not ratified. It is tied to no ecosystem, so it
-# sits in technology/general/. Its version is carried only by the release tag technology-facets-{MAJOR.MINOR.PATCH}.
+# and Conditional Parts). It defines, once, the facet types and facet instances of technology work that this
+# repository's modules key their conditional parts to, in registries/facets.md. It asserts no facet instance and
+# requires only the principles modules, so a module that names one of its facet instances requires it without bringing
+# any into force. Draft: not ratified. It is tied to no ecosystem, so it sits in technology/general/. Its version is carried only by the
+# release tag technology-facets-{MAJOR.MINOR.PATCH}.
 module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5
 module_slug: technology-facets
 module_name: "Technology facets"

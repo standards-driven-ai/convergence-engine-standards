@@ -2,11 +2,11 @@
 pattern_uuid: 33fc3ea0-878a-4098-ab17-8f13d3ab2ab3
 pattern_slug: item-schema-specification
 title: "Item Schema Specification"
-record_schema_version: 1
+record_schema_version: 2
 scope: dynamodb-item-design
 standing: draft
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
 ---
 

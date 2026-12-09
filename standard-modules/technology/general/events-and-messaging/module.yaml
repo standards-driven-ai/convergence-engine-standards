@@ -17,7 +17,7 @@ requires:
   - {module_uuid: 7aba3f24-bb93-40ee-a853-e4f26a9a798a, module_slug: naming-rules}
   - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
 conditional_parts:
-  - facet_slug: datastore-dynamodb
+  - facet_instance_slug: datastore-dynamodb
     cites_modules:
       - {module_uuid: 4669bde4-091b-4277-b7d6-9fc5b966d56e, module_slug: dynamodb-item-design}
-  - facet_slug: event-transport-eventbridge
+  - facet_instance_slug: event-transport-eventbridge

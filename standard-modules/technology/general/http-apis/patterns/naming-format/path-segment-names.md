@@ -2,11 +2,11 @@
 pattern_uuid: 8e724409-eee1-4353-a13b-403356a0f543
 pattern_slug: path-segment-names
 title: "HTTP Path Segment Names"
-record_schema_version: 1
+record_schema_version: 2
 scope: http-apis
 standing: draft
 pattern_type: naming-format
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
 

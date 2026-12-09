@@ -2,13 +2,13 @@
 guideline_uuid: 3dace6fb-e360-44c3-9f9c-48693a2cb849
 guideline_slug: designing-item-schemas
 title: "Designing DynamoDB Item Schemas"
-record_schema_version: 1
+record_schema_version: 2
 standing: draft
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
 ---
 
