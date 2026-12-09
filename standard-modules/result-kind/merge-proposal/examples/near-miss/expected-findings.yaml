@@ -1,0 +1,22 @@
+# The findings the near miss must produce under definition.md § Checks, and no others. The check tool's tests read this
+# file; `at` is the path of the field that fails.
+example: pair-a-round.yaml
+rule_based:
+  - check: MERGE_PROPOSAL_FIELDS
+    at: proposal.pull_request_number
+    reason: "Not a sub-field of the shape: one host's term for what proposal.id already holds."
+  - check: MERGE_PROPOSAL_FIELDS
+    at: checked_against.kernel
+    reason: "The kernel pin is missing, so a reader cannot tell what the work was checked against."
+  - check: MERGE_PROPOSAL_VALUES
+    at: head.commit
+    reason: "An abbreviated commit, not the full hash, so the result does not name exactly one commit."
+  - check: MERGE_PROPOSAL_IMPLEMENTS
+    at: implements
+    reason: "Mixes the design-work form with the upkeep form's scope."
+  - check: MERGE_PROPOSAL_VALUES
+    at: checks[1].outcome
+    reason: "An outcome that is neither passed nor failed."
+  - check: MERGE_PROPOSAL_STATE
+    at: state.merge_commit
+    reason: "The status is merged but no merge commit is given."

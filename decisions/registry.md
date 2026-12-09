@@ -37,6 +37,14 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-03-use-cases-are-sealed-and-the-definition-is-versioned` | A confirmed use case changes only by a new version, and the definition is versioned by what a conforming use case could fail |
 | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog` | A use case carries only the questions that block it; one that changes nothing in it goes to the backlog |
 
+## In the `merge-proposal` Module
+
+`standard-modules/result-kind/merge-proposal/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-09-the-merge-proposal-result-is-a-result-kind` | The merge-proposal result is a result kind, defined in a module every reader can select |
+
 ## In the `naming-rules` Module
 
 `standard-modules/general/naming-rules/decisions/`.
