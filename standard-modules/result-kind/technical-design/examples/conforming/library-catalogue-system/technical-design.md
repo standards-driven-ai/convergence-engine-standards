@@ -147,4 +147,7 @@ None.
 
 ## 25. Stack
 
-As the library catalogue's first design recorded it: a function platform for the endpoint and the circulation system's interface for loan records; this design adds no layer.
+| Layer | Choice | Rested on | Rule that produced it | Assumptions that must stay true | Review at selection |
+| --- | --- | --- | --- | --- | --- |
+| `compute` | A function platform, one function per endpoint | At most 200 renewals an hour (part 17) | Stated by the member who owns the library catalogue | Load stays within part 17 | Not run |
+| `operational-data` | The circulation system's interface for loan records | Loans are held there (part 15) | Stated by the member who owns the library catalogue | That interface stays the loans' one home | Not run |

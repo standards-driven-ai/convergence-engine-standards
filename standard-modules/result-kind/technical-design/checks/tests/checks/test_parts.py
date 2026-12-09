@@ -74,10 +74,7 @@ def test_not_applicable_without_a_reason_is_named(conforming_text: str) -> None:
 
 
 def test_the_stack_and_listing_parts_always_apply(conforming_text: str) -> None:
-    stack = (
-        "As the library catalogue's first design recorded it: a function platform for the endpoint and the circulation system's "
-        "interface for loan records; this design adds no layer."
-    )
+    stack = conforming_text.split("## 25. Stack\n\n")[1].split("\n\n")[0]
     design = variant(
         conforming_text,
         (stack, "Not applicable: the first design holds it."),

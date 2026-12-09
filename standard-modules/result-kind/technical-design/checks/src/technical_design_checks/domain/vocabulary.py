@@ -63,7 +63,6 @@ MADE_UNDER_KEYS = ("module_slug", "module_uuid", "commit")
 READ_POINT_KEYS = ("read_at_commit", "read_after_change_uuid")
 LOCK_FILE_NAME = "selected-modules.lock"
 REPOSITORY_MARKER = ".git"
-LATER_VERSION_SUFFIX = re.compile(r"-v(?P<number>[2-9]|[1-9][0-9]+)$")
 
 
 def design_folder(product_slug: str, technical_design_slug: str) -> str:

@@ -1,7 +1,5 @@
 # The `technical-design` Result Kind
 
-Version 0.1.0 (its release tag, `technical-design-0.1.0`).
-
 > **Draft.** The ruling it rests on is a Decision in this module's `decisions/` (§ Decisions Behind This Definition); a ratified Decision carries the mark, and none is in force until it reaches the default branch.
 
 ## Summary
@@ -23,26 +21,26 @@ A technical design describes one product's system as a whole, built up from the 
 
 ## The Record
 
-A design is a Markdown record of the kind declared in `record-kinds.yaml`: sealed once confirmed, identified by a standing UUID, held in a workspace. The kernel's record header rules apply to it unchanged (the kernel's `artifact-types/registry.md` § The Record Header).
+A design is a Markdown record of the kind declared in `record-kinds.yaml`: sealed once confirmed, identified by a standing UUID, held in a workspace. The kernel's record header rules apply to it, the slug matching the folder its home names rather than the file's name (the kernel's `artifact-types/registry.md` § The Record Header).
 
 ### Header
 
-| Field | Holds |
-| --- | --- |
-| `technical_design_uuid` | A version-4 UUID minted by the kernel's tool (`engine-record mint-uuid standing`); never typed or invented |
-| `technical_design_slug` | Words joined by hyphens, naming the system; equal to the design's folder name (§ Versions of a Design for later versions) |
-| `title` | The system's name, `{Product}: Technical Design of the System`; equal to the single H1 |
-| `product_slug` | The product whose system it designs; equal to the directory under `products/` (§ Home and Owned Files) |
-| `written_on` | The date this version was written |
-| `realized_use_cases` | Each use case the design realizes, as a reference object of kind `use_case`, each with a read point (§ Citing the Use Cases); absent only when Inputs does not apply |
-| `read_at_commit` | The merged commit every citation in the design was read at, unless a citation names its own |
-| `made_under` | The standard modules it was made under, each pinned (§ Standards It Was Made Under) |
-| `owned_files` | Every other file in the design's folder, as repository paths (§ Home and Owned Files); absent when there is none |
-| `ratified` | The confirmation mark, made under the capability `confirm-technical-design`; absent while the design is a draft |
-| `supersedes` | The earlier version this one replaces, as a reference object |
-| `related_records` | Other records it relates to, as reference objects |
+| Field | Holds | Read by |
+| --- | --- | --- |
+| `technical_design_uuid` | A version-4 UUID minted by the kernel's tool (`engine-record mint-uuid standing`); never typed or invented | The kernel's lint; every reference to the design |
+| `technical_design_slug` | Words joined by hyphens, naming the system; equal to the design's folder name (§ Versions of a Design for later versions) | The kernel's lint; `TECHNICAL_DESIGN_OWNED_FILES`, `TECHNICAL_DESIGN_VERSIONS` |
+| `title` | The system's name, `{Product}: Technical Design of the System`; equal to the single H1 | The kernel's lint; readers |
+| `product_slug` | The product whose system it designs; equal to the directory under `products/` (§ Home and Owned Files) | The kernel's lint (the home); `TECHNICAL_DESIGN_OWNED_FILES`, `TECHNICAL_DESIGN_VERSIONS` |
+| `written_on` | The date this version was written | Readers telling versions apart |
+| `realized_use_cases` | Each use case the design realizes, as a reference object of kind `use_case`, each with a read point (§ Citing the Use Cases); absent only when Inputs does not apply | `TECHNICAL_DESIGN_INPUTS`; the kernel's lint (references); implementation |
+| `read_at_commit` | The merged commit every citation in the design was read at, unless a citation names its own | The kernel's lint (`READ_AT_COMMIT`); `TECHNICAL_DESIGN_INPUTS` |
+| `made_under` | The standard modules it was made under, each pinned (§ Standards It Was Made Under) | `TECHNICAL_DESIGN_MADE_UNDER`; the engine that builds on the design |
+| `owned_files` | Every other file in the design's folder, as repository paths (§ Home and Owned Files); absent when there is none | `TECHNICAL_DESIGN_OWNED_FILES`; the kernel's lint (paths) |
+| `ratified` | The confirmation mark, made under the capability `confirm-technical-design`; absent while the design is a draft | The kernel's standing; `TECHNICAL_DESIGN_MADE_UNDER` |
+| `supersedes` | The earlier version this one replaces, as a reference object | The kernel's standing; `TECHNICAL_DESIGN_VERSIONS` |
+| `related_records` | Other records it relates to, as reference objects | The kernel's lint (references); readers |
 
-A design stores no status and no version number. Its standing is computed as for any sealed record: a draft until it carries the confirmation mark and is on the default branch; then in force, approved for implementation, until a later version supersedes it. A version is named by its own UUID; a number for display is worked out from its supersession chain and never stored (the kernel's `guideline:versioning` § Names).
+A design stores no status and no version number. Its standing is computed as for any sealed record: a draft until it carries the confirmation mark and is on the default branch; then in force, approved for implementation, until a later version supersedes it. A version is named by its own UUID, and no number is stored for it (the kernel's `guideline:versioning` § Names).
 
 ### Citing the Use Cases
 
@@ -50,7 +48,7 @@ A design cites each use case it realizes by its UUID and the state it was read a
 
 ### Standards It Was Made Under
 
-`made_under` lists each standard module the design applies, in the form the selected-modules lock gives it, so the engine that builds on the design applies the same standards at the same versions (`decision:2026-12-03-engines-name-slots-and-a-result-lists-its-standards`):
+`made_under` lists each standard module the design applies, in the form the selected-modules lock gives it, so the engine that builds on the design applies the same standards at the same versions (`guideline:modules` § Slots and Selection):
 
 ```yaml
 made_under:
@@ -67,7 +65,7 @@ made_under:
 `products/{product_slug}/designs/{technical_design_slug}/technical-design.md` in the workspace. The folder is the design's: one folder per version, named by its slug, holding the record and every file the design owns. The directory under `products/` equals `product_slug` (`HOME_FIELD`), and the folder's name equals `technical_design_slug`.
 
 - **Owned files** are every other file in the folder, at any depth, hidden files (a name starting with a dot) aside. Each is listed in `owned_files` by its repository path, and the folder holds no file the list leaves out.
-- **Each owned file is the one home of what it holds**, in the form its own standard gives it: a contract in OpenAPI, an item schema in its datastore module's form, test specifications as the producing engine sets them. This definition fixes none of those forms, so no owned file carries a record header.
+- **Each owned file is the one home of what it holds**, in the form its own standard gives it: a contract in OpenAPI, an item schema in its datastore module's form, test specifications in the form § Deferred From This Definition holds open. No owned file carries a record header.
 - **The part an owned file serves names it** by its path inside the folder, in backticks (`contracts/loans.v1.openapi.yaml` in 7. Contracts), so a reader of the record finds every file from the part it belongs to.
 - **Confirmation covers the folder.** The mark on the record confirms every owned file as it stands; once confirmed, nothing in the folder changes, and a change of mind is a new version in a new folder (§ Versions of a Design).
 
@@ -80,7 +78,7 @@ products/library-catalogue/designs/library-catalogue-system/
 
 ### Parts
 
-Each part is a `##` section, numbered and named as below, in this order, and no other `##` section appears. The parts keep their numbers, so a standard that cites a part by number stays correct; a part is added only at the end. Prose before the first part (what the system is, a table of the owned files) is allowed.
+Each part is a `##` section, numbered and named as below, in this order, and no other `##` section appears. `TECHNICAL_DESIGN_PARTS` reads them, and implementation builds from them. The parts keep their numbers, so a standard that cites a part by number stays correct; a part is added only at the end. Prose before the first part (what the system is, a table of the owned files) is allowed.
 
 A part holds its content, or states that it does not apply to this system, as one paragraph: `Not applicable: {why}`. Four parts list items and hold exactly `None.` when the design has none: 13. Deferred Scope, 14. Open Questions, 22. Design Choices, 23. Risks and Accepted Debt; these four and 25. Stack always apply.
 
@@ -157,11 +155,17 @@ Each identifier is unique within the design. A reference object citing a part us
 - While a design is a draft it is edited in place, however many times.
 - Once confirmed it is sealed, with every file in its folder. A change, such as designing a further use case into the system, is a new version: a new folder holding a copy of the record and its files, changed, with a new UUID, naming the earlier version in `supersedes`. Its slug is the first version's slug with `-v{n}` added (`library-catalogue-system-v2`), and it designs the same product.
 - A reference to a design may cite any version's UUID; the version in force is the head of its supersession chain.
-- Which changes to a design force rework in code built against an earlier version is the producing engine's to rule.
+- Which changes to a design force rework in code built against an earlier version is not yet ruled (§ Deferred From This Definition).
 
 ### Confirmation
 
-A design comes into force when a member holding the capability `confirm-technical-design` marks it (`ratified`), and it is on the default branch; the kind's declaration names that capability as its `signed_by` (`record-kinds.yaml`). How a grant names a standard module's capability is the kernel's to rule (the kernel's `guideline:members-and-grants` § Grants): the form it is taking is the bare name where the module is selected, and anywhere, the group's members-and-grants workspace included, the name qualified by the module's slug, `technical-design/confirm-technical-design`, entitling a mark only on this module's kind. A design is put forward for confirmation only when every check in § Checks passes, with the producer's own checks. Who holds the capability is the group's to grant.
+A design comes into force when a member holding the capability `confirm-technical-design` marks it (`ratified`), and it is on the default branch; the kind's declaration names that capability as its `signed_by` (`record-kinds.yaml`). How a grant names a standard module's capability is the kernel's to rule (the kernel's `guideline:members-and-grants` § Grants). A kernel Decision not yet merged, `decisions/2026/12/2026-12-09-a-grant-names-a-standard-modules-capability-qualified-by-its-slug.md` in the kernel repository (read at commit `fc23fc33aa799e714634948c37e3ff1032a04afb`), names it bare, `confirm-technical-design`, where the module is selected, and qualified by the module's slug with a slash, `technical-design/confirm-technical-design`, anywhere. A design is put forward for confirmation only when every check in § Checks passes, with the producer's own checks. Who holds the capability is the group's to grant.
+
+### Deferred From This Definition
+
+- **The forms of the responsibility inventory and the test cases.** Target: each a fixed form here, with rule-based checks that every acceptance criterion traces to test cases and that the call graph keeps the layer rules. Reopens when: the producing engine settles the forms in a trial. Gap meanwhile: each design states its own form in parts 3 and 12, and implementation reads it there.
+- **Which changes to a design force rework.** Target: a rule here naming the changes to a confirmed design that force rework in code built against it. Reopens when: a second version of a confirmed design is written. Gap meanwhile: the later version's 22. Design Choices says what changed.
+- **Owned files under the kernel's lint.** The kernel's lint does not yet treat the files in a record's folder as the record's, so a workspace's lint reports the Markdown files a design owns (`backlog:kernel-lint-treats-a-records-folder-as-the-records`).
 
 ## Checks
 
@@ -191,11 +195,11 @@ It takes one or more records, each in its design's folder, prints one finding pe
 
 ### What These Checks Leave to the Producer
 
-Whether independent readers derive the same responsibility inventory, layers and call graph from the design; whether every acceptance criterion traces to positive and negative test cases, and every validation rule, gate and documented error to a negative one; whether the call graph keeps the layer rules; whether anything was invented, interfaces are explicit and no vendor is named in the domain; whether each realized use case met intake; and the forms of the inventory, the test cases and the owned files. These are the producing engine's checks, run before a design is offered, and a check that needs a fixed form of a part waits until that engine settles the form.
+Whether independent readers derive the same responsibility inventory, layers and call graph from the design; whether every acceptance criterion traces to positive and negative test cases, and every validation rule, gate and documented error to a negative one; whether the call graph keeps the layer rules; whether anything was invented, interfaces are explicit and no vendor is named in the domain; and whether each realized use case met intake. These are the producing engine's checks, run before a design is offered. A check that needs a fixed form of a part waits until that form is part of this definition (§ Deferred From This Definition).
 
 ## Versioning This Definition
 
-The version is carried only by the module's release tag, `technical-design-{MAJOR.MINOR.PATCH}`; no file in the module holds a version number.
+This definition's version is carried only by the module's release tag, `technical-design-{MAJOR.MINOR.PATCH}`; no file in the module holds it.
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |
@@ -219,4 +223,4 @@ Each ruling-sized choice is a Decision in this module's `decisions/`, listed in 
 
 ## Template
 
-`templates/technical-design.template.md`, for a producer to fill in. Delete each `{…}` guidance line once its part is written, and the template's `#` lines in the header.
+`templates/technical-design.template.md`, for a producer to fill in.

@@ -3,6 +3,8 @@
 governed_dirs: [backlog, decisions, guidelines, registries, standard-modules]
 scanned_suffixes: [".md", ".yaml", ".yml"]
 excluded_dirs: [".git", ".venv", ".uv-cache", ".claude", ".pytest_cache", ".mypy_cache", "__pycache__", ".ruff_cache", "htmlcov"]
+# Each result-kind module's examples are results of that kind, held in a workspace, not records of this repository:
+# the module's own checks and tests govern them.
 content_exempt_paths: ["standard-modules/result-kind/use-case/examples", "standard-modules/result-kind/technical-design/examples"]
 # Every Decision names the principles that ground it, and each classified module sits where its classifications place it
 # (the kernel's guideline:standard-modules).

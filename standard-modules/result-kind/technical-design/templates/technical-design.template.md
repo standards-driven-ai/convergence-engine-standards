@@ -73,6 +73,8 @@ made_under:
 
 ## 13. Deferred Scope
 
+{Each deferral the design adds, in the form below; with none, replace this part's body with None.}
+
 ### DS-1: {What is deferred}
 
 - **Target:** {What it would do, precisely enough that nobody has to work it out again.}

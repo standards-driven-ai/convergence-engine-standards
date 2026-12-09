@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from technical_design_checks.domain.check_codes import CheckCode
+from technical_design_checks.domain.vocabulary import NONE_MARKER
 
 
 @dataclass(frozen=True, slots=True)
@@ -50,7 +51,7 @@ class Part:
 
     @property
     def holds_none(self) -> bool:
-        return self.lines == ("None.",)
+        return self.lines == (NONE_MARKER,)
 
     @property
     def text(self) -> str:

@@ -43,3 +43,36 @@ def test_a_predecessor_not_found_is_reported(conforming_text: str) -> None:
 
     assert [(finding.check.value, finding.at) for finding in findings] == [(VERSIONS, "supersedes")]
     assert FIRST_UUID in findings[0].reason
+
+
+THIRD_UUID = "5037b601-7862-466e-ae99-4fa4a6cd6d0d"
+
+
+def third(text: str, slug: str) -> str:
+    return changed(
+        later(text),
+        (f"technical_design_uuid: {SECOND_UUID}", f"technical_design_uuid: {THIRD_UUID}"),
+        ("technical_design_slug: library-catalogue-system-v2", f"technical_design_slug: {slug}"),
+        (f"record_uuid: {FIRST_UUID}", f"record_uuid: {SECOND_UUID}"),
+    )
+
+
+def test_a_third_version_counts_from_the_first_version_slug(conforming_text: str) -> None:
+    first = parse_technical_design(conforming_text)
+    second = parse_technical_design(later(conforming_text))
+
+    passing = check_versions(parse_technical_design(third(conforming_text, "library-catalogue-system-v3")), (second, first), None)
+    failing = check_versions(parse_technical_design(third(conforming_text, "library-catalogue-system-v2-v2")), (second, first), None)
+
+    assert passing == []
+    assert [(finding.check.value, finding.at) for finding in failing] == [(VERSIONS, "technical_design_slug")]
+    assert "`library-catalogue-system-v3`" in failing[0].reason
+
+
+def test_a_supersession_cycle_is_reported_as_a_cycle(conforming_text: str) -> None:
+    first = parse_technical_design(conforming_text)
+
+    findings = check_versions(parse_technical_design(later(conforming_text)), (first,), SECOND_UUID)
+
+    assert [(finding.check.value, finding.at) for finding in findings] == [(VERSIONS, "supersedes")]
+    assert "cycle" in findings[0].reason

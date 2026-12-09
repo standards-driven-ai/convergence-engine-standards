@@ -6,7 +6,7 @@ from technical_design_checks.domain.check_codes import CheckCode
 from technical_design_checks.domain.model import Finding, TechnicalDesign
 from technical_design_checks.domain.vocabulary import INPUTS, NOT_APPLICABLE, READ_POINT_KEYS, UUID_TEXT
 
-REALIZED = "realized_use_cases"
+REALIZED_USE_CASES = "realized_use_cases"
 
 
 def check_inputs(design: TechnicalDesign) -> list[Finding]:
@@ -16,10 +16,10 @@ def check_inputs(design: TechnicalDesign) -> list[Finding]:
     realized = _references(design.header.realized_use_cases)
     if NOT_APPLICABLE.match(inputs.lines[0]):
         if realized:
-            return [Finding(CheckCode.INPUTS, INPUTS, f"is stated as not applicable, yet {REALIZED} names use cases")]
+            return [Finding(CheckCode.INPUTS, INPUTS, f"is stated as not applicable, yet {REALIZED_USE_CASES} names use cases")]
         return []
     if not realized:
-        return [Finding(CheckCode.INPUTS, REALIZED, "is missing; a design whose Inputs apply names each use case it realizes")]
+        return [Finding(CheckCode.INPUTS, REALIZED_USE_CASES, "is missing; a design whose Inputs apply names each use case it realizes")]
     findings: list[Finding] = []
     named_in_inputs = set(UUID_TEXT.findall(inputs.text))
     for position, reference in enumerate(realized):
@@ -29,7 +29,7 @@ def check_inputs(design: TechnicalDesign) -> list[Finding]:
             findings.append(
                 Finding(
                     CheckCode.INPUTS,
-                    f"{REALIZED}[{position}]",
+                    f"{REALIZED_USE_CASES}[{position}]",
                     "has no read point: give it read_at_commit or read_after_change_uuid, or give the design read_at_commit",
                 )
             )
