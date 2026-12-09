@@ -65,7 +65,7 @@ A data name is the name of a value that is stored, sent or logged: a field in a 
 - `naming-rules#commands-verb-first` Subcommands, tasks and context recipes are named verb first, in lowercase kebab-case, for the action they perform (`write-context`, `run-sql`, `review-model-pin`). A task that only forwards its arguments to one program is named for that program.
 - `naming-rules#programs-by-capability` A program is named for the capability it provides (`engine-review`). It has subcommands for different kinds of work, and arguments for changing how one kind of work is done; it has subcommands only when it does several kinds of work, and keeps no default subcommand when one is added.
 - `naming-rules#program-prefix` A program every engine ships unchanged is named `engine-…`. A program only one engine ships takes that engine's slug. A family word follows the prefix where several programs serve one family of work.
-- `naming-rules#engine-repository` An engine's repository is named `{engine_slug}_convergence-engine`: the engine's slug, then an underscore separating it from the kind of system it is. Its README and `CLAUDE.md` take that name as their H1.
+- `naming-rules#engine-repository` An engine's repository is named `{engine_slug}-convergence-engine`: the engine's slug, then the kind of system it is, joined by a hyphen. Its README and `CLAUDE.md` take that name as their H1.
 
 ## Agents
 

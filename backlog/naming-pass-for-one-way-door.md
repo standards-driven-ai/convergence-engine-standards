@@ -26,7 +26,7 @@ Several standards distinguish reversible from irreversible actions (for example 
 
 ## Context to Resume
 
-- The pass was requested on 2026-11-26. It was listed in `backlog:naming-rules-package-contents` (retired when the package was built), but it is work done under the package, not a rule the package holds.
+- The pass was requested on 2026-11-26. It was first listed among the naming-rules standard module's planned contents, but it is work done under that standard module, not a rule the standard module holds.
 - Start with the frame (`naming-rules#frame-before-candidates`): the type of name is likely a concept term, read and spoken; check the established meaning of "one-way door" at its owning source first (`naming-rules#established-meaning`).
 
 ## Intended Shape
