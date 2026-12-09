@@ -5,10 +5,8 @@ from technical_design_checks.utils.checks.made_under import check_made_under
 from tests.conftest import located, variant
 
 MADE_UNDER = CheckCode.MADE_UNDER.value
-ENTRY = "{module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: 7d1e2f3a4b5c6d7e8f9011223344556677889900}"
-ENGINE = (
-    "{engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, commit: 3c8e1f0a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e}"
-)
+ENTRY = "{module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, version: 0.1.0}"
+ENGINE = "{engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, version: 0.1.0}"
 UUID = "0eac9242-e9df-499f-bf1b-57ab2243538d"
 COMMIT = "7d1e2f3a4b5c6d7e8f9011223344556677889900"
 MARK = "ratified: {member_uuid: f1ccf61c-7219-4df9-a761-6c0568a05f09, capability: confirm-technical-design, ratified_on: 2026-12-10}\n"
@@ -38,7 +36,7 @@ def test_a_malformed_engine_entry_is_reported(conforming_text: str) -> None:
     for old, new, reason in (
         ("engine_slug: example-design", "engine_slug: Example", "engine_slug"),
         ("engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d", "engine_uuid: fa3d", "engine_uuid"),
-        ("commit: 3c8e1f0a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e", "commit: 3c8e1f0", "commit"),
+        ("version: 0.1.0", "version: v0.1", "version"),
     ):
         findings = check_made_under(variant(conforming_text, (ENGINE, ENGINE.replace(old, new))), None)
 
@@ -56,12 +54,13 @@ def test_a_missing_or_malformed_list_is_reported(conforming_text: str) -> None:
 
 def test_each_malformed_entry_is_reported_with_its_position(conforming_text: str) -> None:
     for old, new, reason in (
-        (", commit: " + COMMIT, "", "holds exactly"),
+        (", version: 0.1.0", "", "holds exactly"),
+        (", version: 0.1.0", ", commit: " + COMMIT, "holds exactly"),
         ("}", ", rev: v1}", "holds exactly"),
         ("module_slug: http-apis", "module_slug: HTTP_APIs", "module_slug"),
         ("module_uuid: " + UUID, "module_uuid: 0EAC9242", "module_uuid"),
-        ("commit: " + COMMIT, "commit: 7d1e2f3", "commit"),
-        ("commit: " + COMMIT, "commit: 12", "commit"),
+        ("version: 0.1.0", "version: 0.1", "version"),
+        ("version: 0.1.0", "version: 01.2.3", "version"),
     ):
         entry = ENTRY.replace(old, new, 1)
         findings = check_made_under(variant(conforming_text, (ENTRY, entry)), None)
@@ -78,11 +77,9 @@ def test_a_repeated_module_is_reported(conforming_text: str) -> None:
 
 def test_a_draft_disagreeing_with_the_lock_is_reported(conforming_text: str) -> None:
     design = parse_technical_design(conforming_text)
-    other_commit = "0" * 40
 
     for lock, reason in (
         ((), "does not pin"),
-        ((LockedModule("http-apis", UUID, other_commit),), "pins " + other_commit),
         ((LockedModule("web-apis", UUID, COMMIT),), "calls it web-apis"),
     ):
         findings = check_made_under(design, lock)

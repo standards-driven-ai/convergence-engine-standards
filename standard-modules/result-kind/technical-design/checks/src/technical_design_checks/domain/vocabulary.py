@@ -55,12 +55,12 @@ FIELD_LINE = re.compile(r"^- \*\*(?P<label>[^*]+):\*\*(?: (?P<value>.*\S))?\s*$"
 
 UUID_TEXT = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 UUID_VALUE = re.compile(rf"^{UUID_TEXT.pattern}$")
-FULL_COMMIT = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 BACKTICKED = re.compile(r"`([^`]+)`")
 
-MODULE_ENTRY_KEYS = ("module_slug", "module_uuid", "commit")
-ENGINE_ENTRY_KEYS = ("engine_slug", "engine_uuid", "commit")
+MODULE_ENTRY_KEYS = ("module_slug", "module_uuid", "version")
+ENGINE_ENTRY_KEYS = ("engine_slug", "engine_uuid", "version")
+RELEASE_VERSION = re.compile(r"^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)$")
 READ_POINT_KEYS = ("read_at_commit", "read_after_change_uuid")
 LOCK_FILE_NAME = "selected-modules.lock"
 REPOSITORY_MARKER = ".git"

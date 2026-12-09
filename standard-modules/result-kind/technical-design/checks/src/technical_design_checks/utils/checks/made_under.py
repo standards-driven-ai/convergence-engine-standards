@@ -1,10 +1,10 @@
-"""TECHNICAL_DESIGN_MADE_UNDER: the producing engine and the standard modules, each pinned; a draft's modules agree with the lock."""
+"""TECHNICAL_DESIGN_MADE_UNDER: the engine and standard modules, by UUID, slug and version; a draft's modules are in the lock."""
 
 from typing import Any
 
 from technical_design_checks.domain.check_codes import CheckCode
 from technical_design_checks.domain.model import Finding, LockedModule, TechnicalDesign
-from technical_design_checks.domain.vocabulary import ENGINE_ENTRY_KEYS, FULL_COMMIT, MODULE_ENTRY_KEYS, SLUG_VALUE, UUID_VALUE
+from technical_design_checks.domain.vocabulary import ENGINE_ENTRY_KEYS, MODULE_ENTRY_KEYS, RELEASE_VERSION, SLUG_VALUE, UUID_VALUE
 
 MADE_UNDER = "made_under"
 
@@ -55,8 +55,8 @@ def _form_problem(entry: dict[str, Any], slug_key: str, uuid_key: str) -> str | 
         return f"{slug_key} is not words joined by hyphens"
     if not isinstance(entry[uuid_key], str) or not UUID_VALUE.match(entry[uuid_key]):
         return f"{uuid_key} is not a lowercase UUID"
-    if not isinstance(entry["commit"], str) or not FULL_COMMIT.match(entry["commit"]):
-        return "commit is not a full, lowercase commit hash"
+    if not isinstance(entry["version"], str) or not RELEASE_VERSION.match(entry["version"]):
+        return "version is not MAJOR.MINOR.PATCH"
     return None
 
 
@@ -66,6 +66,4 @@ def _lock_disagreement(entry: dict[str, str], locked_modules: tuple[LockedModule
         return [f"names {entry['module_slug']}, which the lock where the design sits does not pin"]
     if locked.module_slug != entry["module_slug"]:
         return [f"names the module {locked.module_uuid} as {entry['module_slug']}; the lock calls it {locked.module_slug}"]
-    if locked.commit != entry["commit"]:
-        return [f"pins {entry['module_slug']} at {entry['commit']}; the lock where the design sits pins {locked.commit}"]
     return []

@@ -8,8 +8,8 @@ written_on: 2026-12-09
 realized_use_cases:
   - {record_kind: use_case, record_uuid: 9cc429e9-882f-4792-b73c-06b4232fbf3f, record_title: "Renew a Library Loan"}
 made_under:
-  - {engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, commit: 3c8e1f0a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e}
-  - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: 7d1e2f3}
+  - {engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, version: 0.1.0}
+  - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, version: v0.1}
 owned_files:
   - products/library-catalogue/designs/library-catalogue-system/contracts/loans.v1.openapi.yaml
   - products/library-catalogue/designs/library-catalogue-system/test-specifications/unit-loans.md

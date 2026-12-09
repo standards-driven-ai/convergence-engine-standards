@@ -34,7 +34,7 @@ A design is a Markdown record of the kind declared in `record-kinds.yaml`: one r
 | `written_on` | The date the design was first written | Readers |
 | `realized_use_cases` | Each use case the design realizes, as a reference object of kind `use_case`, each with a read point (§ Citing the Use Cases); absent only when Inputs does not apply | `TECHNICAL_DESIGN_INPUTS`; the kernel's lint (references); implementation |
 | `read_at_commit` | The merged commit every citation in the design was read at, unless a citation names its own | The kernel's lint (`READ_AT_COMMIT`); `TECHNICAL_DESIGN_INPUTS` |
-| `made_under` | The producing engine and the standard modules it was made under, each pinned (§ Standards It Was Made Under) | `TECHNICAL_DESIGN_MADE_UNDER`; the engine that builds on the design |
+| `made_under` | The producing engine and the standard modules it was made under, each by UUID, slug and version (§ Standards It Was Made Under) | `TECHNICAL_DESIGN_MADE_UNDER`; the engine that builds on the design |
 | `owned_files` | Every other file in the design's folder, as repository paths (§ Home and Owned Files); absent when there is none | `TECHNICAL_DESIGN_OWNED_FILES`; the kernel's lint (paths) |
 | `ratified` | The confirmation mark, made under the capability `confirm-technical-design`; absent while the design is a draft | The kernel's standing; `TECHNICAL_DESIGN_MADE_UNDER` |
 | `related_records` | Other records it relates to, as reference objects | The kernel's lint (references); readers |
@@ -51,14 +51,14 @@ A design cites each use case it realizes by its UUID and the state it was read a
 
 ```yaml
 made_under:
-  - {engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, commit: 3c8e1f0a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e}
-  - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: 7d1e2f3a4b5c6d7e8f9011223344556677889900}
+  - {engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, version: 0.1.0}
+  - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, version: 0.1.0}
 ```
 
-- One entry names the producing engine, `{engine_slug, engine_uuid, commit}`, once, its slug and UUID as the engine's own manifest holds them (`decision:2026-11-25-record-header-and-identity-fields`). The result kind implies an engine made the design; naming it, at the commit it ran at, says which.
-- Each other entry names one standard module, `{module_slug, module_uuid, commit}`, in the form the selected-modules lock gives it; a module appears once. The design's own module, this one, is not listed until results stamp the version of their kind (`backlog:stamp-result-kind-versions`).
-- Each `commit` is a full commit hash, and a merged commit on the first-parent line of the default branch of the repository that holds the engine or module, never a branch commit, as for every citation (the kernel's `guideline:versioning` § Names, rule 2, for the full hash; § Citations, rule 2, for the merged commit, and rule 6 for modules cited through the lock). A commit already on that line stays there under every merge method, squash merging included.
-- The list is a snapshot taken when the design is written or changed: while the design is a draft, each module entry agrees with the lock where the design sits; once confirmed, it is never compared with a later lock.
+- One entry names the producing engine, `{engine_slug, engine_uuid, version}`, once, its slug, UUID and `engine_version` as the engine's own `engine.yaml` holds them (`decision:2026-11-25-record-header-and-identity-fields`). The result kind implies an engine made the design; naming it, at the version it ran at, says which.
+- Each other entry names one standard module, `{module_slug, module_uuid, version}`: its slug and UUID as its `module.yaml` holds them, and its released version; a module appears once. The design's own module, this one, is not listed until results stamp the version of their kind (`backlog:stamp-result-kind-versions`).
+- Each `version` is `MAJOR.MINOR.PATCH`. No entry cites a commit.
+- The list is a snapshot taken when the design is written or changed: while the design is a draft, each module entry names a module the lock where the design sits pins, under the same slug; once confirmed, it is never compared with a later lock.
 
 ### Home and Owned Files
 
@@ -177,7 +177,7 @@ One family: six rule-based checks, stated so a program implements them exactly, 
 | --- | --- |
 | `TECHNICAL_DESIGN_PARTS` | A part is missing, out of order, repeated or empty; a `##` section is not a part; a part opening `Not applicable` gives no reason after `Not applicable:`; a part that always applies is stated as not applicable; a part other than the four listing parts holds `None.` |
 | `TECHNICAL_DESIGN_INPUTS` | Inputs is stated as not applicable while `realized_use_cases` names use cases; Inputs applies and `realized_use_cases` is missing; Inputs does not name a realized use case by its UUID; a realized use case has no read point and the design has no `read_at_commit` |
-| `TECHNICAL_DESIGN_MADE_UNDER` | `made_under` is missing or not a list; it names no engine, or more than one; an entry holds neither exactly `engine_slug`, `engine_uuid` and `commit` nor exactly `module_slug`, `module_uuid` and `commit`, or one of them is not of its form; a module appears twice; in a draft, where a selected-modules lock is found above the design's folder, an entry's module is not in it, or is there under another slug or at another commit |
+| `TECHNICAL_DESIGN_MADE_UNDER` | `made_under` is missing or not a list; it names no engine, or more than one; an entry holds neither exactly `engine_slug`, `engine_uuid` and `version` nor exactly `module_slug`, `module_uuid` and `version`, or one of them is not of its form; a module appears twice; in a draft, where a selected-modules lock is found above the design's folder, an entry's module is not in it, or is there under another slug |
 | `TECHNICAL_DESIGN_OWNED_FILES` | `owned_files` is not a list of paths; a listed path is outside the design's folder, is the record itself, is listed twice, or names no file in the folder; a file in the folder is not listed; a listed file is named by no part |
 | `TECHNICAL_DESIGN_DEFERRALS` | Deferred Scope holds neither `None.` nor a `### DS-{n}: {name}` entry; an entry's heading is not of that form or repeats an identifier; an entry lacks Target, Reopens when or Gap meanwhile, holds one twice, or holds them out of order |
 | `TECHNICAL_DESIGN_OPEN_QUESTIONS` | Open Questions holds neither `None.` nor a `### Q-{n}: {question}` entry; an entry's heading is not of that form or repeats an identifier; an entry lacks Affects, Proposal or Settles it, holds one twice, or holds them out of order; Affects holds `None` |
