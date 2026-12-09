@@ -3,7 +3,7 @@ guideline_uuid: 57172b03-6cb2-46bb-8741-b5fe98cc42e5
 guideline_slug: principles
 title: "Principles"
 record_schema_version: 1
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 0a65e499-6850-40c0-8951-9321e22f6d17, record_title: "Share What Changes Together"}
@@ -37,4 +37,4 @@ How a principle is recorded, where it lives, how standards and Decisions name it
 
 - **Tensions are declared once, between two principles.** A tension is one `tension` record naming both principles, kept in the narrowest principles module that holds or requires both.
 - It states the posture it turns on and which principle leads under each of its states; one with no posture stays a warning until a Decision in the selecting repository settles it.
-- An exception, a waiver or a Decision that sets a principle aside names it in `outweighs`; lint lists each such pair that has no tension record.
+- An exception, a waiver or a Decision that sets a principle aside names it in `principles_set_aside`; lint lists each such pair that has no tension record.
