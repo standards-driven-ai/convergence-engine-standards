@@ -1,0 +1,32 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b89-d099-7631-8ef7-51f3f96fc816
+ran_at: 2026-12-09T16:01:00Z
+branch: result-kind/merge-proposal
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: reference-semantics, class: violation, note: "Decision item 2 credited the read-at commit to the engine's rulings; item 2 now rules the departure itself"}
+  - {by: standards-conformance, class: violation, note: "the Rationale said it did not reopen the shape, then departed from it; narrowed to the one sub-field"}
+  - {by: reference-semantics, class: violation, note: "a design said to have no version at all; now no stored version, as the cited Decision says"}
+  - {by: standards-conformance, class: violation, note: "a test ticket id abbreviated the demo's name; neutral id"}
+  - {by: ratification-backing, class: violation, note: "the description gave a superseded stated_at; corrected"}
+  - {by: intake-completeness, class: violation, note: "the description's maintainer questions named no owners checked; owners added"}
+  - {by: reference-integrity, class: advisory, note: "the producer-left list restated the read-at rule; now points back to its section"}
+  - {by: reference-integrity, class: advisory, note: "the engine follow-up read as editing a sealed Decision; now a later Decision revising it"}
