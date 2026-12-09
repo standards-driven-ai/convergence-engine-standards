@@ -3,7 +3,7 @@ registry_uuid: bc6d66c8-cce8-4d7d-b0f7-e299682d2ea5
 registry_slug: guidelines
 title: "Naming Rules Guideline Registry"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Naming Rules Guideline Registry

@@ -1,10 +1,10 @@
-"""Following a use case's supersession chain through the versions at hand."""
+"""Following a use case's supersession chain through the use cases at hand."""
 
 from use_case_checks.domain.model import SupersessionChain, UseCase
 
 
 def resolve_supersession_chain(use_case: UseCase, candidates: tuple[UseCase, ...]) -> SupersessionChain:
-    """The versions `use_case` supersedes, newest first, following the first UUID each version supersedes."""
+    """The use cases `use_case` supersedes, newest first, following the first UUID each supersedes."""
     by_uuid = {candidate.header.use_case_uuid: candidate for candidate in candidates if candidate.header.use_case_uuid}
     earlier: list[UseCase] = []
     seen = {use_case.header.use_case_uuid}

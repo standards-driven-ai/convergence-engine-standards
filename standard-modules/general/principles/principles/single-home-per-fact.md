@@ -4,7 +4,7 @@ principle_slug: single-home-per-fact
 title: "Single Home per Fact"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Single Home per Fact

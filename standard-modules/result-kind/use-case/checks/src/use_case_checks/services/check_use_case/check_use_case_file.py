@@ -9,17 +9,17 @@ from use_case_checks.services.check_use_case.run_rule_based_checks import run_ru
 from use_case_checks.utils.files import read_markdown_beside, read_text
 from use_case_checks.utils.supersession import resolve_supersession_chain
 
-NO_EARLIER_VERSIONS = SupersessionChain((), None)
+NO_SUPERSEDED_USE_CASES = SupersessionChain((), None)
 
 
 def check_use_case_file(path: Path) -> list[Finding]:
     """The findings for the use case at `path`; raises UseCaseUnreadableError when it cannot be read as one.
 
-    A later version's earlier versions are the use cases beside it; a file there that is not a readable use case is
+    The use cases a use case supersedes are found among those beside it; a file there that is not a readable use case is
     not one of them, and a predecessor not found is reported by USE_CASE_VERSIONS.
     """
     use_case = parse_use_case(read_text(path))
-    chain = NO_EARLIER_VERSIONS
+    chain = NO_SUPERSEDED_USE_CASES
     if use_case.header.superseded_uuids:
         chain = resolve_supersession_chain(use_case, _readable_use_cases(read_markdown_beside(path)))
     return run_rule_based_checks(use_case, chain)

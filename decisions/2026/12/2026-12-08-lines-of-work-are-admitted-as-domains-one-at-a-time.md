@@ -12,7 +12,7 @@ principles:
 ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-08, stated_at: "2026-12-08T22:11:32Z"}
 related_records:
   - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order"}
-related_paths: [registries/domains.md, registries/stacks.md]
+related_paths: [registries/domains.md, registries/ecosystems.md]
 ---
 
 # Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification
@@ -24,7 +24,7 @@ A module's top directory is now set by its domain, the line of work whose practi
 ## Decision
 
 - **The list of domains is closed, and it grows one domain at a time,** each admitted by a root Decision after its definition and membership test are compared with every existing domain; one more blind sort runs before a second domain directory is created. The standard: `guideline:classification-and-placement` § Domains.
-- **One domain at launch: `technology`**, the practice of designing, building, testing and operating software, with the hardware, networks and data work it runs on. Its sub-classification is **`stack`**: the language, framework or platform a standard is tied to (`python`, `typescript`, `react`). The classification type earlier called `technology` is renamed `stack`, so one word never names two types. The values: `registry:domains`, `registry:stacks`.
+- **One domain at launch: `technology`**, the practice of designing, building, testing and operating software, with the hardware, networks and data work it runs on. Its sub-classification is **`stack`**: the language, framework or platform a standard is tied to (`python`, `typescript`, `react`). The classification type earlier called `technology` is renamed `stack`, so one word never names two types. The values: `registry:domains`, `registry:ecosystems`.
 
 ## Rationale
 
@@ -86,7 +86,7 @@ Naming the domain `technology` and its sub-classification `stack` reads the way 
 
 ## Consequences
 
-- `registries/domains.md` holds `technology`; `registries/stacks.md` holds `python`, `typescript` and `react`.
+- `registries/domains.md` holds `technology`; `registries/ecosystems.md` holds `python`, `typescript` and `react`.
 - The kernel's manifest names the domain set and the sub-classification under `classifications`, and its slot cardinality "one per technology" becomes `one-per-sub-value`.
 - The software design principles module sits in `standard-modules/technology/general/`; the language modules, once moved here, sit in `standard-modules/technology/{stack}/`.
 

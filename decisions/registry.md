@@ -3,7 +3,7 @@ registry_uuid: 7dfe67e3-a606-43ca-8d90-f8c262447bc4
 registry_slug: decisions
 title: "Decision Registry"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Decision Registry
@@ -24,6 +24,8 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-08-lines-of-work-are-admitted-as-domains-one-at-a-time` | Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification |
 | `decision:2026-12-08-decisions-about-standards-as-a-whole-live-at-the-root` | Decisions about standards as a whole live at the repository's root; a Decision about one standard lives in its module |
 | `decision:2026-12-08-principles-are-defined-once-and-named-by-what-rests-on-them` | Principles are defined once, in principles modules, and named by every standard and Decision that rests on them |
+| `decision:2026-12-08-aws-is-registered-as-an-ecosystem` | The technology domain's sub-classification is the ecosystem, and AWS is registered as one |
+| `decision:2026-12-09-a-principle-set-aside-is-named-in-the-kernels-principles-set-aside` | A principle set aside is named in the kernel's principles_set_aside |
 
 ## In the `use-case` Module
 
@@ -36,6 +38,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-03-a-use-case-is-confirmed-under-confirm-use-case` | A use case comes into force when a member holding confirm-use-case marks it |
 | `decision:2026-12-03-use-cases-are-sealed-and-the-definition-is-versioned` | A confirmed use case changes only by a new version, and the definition is versioned by what a conforming use case could fail |
 | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog` | A use case carries only the questions that block it; one that changes nothing in it goes to the backlog |
+| `decision:2026-12-09-a-use-case-names-its-product-and-is-superseded-never-versioned` | A use case names its product and may sit in its directory; a confirmed one is superseded, never versioned |
 
 ## In the `merge-proposal` Module
 
@@ -52,3 +55,51 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | Decision | Title |
 | --- | --- |
 | `decision:2026-11-24-naming-rules-are-a-default-standards-package` | Naming rules are a default standards package |
+
+## In the `design-principles` Module
+
+`standard-modules/technology/general/design-principles/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-08-validation-reports-every-failure-it-can-determine` | Validation keeps its fixed order and reports every failure it can determine in one response |
+
+## In the `http-apis` Module
+
+`standard-modules/technology/general/http-apis/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-08-http-endpoints-share-one-structure-envelope-and-error-vocabulary` | HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors |
+
+## In the `events-and-messaging` Module
+
+`standard-modules/technology/general/events-and-messaging/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-08-events-share-a-payload-floor-and-consumers-prove-handling` | Events share a payload floor and named sources, and every consumer proves it handled an event |
+
+## In the `dynamodb-item-design` Module
+
+`standard-modules/technology/aws/dynamodb-item-design/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns` | DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes |
+
+## In the `technology-facets` Module
+
+`standard-modules/technology/general/technology-facets/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-09-facets-make-technology-standards-composable` | Technology standards keep a core that assumes no facet, and the facets they key conditional parts to are defined in one module |
+
+## In the `lambda-functions` Module
+
+`standard-modules/technology/aws/lambda-functions/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-09-lambda-functions-are-invoked-through-aliases` | Every invoker of a Lambda function invokes an alias, never a version |

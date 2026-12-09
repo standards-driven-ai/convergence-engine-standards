@@ -4,7 +4,7 @@ principle_slug: the-system-resolves-what-it-knows
 title: "The System Resolves What It Knows"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # The System Resolves What It Knows
