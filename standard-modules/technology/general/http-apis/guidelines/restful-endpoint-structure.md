@@ -86,7 +86,7 @@ Each statement carries a permanent identifier, written `http-apis#{words}`, neve
 
 ## Browser Origins
 
-- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist is configuration per environment, and it holds on every response, the errors a front door generates itself included; the request's origin is never copied in unchecked, and no response grants `*`. A header that names the environment's one allowed origin whatever the request grants no other origin, and meets this statement. How a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
+- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist is configuration per environment, and it holds on every response, the errors a front door generates itself included; the request's origin is never copied in unchecked, and no response grants `*`. A header that names the environment's one allowed origin, whatever the request, grants no other origin, and meets this statement. How a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
 
 ## Versioning
 
