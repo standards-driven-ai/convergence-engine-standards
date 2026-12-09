@@ -108,6 +108,8 @@ A domain refusal needs a code that names its condition, since a client must tell
 
 ### API Gateway's REST and HTTP flavours as handling variants of one facet
 
+Not chosen: one conditional part for `api-front-door-aws-api-gateway` holds both flavours' statements, each scoped by words to the APIs of its flavour.
+
 **Advantages**
 
 - A selection names its flavour once, and each flavour's text stands apart.

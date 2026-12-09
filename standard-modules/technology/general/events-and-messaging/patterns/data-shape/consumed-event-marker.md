@@ -35,7 +35,7 @@ The record a consumer writes in its own store to prove it has handled an event, 
 | `event_payload` | The event's payload, stored as received, byte for byte, as one opaque string, so that replay and audit keep it exactly |
 | `expires_at` | When the marker expires; 90 days after writing by default (`guideline:placing-the-idempotency-check`) |
 
-- `events-and-messaging#marker-payload-opaque` `event_payload` is an operational copy kept for replay and audit, and is never queried or read by its contents. It is kept as received, even where the consumer's store requires structured fields, under that store's exception for a verbatim received copy.
+- `events-and-messaging#marker-payload-opaque` `event_payload` is an operational copy kept for replay and audit, and is never queried or read by its contents. It is kept as received where the consumer's store allows a verbatim received copy.
 
 ### Write
 
