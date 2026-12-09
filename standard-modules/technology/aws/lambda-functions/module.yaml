@@ -1,0 +1,16 @@
+# A standards module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest): how AWS
+# Lambda functions are invoked and released. Every rule here is about the Lambda service, so the module is tied to the
+# `aws` ecosystem alone and sits in technology/aws/. Selecting it puts the handler-host-aws-lambda facet in force; it
+# requires the module that defines that facet. Its version is carried only by the release tag
+# lambda-functions-{MAJOR.MINOR.PATCH}.
+module_uuid: 3baa10d1-db83-499f-8c03-0113c1cc4a98
+module_slug: lambda-functions
+module_name: "Lambda functions"
+module_purpose: "How AWS Lambda functions are invoked and released, so that a release shifts traffic at once and can be staged."
+standing: active
+classifications:
+  domain: [technology]
+  ecosystem: [aws]
+requires:
+  - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
+asserts_facets: [handler-host-aws-lambda]

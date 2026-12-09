@@ -31,7 +31,7 @@ This repository is built on the convergence engine kernel, pinned at one commit 
 | How modules are held, classified, placed and cited | `guidelines/` |
 | The standard modules | `standard-modules/` |
 | Why it is shaped this way | `decisions/registry.md` |
-| Domains and stacks | `registries/` |
+| Domains and ecosystems | `registries/` |
 | Open items | `backlog/` |
 | Lint and review configuration | `.engine-lint.yaml`, `.engine-review.yaml` |
 | Tasks | `Taskfile.yml` (`task --list`) |

@@ -13,4 +13,4 @@ The vocabularies this repository registers for classifying its modules. A module
 | Registry | Title |
 | --- | --- |
 | `registry:domains` | Domains |
-| `registry:stacks` | Stacks |
+| `registry:ecosystems` | Ecosystems |

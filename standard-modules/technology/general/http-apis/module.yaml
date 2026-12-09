@@ -1,0 +1,23 @@
+# A standards module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest). It holds the
+# contract standards for a service's HTTP endpoints: how endpoints are structured and named, and the envelope, error
+# block, status codes, error vocabularies and write responses every endpoint shares. HTTP is a protocol, not a
+# registered ecosystem, and the module is tied to no ecosystem, so it sits in technology/general/. It requires the design
+# principles it applies, the naming rules its path and field names extend, and the module that defines the facets
+# its conditional parts are keyed to; its core assumes no payload format, front door, host or paging style. Its version is carried only by the
+# release tag http-apis-{MAJOR.MINOR.PATCH}.
+module_uuid: 1add3ad3-c0d7-474b-b21d-d00a2aa24dba
+module_slug: http-apis
+module_name: "HTTP APIs"
+module_purpose: "How a service's HTTP endpoints are structured and named, and the envelope, errors, status codes and write responses every endpoint shares."
+standing: active
+classifications:
+  domain: [technology]
+requires:
+  - {module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d, module_slug: design-principles}
+  - {module_uuid: 7aba3f24-bb93-40ee-a853-e4f26a9a798a, module_slug: naming-rules}
+  - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
+conditional_parts:
+  - facet_slug: payload-format-json
+  - facet_slug: api-front-door-aws-api-gateway
+  - facet_slug: paging-style-cursor
+  - facet_slug: paging-style-limit-offset

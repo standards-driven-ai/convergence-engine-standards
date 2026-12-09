@@ -1,0 +1,22 @@
+# A standards module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest). It holds the
+# standards producers and consumers of events share in every service: how events and their sources are named, the
+# floor every payload carries, and how a consumer proves it has handled an event and where it checks. It is tied to no
+# ecosystem, so it sits in technology/general/. It requires the design principles it applies and the naming rules its
+# names extend, and the module that defines the facets its conditional parts are keyed to; its core assumes no
+# store, transport or payload format. Its version is carried only by the release tag events-and-messaging-{MAJOR.MINOR.PATCH}.
+module_uuid: 8f48321c-d774-4920-8936-499a42d35c5e
+module_slug: events-and-messaging
+module_name: "Events and messaging"
+module_purpose: "How events published between services are named, what every payload carries, and how a consumer proves it has handled an event."
+standing: active
+classifications:
+  domain: [technology]
+requires:
+  - {module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d, module_slug: design-principles}
+  - {module_uuid: 7aba3f24-bb93-40ee-a853-e4f26a9a798a, module_slug: naming-rules}
+  - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
+conditional_parts:
+  - facet_slug: datastore-dynamodb
+    cites_modules:
+      - {module_uuid: 4669bde4-091b-4277-b7d6-9fc5b966d56e, module_slug: dynamodb-item-design}
+  - facet_slug: event-transport-eventbridge
