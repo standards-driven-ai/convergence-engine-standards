@@ -18,7 +18,7 @@ The shapes a DynamoDB item schema's keys take. A designer picks one of them for 
 
 ## Shape
 
-A shape's value, which an item schema specification names in `sort_key_shape`, is its heading in lower kebab case: `single-static-item`, `collection-of-independent-items`, `parent-and-child`, `multi-level-time-hierarchy`, `parallel-independent-collections`, `discovery-without-known-partition-keys`, `generic-lock-across-entity-types`, `lock-bound-to-one-entity-type`, `unique-value-within-a-scope`, `append-only-event-log`, `at-a-glance-overview-item`.
+Each shape's value, which an item schema specification names in `sort_key_shape`, is registered in `registry:sort-key-shapes`.
 
 ### 1. Single Static Item
 

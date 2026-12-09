@@ -34,6 +34,7 @@ The fields every published event's payload builds on, whatever the event type. T
 - `events-and-messaging#recommended-names-exact` Where a recommended field applies, it takes exactly the name above.
 - `events-and-messaging#self-contained` A payload is self-contained: a consumer acts on it without calling the publisher back. Assume several consumers, and never shape a payload around one of them.
 - `events-and-messaging#facts-not-commands` An event states a fact in the past tense, never a command. A command goes to the service that carries it out, never onto the bus.
+- `events-and-messaging#one-type-per-meaning` An event type has one meaning: one kind of fact, never two kinds told apart by a field of its payload, so a consumer subscribes to exactly the facts it acts on.
 
 ## Example
 

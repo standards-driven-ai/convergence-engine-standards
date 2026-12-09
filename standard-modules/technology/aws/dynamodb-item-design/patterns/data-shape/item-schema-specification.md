@@ -27,7 +27,7 @@ Every parameter is required unless marked optional.
 | `table` | The table the items live in |
 | `partition_key_pattern` | The partition-key pattern, variables in angle brackets |
 | `sort_key_pattern` | The sort-key pattern, variables in angle brackets |
-| `sort_key_shape` | The shape it takes, by its value in `pattern:sort-key-shapes` |
+| `sort_key_shape` | The shape it takes from `pattern:sort-key-shapes`: a value of `registry:sort-key-shapes` |
 | `fields` | Each field: `name`; `type`, one of `STRING`, `INTEGER`, `NUMERIC`, `BOOLEAN`, `TIMESTAMP`, `DATE`, `RECORD`; an optional `description`; and, for a `RECORD`, its nested `fields` in the same form |
 | `variable_elements` | Optional. The variable elements of the keys |
 
