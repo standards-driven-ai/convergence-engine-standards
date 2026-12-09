@@ -8,7 +8,7 @@ THIRD_UUID = "6a2d9c41-7e3b-4f58-8a19-0c5e2b7d3f64"
 SLUG_LINE = "use_case_slug: renew-a-library-loan\n"
 
 
-def later_version(text: str, version_uuid: str, slug: str, superseded_uuid: str) -> str:
+def replacing_use_case(text: str, version_uuid: str, slug: str, superseded_uuid: str) -> str:
     return changed(
         text,
         (f"use_case_uuid: {FIRST_UUID}\n", f"use_case_uuid: {version_uuid}\n"),

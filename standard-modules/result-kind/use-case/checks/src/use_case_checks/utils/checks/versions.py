@@ -14,8 +14,8 @@ def check_versions(use_case: UseCase, chain: SupersessionChain) -> list[Finding]
         return [Finding(CheckCode.VERSIONS, SUPERSEDES, f"names {chain.unresolved_uuid}, and no use case beside this file has that UUID")]
     findings: list[Finding] = []
     earlier_names: dict[str, set[str]] = {}
-    for version in chain.earlier_versions:
-        for criterion in version.entries(*CRITERION_PARTS):
+    for superseded in chain.superseded_use_cases:
+        for criterion in superseded.entries(*CRITERION_PARTS):
             if criterion.identifier:
                 earlier_names.setdefault(criterion.identifier, set()).add(criterion.short_name)
     findings.extend(

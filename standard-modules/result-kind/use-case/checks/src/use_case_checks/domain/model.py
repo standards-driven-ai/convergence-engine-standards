@@ -142,5 +142,5 @@ class UseCase:
 class SupersessionChain:
     """The versions a use case supersedes, newest first, and the UUID the chain could not follow, if any."""
 
-    earlier_versions: tuple[UseCase, ...]
+    superseded_use_cases: tuple[UseCase, ...]
     unresolved_uuid: str | None

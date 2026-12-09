@@ -23,7 +23,7 @@ A use case states what one actor needs to achieve with a product, how the produc
 
 ## The Record
 
-A use case is a Markdown record of the kind declared in `record-kinds.yaml`: revised in place, identified by a standing UUID, held in a workspace. The kernel's record header rules apply to it unchanged (the kernel's `artifact-types/registry.md` § The Record Header).
+A use case is a Markdown record of the kind declared in `record-kinds.yaml`: sealed once confirmed, identified by a standing UUID, held in a workspace. The kernel's record header rules apply to it unchanged (the kernel's `artifact-types/registry.md` § The Record Header).
 
 ### Header
 
@@ -191,8 +191,9 @@ Each identifier is unique within the use case. A reference object citing a part 
 
 ### Versions of a Use Case
 
-- A use case is stored once and revised in place, before and after it is confirmed. It carries no version field, no version number in its slug or file name, and no copy of an earlier state: git and the kernel's version tool hold its versions (the kernel's `guideline:versioning` § A Record's Number; `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`). Semantic versioning applies only to this definition (§ Versioning This Definition).
-- A use case that replaces another, rather than revising it, is a new record with its own slug, named for its subject, that names the one it replaces in `supersedes`; it starts as a draft and is in force once confirmed.
+- A use case is stored once. It carries no version field, no version number in its slug or file name, and no copy of an earlier state: git and the kernel's version tool hold its versions (the kernel's `guideline:versioning` § A Record's Number; `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`). Semantic versioning applies only to this definition (§ Versioning This Definition).
+- While a use case is a draft it is revised in place, however many times.
+- Once confirmed it is sealed (`record-kinds.yaml`). A change to it is a new use case with its own slug, named for its subject, that names the one it replaces in `supersedes`; it starts as a draft and is in force once confirmed.
 - A criterion number is never reused for a different criterion. A criterion that carries over unchanged keeps its number and short name; a dropped one leaves a gap; a new or changed one takes the next number never used, in the use case or in one it supersedes.
 - A reference to a use case cites its UUID and the commit it was read at (the kernel's `guideline:versioning` § Citations); where use cases supersede one another, the one in force is the head of the chain.
 
@@ -292,7 +293,7 @@ Both are about a fictional library catalogue. The UUIDs in them name no real rec
 
 ## Decisions Behind This Definition
 
-Each ruling-sized choice is a Decision in this module's `decisions/`, listed in the repository's `decisions/registry.md`: the parts and the two improvements, the forms that make flows and coverage checkable, the split of checks between this definition and a producer, confirmation, versioning, the Constraints part, and which open questions a use case carries.
+Each ruling-sized choice is a Decision in this module's `decisions/`, listed in the repository's `decisions/registry.md`: the parts and the two improvements, the forms that make flows and coverage checkable, the split of checks between this definition and a producer, confirmation, versioning, the home and the product a use case names, the Constraints part, and which open questions a use case carries.
 
 ## Template
 
