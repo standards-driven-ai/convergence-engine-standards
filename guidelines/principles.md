@@ -38,4 +38,4 @@ How a principle is recorded, where it lives, how standards and Decisions name it
 
 - **Tensions are declared once, between two principles.** A tension is one `tension` record naming both principles, kept in the narrowest principles module that holds or requires both.
 - It states the posture it turns on and which principle leads under each of its states; one with no posture stays a warning until a Decision in the selecting repository settles it.
-- An exception, a waiver or a Decision that sets a principle aside names it in `principles_set_aside`; lint lists each such pair that has no tension record.
+- An exception, a waiver or a Decision that sets a principle aside names it in the kernel's `principles_set_aside`, and lint lists each such pair that has no tension record (`TENSION_UNDECLARED`; the kernel's `guideline:writing-records` § Principles).
