@@ -10,6 +10,7 @@ principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 694a8579-c14a-4d9c-89f2-7d1aca6b1f85, record_title: "Build for Confirmed Needs"}
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T16:16:50Z"}
 revises:
   - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification", part: "the technology domain's sub-classification is `stack`"}
   - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order", part: "a cross-over rule's separate part loads only when the other slot is filled, its condition naming a slot"}

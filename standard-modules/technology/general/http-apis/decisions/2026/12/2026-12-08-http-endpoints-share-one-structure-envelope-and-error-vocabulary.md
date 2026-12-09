@@ -11,6 +11,7 @@ principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 9318b612-7fdc-409d-9afa-cb1dcb66a28e, record_title: "Typed Errors, Translated at the Edge"}
   - {record_kind: principle, record_uuid: 4154ba71-8b0f-4a47-808c-8ad9b0760e95, record_title: "Follow the Precedent or Explain the Deviation"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T16:16:50Z"}
 related_records:
   - {record_kind: decision, record_uuid: c1737023-31c7-4da1-aefb-0586b66b0dce, record_title: "Validation keeps its fixed order and reports every failure it can determine in one response"}
 related_paths: [standard-modules/technology/general/http-apis]

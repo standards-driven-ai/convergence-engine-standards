@@ -10,6 +10,7 @@ principles:
   - {record_kind: principle, record_uuid: de34d767-ac4d-4794-9bf1-627edc50bdeb, record_title: "One Order of Validation"}
   - {record_kind: principle, record_uuid: 90aed28f-0b42-4471-8404-6da27fc0116d, record_title: "Validate Once at the Boundary"}
   - {record_kind: principle, record_uuid: 50217f3e-3904-4e53-bccf-0bcf7d29ef47, record_title: "Reject, Don't Coerce"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T16:16:50Z"}
 related_paths: [standard-modules/technology/general/design-principles/principles/one-order-of-validation.md, standard-modules/technology/general/http-apis/patterns/data-shape/error-block.md]
 ---
 
