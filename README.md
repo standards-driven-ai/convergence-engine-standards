@@ -2,7 +2,7 @@
 
 The official standards shared between convergence engines: what several engines adopt, as distinct from what every engine needs unchanged, which is the kernel's (`convergence-engine-kernel`, `guideline:repository-routing`). Engines select these standards and pin them at a version. No personal data belongs here.
 
-A ratified Decision carries a mark recording when it was ratified (`stated_at`, UTC) and by which member (`member_uuid`); none is in force until it reaches the default branch.
+A ratified Decision carries a ratification mark, and none is in force until it reaches the default branch (the kernel's `guideline:members-and-grants` § Ratifying a Record; `decision:2026-11-26-status-fields-are-named-per-vocabulary`).
 
 ## Modules
 
