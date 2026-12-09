@@ -6,6 +6,7 @@ record_schema_version: 1
 scope: use-case
 decided_on: 2026-12-09
 concerns: [repository-structure]
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T13:22:19Z"}
 related_records:
   - {record_kind: decision, record_uuid: 6b15c707-d344-4cea-9e57-0116a23937c3, record_title: "A confirmed use case changes only by a new version, and the definition is versioned by what a conforming use case could fail"}
 related_paths: [standard-modules/result-kind/use-case/definition.md, standard-modules/result-kind/use-case/record-kinds.yaml]
