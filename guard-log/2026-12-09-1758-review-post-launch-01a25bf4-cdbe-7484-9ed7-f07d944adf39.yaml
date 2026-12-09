@@ -1,0 +1,29 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25bf4-cdbe-7484-9ed7-f07d944adf39
+ran_at: 2026-12-09T17:58:00Z
+branch: review/post-launch
+mode: agentic
+# Range reviewed: this branch, review/post-launch, round 1 (a859ace..1a8b138).
+reviewed_head: 1a8b138be0e71a3b7309b9d668a9053a5c4b1b74
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: versioning-semantics, class: violation, note: "the ratified AWS Decision was edited in place; restored, and a new draft Decision revises it"}
+  - {by: standards-conformance, class: violation, note: "the new Decision's title and slug said facet where its ruling says facet instance; renamed"}
+  - {by: intake-completeness, class: violation, note: "the description lacked ask 5, a ratification list, the battery state and the persisted-state deferral; completed"}

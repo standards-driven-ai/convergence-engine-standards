@@ -1,0 +1,30 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25bf3-2d25-752a-81fa-a17cf249e2ea
+ran_at: 2026-12-09T17:56:00Z
+branch: review/post-launch
+mode: agentic
+# Range reviewed: standards #4: the 16:16:50Z edits after round 2 (c5153fc..c72c37c).
+reviewed_head: c72c37ca68e9d14097c1c140f9719326ea1a7068
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+  - ratification-backing
+catches:
+  - {by: privacy-and-forbidden-names, class: violation, note: "a Decision point named a repository by a working name; it now names the producing engine"}
+  - {by: standards-conformance, class: violation, note: "two Checks rows described the old checked_against shape; rewritten to the ruled standard-citation form"}
+  - {by: reference-semantics, class: violation, note: "a Checks cell pointed below for the citation form; it now cites § Shape"}
+  - {by: reference-semantics, class: violation, note: "one sentence credited two rules to one Decision; the § Versioning citation is split"}
