@@ -1,6 +1,6 @@
 # The `use-case` Result Kind
 
-> **Draft.** It starts from the use-case format proven on the group's website and adds two improvements (§ Where This Format Came From; `decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`). The rulings it rests on are Decisions in this module's `decisions/` (§ Decisions Behind This Definition); those ratified carry the mark, and none is in force until it reaches the default branch.
+It starts from the use-case format proven on the group's website and adds two improvements (§ Where This Format Came From; `decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`). The rulings it rests on are the ratified Decisions in this module's `decisions/` (§ Decisions Behind This Definition).
 
 ## Summary
 

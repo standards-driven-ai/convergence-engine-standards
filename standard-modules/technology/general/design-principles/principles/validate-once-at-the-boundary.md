@@ -4,7 +4,7 @@ principle_slug: validate-once-at-the-boundary
 title: "Validate Once at the Boundary"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Validate Once at the Boundary

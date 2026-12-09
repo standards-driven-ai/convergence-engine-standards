@@ -1,0 +1,25 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b85-c57e-7312-b484-487f1248887f
+ran_at: 2026-12-09T15:56:00Z
+branch: records/standing-active
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - intake-completeness
+  - ratification-backing
+  - reference-integrity
+  - ruling-conformance
+  - standards-conformance
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: ruling-conformance, class: violation, note: "re-run on the principles_set_aside ruling: the new Decision revised only § Decision of the 2026-12-08 Decision, whose § Consequences also names outweighs; now revises both"}
+  - {by: standards-conformance, class: violation, note: "same: revises § Consequences too"}
+  - {by: decision-retrospective, class: violation, note: "same: revises § Consequences too"}
+  - {by: reference-integrity, class: violation, note: "guideline:principles § Tensions named the kernel's field and lint notice without their owner; now cites the kernel's guideline:writing-records § Principles"}
+  - {by: standards-conformance, class: advisory, note: "the new Decision's Rationale gave no reason for activating the guideline; added"}
+  - {by: intake-completeness, class: advisory, note: "description § Review battery still said guideline:principles kept draft; rewritten"}

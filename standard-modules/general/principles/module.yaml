@@ -1,5 +1,5 @@
 # The general principles module's manifest (the kernel's artifact-types/registry.md § Module
-# Manifest). Draft: not ratified. It holds the principles
+# Manifest). It holds the principles
 # that hold in every line of work, one principle record each under principles/, so it carries no domain and sits in
 # general/. A standard that names one of these principles requires this module directly. Its version is carried only by
 # the release tag principles-{MAJOR.MINOR.PATCH}.
@@ -7,4 +7,4 @@ module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2
 module_slug: principles
 module_name: "Principles"
 module_purpose: "The principles that hold in every line of work, each defined once, for standards and Decisions to name rather than restate."
-standing: draft
+standing: active

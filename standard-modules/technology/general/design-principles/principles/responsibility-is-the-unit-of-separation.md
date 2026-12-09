@@ -4,7 +4,7 @@ principle_slug: responsibility-is-the-unit-of-separation
 title: "Responsibility Is the Unit of Separation"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Responsibility Is the Unit of Separation
