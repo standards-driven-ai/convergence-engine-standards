@@ -22,7 +22,7 @@ CHECKS_FIELD = "checks"
 CHECK_ENTRY_FIELDS = ("check", "outcome")
 
 IMPLEMENTS_FIELD = "implements"
-DESIGN_WORK_FIELDS = ("design_uuid", "design_version", "fulfils")
+DESIGN_WORK_FIELDS = ("design_uuid", "read_at_commit", "fulfils")
 UPKEEP_FIELDS = ("standard", "scope")
 UPKEEP_STANDARD_FIELDS = ("reference", "version")
 

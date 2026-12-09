@@ -1,7 +1,5 @@
 # The `merge-proposal` Result Kind
 
-Version 0.1.0 (its release tag, `merge-proposal-0.1.0`).
-
 > **Draft.** The ruling it rests on is a Decision in this module's `decisions/` (§ Decisions Behind This Definition); a ratified Decision carries the mark, and none is in force until it reaches the default branch.
 
 ## Summary
@@ -52,7 +50,7 @@ No other field or sub-field appears. A full commit hash is the commit's whole he
 | Sub-field | Holds | Always present |
 | --- | --- | --- |
 | `design_uuid` | The ratified technical design it builds against, by its UUID | yes |
-| `design_version` | The exact version of that design it builds against | yes |
+| `read_at_commit` | The commit that design was read at, as a full commit hash: a merged commit on the first-parent line of the default branch of the repository that holds it, never a branch commit (the kernel's `guideline:versioning` § Citations) | yes |
 | `fulfils` | The design's use cases or responsibilities it fulfils, by id | yes, at least one |
 
 ### `implements` for Upkeep
@@ -79,7 +77,7 @@ One family: rule-based checks, stated so a program implements them exactly, and 
 | Check | Fails when |
 | --- | --- |
 | `MERGE_PROPOSAL_FIELDS` | A field or sub-field marked always present is missing; a field or sub-field the shape does not name appears; a field that holds sub-fields is not a mapping; `checked_against.standards` is not a mapping; `checks` is not a list of at least one entry, or an entry is not a mapping of `check` and `outcome` |
-| `MERGE_PROPOSAL_IMPLEMENTS` | `implements` is not a mapping; it holds neither form, sub-fields of both, or a sub-field of neither; a sub-field of its form is missing; `design_uuid` is not a UUID; `design_version` is not a version; `fulfils` is not a list of at least one id; `standard` lacks `reference` or `version`, or holds anything else; `reference` is not `kind:slug`; `version` is neither a version nor a full commit hash; `scope` is not one line of text |
+| `MERGE_PROPOSAL_IMPLEMENTS` | `implements` is not a mapping; it holds neither form, sub-fields of both, or a sub-field of neither; a sub-field of its form is missing; `design_uuid` is not a UUID; `read_at_commit` is not a full commit hash; `fulfils` is not a list of at least one id; `standard` lacks `reference` or `version`, or holds anything else; `reference` is not `kind:slug`; `version` is neither a version nor a full commit hash; `scope` is not one line of text |
 | `MERGE_PROPOSAL_VALUES` | A commit is not a full commit hash; `proposal.id`, a branch, `repository.clone`, `repository.workspace_reference` or a check's name is not text; `proposal.address` is not an `https://` or `http://` address; a standard module's slug is not words joined by hyphens, or its value is neither a version nor a full commit hash; a check's name repeats; an `outcome` is not `passed` or `failed`; `status` is not one of the four |
 | `MERGE_PROPOSAL_STATE` | `status` is `merged` and `merge_commit` is missing; `merge_commit` is present and `status` is not `merged` |
 
@@ -99,11 +97,11 @@ It takes one or more files, prints one finding per line, `{file}: {check} {field
 
 ### What These Checks Leave to the Producer
 
-Whether each listed check was in fact run on `head.commit`; whether the result was updated when the head moved; whether `implements` names the right design or standard; and whether the proposal exists at its address with the state stated. Only the producer, which ran the checks and opened the proposal, can tell.
+Whether each listed check was in fact run on `head.commit`; whether `implements.read_at_commit` is a merged commit on the first-parent line of the design's repository; whether the result was updated when the head moved; whether `implements` names the right design or standard; and whether the proposal exists at its address with the state stated. Only the producer, which ran the checks and opened the proposal, can tell.
 
 ## Versioning This Definition
 
-The version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds a version number.
+This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design has no version of its own: a result names the design by its UUID and the commit it was read at, and semver is kept for public releases (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`).
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |

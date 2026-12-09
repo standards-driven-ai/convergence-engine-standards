@@ -82,8 +82,8 @@ def test_is_uuid_takes_only_the_canonical_form() -> None:
 
 
 def test_is_web_address_takes_https_and_http_with_something_after_the_scheme() -> None:
-    assert is_web_address("https://git.example.org/team/crosstable/pulls/12")
+    assert is_web_address("https://git.example.org/team/example-app/pulls/12")
     assert is_web_address("http://git.example.org/12")
     assert not is_web_address("https://")
-    assert not is_web_address("ssh://git.example.org/team/crosstable.git")
+    assert not is_web_address("ssh://git.example.org/team/example-app.git")
     assert not is_web_address(12)

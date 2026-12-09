@@ -15,7 +15,7 @@ base:
 # For design work:
 implements:
   design_uuid: {the ratified technical design's UUID}
-  design_version: {that design's exact version, MAJOR.MINOR.PATCH}
+  read_at_commit: {the merged commit the design was read at, on the first-parent line of its repository's default branch}
   fulfils: [{each use case or responsibility of the design it fulfils, by id}]
 # For upkeep, instead:
 # implements:

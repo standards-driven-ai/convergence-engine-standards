@@ -6,7 +6,7 @@ record_schema_version: 1
 scope: merge-proposal
 decided_on: 2026-12-09
 concerns: [change-control]
-ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T12:09:12Z"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T15:30:15Z"}
 related_paths: [standard-modules/result-kind/merge-proposal/definition.md, standard-modules/result-kind/merge-proposal/checks]
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
@@ -23,7 +23,7 @@ An engine that turns a ratified design into code hands over a reference to a mer
 ## Decision
 
 1. **`merge-proposal` is a result kind, defined by this module**, like `use-case`: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, with its shape, its checks and its versioning here.
-2. **The shape is the one the implementation engine's two ratified Decisions rule**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design's UUID and exact version, and what of it is fulfilled) and one for upkeep (the cited standard in force it is made under, and its scope).
+2. **The shape is the one the implementation engine's two ratified Decisions rule**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design's UUID and the merged commit it was read at, in the kernel's citation form, and what of it is fulfilled) and one for upkeep (the cited standard in force it is made under, and its scope).
 3. **A result describes exactly one head commit**, and is updated to the new head, with its checks run again, when new commits land.
 4. **A host's pull request, merge request or change proposal is a merge proposal**, and no field name names a host's vendor.
 5. **Supply by a person is not allowed:** the rulings it rests on name an engine as the producer.
@@ -33,7 +33,7 @@ The standard: `standard-modules/result-kind/merge-proposal/definition.md` § Who
 
 ## Rationale
 
-A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision does not reopen it, but gives it the home and the checks a result kind has.
+A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision does not reopen it, but gives it the home and the checks a result kind has. One sub-field follows the kernel instead: a design is named by its UUID and the commit it was read at, not by a version, because the kernel writes no version number into a record and keeps semver for public releases (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
 
 Describing one head commit keeps the result a snapshot of what was checked: checks claimed for one commit say nothing about the next, so a result that followed the branch without being checked again would claim checks for code they were never run on. A name and fields free of any host's terms let the result describe any host's unit of proposed code, and let a reader understand it without knowing which host holds it.
 

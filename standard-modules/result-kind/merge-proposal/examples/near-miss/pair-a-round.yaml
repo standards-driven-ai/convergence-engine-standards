@@ -1,10 +1,10 @@
 # The conforming design-work example with six defects (definition.md § Examples); expected-findings.yaml lists the
 # findings it must produce, and no others. Fictional: nothing here names a real repository, design, commit or address.
-repository: {clone: "https://git.example.org/team/crosstable.git", workspace_reference: crosstable}
-proposal: {id: "12", address: "https://git.example.org/team/crosstable/pulls/12", pull_request_number: 12}
+repository: {clone: "https://git.example.org/team/example-app.git", workspace_reference: example-app}
+proposal: {id: "12", address: "https://git.example.org/team/example-app/pulls/12", pull_request_number: 12}
 head: {branch: feature/pairings, commit: 3f9c2a1}
 base: {branch: main, commit: 9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b}
-implements: {design_uuid: 1b4e28ba-2fa1-4d3b-8a5f-6c2d9e0f7a31, design_version: 1.2.0, fulfils: [pair-a-round], scope: "pairing rules"}
+implements: {design_uuid: 1b4e28ba-2fa1-4d3b-8a5f-6c2d9e0f7a31, read_at_commit: 5e1d7c3b9a2f4e6d8c0b1a2f3e4d5c6b7a8f9e0d, fulfils: [pair-a-round], scope: "pairing rules"}
 checked_against: {standards: {http-apis: 1.0.0}}
 checks: [{check: tests, outcome: passed}, {check: types, outcome: skipped}]
 state: {status: merged}

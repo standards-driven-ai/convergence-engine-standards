@@ -49,16 +49,17 @@ def test_a_stray_sub_field_beside_one_form_is_named(design_work: Result) -> None
 
 
 def test_a_missing_design_work_sub_field_is_named(design_work: Result) -> None:
-    del design_work["implements"]["design_version"]
+    del design_work["implements"]["read_at_commit"]
 
-    assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.design_version")]
+    assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.read_at_commit")]
 
 
 @pytest.mark.parametrize(
     ("sub_field", "value"),
     [
         ("design_uuid", "1B4E28BA-2FA1-4D3B-8A5F-6C2D9E0F7A31"),
-        ("design_version", "1.2"),
+        ("read_at_commit", "5e1d7c3"),
+        ("read_at_commit", "1.2.0"),
         ("fulfils", []),
         ("fulfils", "pair-a-round"),
         ("fulfils", ["pair-a-round", ""]),

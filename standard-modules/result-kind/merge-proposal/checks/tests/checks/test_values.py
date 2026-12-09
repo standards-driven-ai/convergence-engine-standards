@@ -18,7 +18,7 @@ def test_both_conforming_examples_pass(design_work: Result, upkeep: Result) -> N
         ("repository", "clone", ""),
         ("repository", "workspace_reference", None),
         ("proposal", "id", 12),
-        ("proposal", "address", "git.example.org/team/crosstable/pulls/12"),
+        ("proposal", "address", "git.example.org/team/example-app/pulls/12"),
         ("head", "branch", ""),
         ("head", "commit", "3f9c2a1"),
         ("base", "branch", 7),

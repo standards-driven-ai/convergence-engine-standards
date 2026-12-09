@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from merge_proposal_checks.domain.check_codes import CheckCode
 from merge_proposal_checks.domain.model import Finding, ResultDocument
 from merge_proposal_checks.domain.shape import DESIGN_WORK_FIELDS, IMPLEMENTS_FIELD, UPKEEP_FIELDS, UPKEEP_STANDARD_FIELDS
-from merge_proposal_checks.utils.formats import is_one_line_text, is_reference, is_text, is_uuid, is_version, is_version_or_full_commit
+from merge_proposal_checks.utils.formats import is_full_commit, is_one_line_text, is_reference, is_text, is_uuid, is_version_or_full_commit
 
 MISSING = "is missing"
 
@@ -36,8 +36,8 @@ def _design_work_findings(implements: Mapping[object, object]) -> list[Finding]:
     findings = _missing_findings(implements, DESIGN_WORK_FIELDS, IMPLEMENTS_FIELD)
     if "design_uuid" in implements and not is_uuid(implements["design_uuid"]):
         findings.append(_finding(f"{IMPLEMENTS_FIELD}.design_uuid", "is not a UUID"))
-    if "design_version" in implements and not is_version(implements["design_version"]):
-        findings.append(_finding(f"{IMPLEMENTS_FIELD}.design_version", "is not a version, MAJOR.MINOR.PATCH"))
+    if "read_at_commit" in implements and not is_full_commit(implements["read_at_commit"]):
+        findings.append(_finding(f"{IMPLEMENTS_FIELD}.read_at_commit", "is not a full commit hash"))
     if "fulfils" in implements:
         fulfils = implements["fulfils"]
         if not isinstance(fulfils, list) or not fulfils or not all(is_text(item) for item in fulfils):

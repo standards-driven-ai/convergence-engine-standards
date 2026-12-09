@@ -1,7 +1,7 @@
 # A conforming merge-proposal result for upkeep (definition.md § Examples). Fictional: nothing here names a real
 # repository, standard, commit or address.
-repository: {clone: "https://git.example.org/team/crosstable.git"}
-proposal: {id: "15", address: "https://git.example.org/team/crosstable/pulls/15"}
+repository: {clone: "https://git.example.org/team/example-app.git"}
+proposal: {id: "15", address: "https://git.example.org/team/example-app/pulls/15"}
 head: {branch: upkeep/date-library, commit: 5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80}
 base: {branch: main, commit: 0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c}
 implements: {standard: {reference: "guideline:dependencies-and-supply-chain", version: 0.2.0}, scope: "dependency update: a date library from 4.1.0 to 4.2.1"}
