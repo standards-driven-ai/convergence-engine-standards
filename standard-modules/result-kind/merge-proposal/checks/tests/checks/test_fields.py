@@ -52,8 +52,8 @@ def test_the_optional_sub_fields_may_be_present_or_absent(design_work: Result) -
     assert check_fields(design_work) == []
 
 
-def test_standards_that_are_not_a_mapping_are_named(design_work: Result) -> None:
-    design_work["checked_against"]["standards"] = ["http-apis"]
+def test_standards_that_are_not_a_list_are_named(design_work: Result) -> None:
+    design_work["checked_against"]["standards"] = {"http-apis": "1.0.0"}
 
     assert located(check_fields(design_work)) == [(FIELDS, "checked_against.standards")]
 

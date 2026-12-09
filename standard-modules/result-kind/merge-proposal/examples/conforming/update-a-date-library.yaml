@@ -4,7 +4,7 @@ repository: {clone: "https://git.example.org/team/example-app.git"}
 proposal: {id: "15", address: "https://git.example.org/team/example-app/pulls/15"}
 head: {branch: upkeep/date-library, commit: 5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80}
 base: {branch: main, commit: 0f1e2d3c4b5a69788796a5b4c3d2e1f00f1e2d3c}
-implements: {standard: {reference: "guideline:dependencies-and-supply-chain", version: 0.2.0}, scope: "dependency update: a date library from 4.1.0 to 4.2.1"}
-checked_against: {kernel: 9ee3324761b3ba2c1aac9cb47848f4238f87ff20, standards: {}}
+implements: {standard: {module_uuid: 475cfb69-af00-41f7-ab2d-f1527ce21547, module_slug: dependencies, version: 0.2.0}, scope: "dependency update: a date library from 4.1.0 to 4.2.1"}
+checked_against: {kernel: 9ee3324761b3ba2c1aac9cb47848f4238f87ff20, standards: []}
 checks: [{check: tests, outcome: passed}, {check: lint, outcome: passed}]
 state: {status: merged, merge_commit: 7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b}

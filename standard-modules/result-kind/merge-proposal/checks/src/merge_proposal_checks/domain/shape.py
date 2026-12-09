@@ -22,9 +22,10 @@ CHECKS_FIELD = "checks"
 CHECK_ENTRY_FIELDS = ("check", "outcome")
 
 IMPLEMENTS_FIELD = "implements"
-DESIGN_WORK_FIELDS = ("design_uuid", "read_at_commit", "fulfils")
+DESIGN_WORK_FIELDS = ("design_uuid", "fulfils")
 UPKEEP_FIELDS = ("standard", "scope")
-UPKEEP_STANDARD_FIELDS = ("reference", "version")
+# A standard module, cited by UUID, slug and version, in `implements.standard` and each `checked_against.standards` entry.
+STANDARD_CITATION_FIELDS = ("module_uuid", "module_slug", "version")
 
 OUTCOMES = ("passed", "failed")
 STATUSES = ("draft", "open", "merged", "closed")

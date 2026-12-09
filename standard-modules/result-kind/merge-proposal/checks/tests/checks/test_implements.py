@@ -49,17 +49,15 @@ def test_a_stray_sub_field_beside_one_form_is_named(design_work: Result) -> None
 
 
 def test_a_missing_design_work_sub_field_is_named(design_work: Result) -> None:
-    del design_work["implements"]["read_at_commit"]
+    del design_work["implements"]["fulfils"]
 
-    assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.read_at_commit")]
+    assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.fulfils")]
 
 
 @pytest.mark.parametrize(
     ("sub_field", "value"),
     [
         ("design_uuid", "1B4E28BA-2FA1-4D3B-8A5F-6C2D9E0F7A31"),
-        ("read_at_commit", "5e1d7c3"),
-        ("read_at_commit", "1.2.0"),
         ("fulfils", []),
         ("fulfils", "pair-a-round"),
         ("fulfils", ["pair-a-round", ""]),
@@ -78,7 +76,7 @@ def test_a_missing_upkeep_sub_field_is_named(upkeep: Result) -> None:
 
 
 def test_a_standard_that_is_not_a_mapping_is_named(upkeep: Result) -> None:
-    upkeep["implements"]["standard"] = "guideline:dependencies-and-supply-chain"
+    upkeep["implements"]["standard"] = "dependencies"
 
     assert located(check_implements(upkeep)) == [(IMPLEMENTS, "implements.standard")]
 
@@ -95,7 +93,12 @@ def test_a_standard_missing_its_version_or_holding_more_is_named(upkeep: Result)
 
 @pytest.mark.parametrize(
     ("sub_field", "value"),
-    [("reference", "dependencies-and-supply-chain"), ("version", "main")],
+    [
+        ("module_uuid", "dependencies"),
+        ("module_slug", "Dependencies"),
+        ("version", "main"),
+        ("version", "5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80"),
+    ],
 )
 def test_a_standard_sub_field_out_of_its_form_is_named(upkeep: Result, sub_field: str, value: str) -> None:
     upkeep["implements"]["standard"][sub_field] = value
@@ -103,10 +106,10 @@ def test_a_standard_sub_field_out_of_its_form_is_named(upkeep: Result, sub_field
     assert located(check_implements(upkeep)) == [(IMPLEMENTS, f"implements.standard.{sub_field}")]
 
 
-def test_a_standard_pinned_by_commit_passes(upkeep: Result) -> None:
-    upkeep["implements"]["standard"]["version"] = "5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f80"
+def test_a_design_cited_with_a_commit_is_named(design_work: Result) -> None:
+    design_work["implements"]["read_at_commit"] = "5e1d7c3b9a2f4e6d8c0b1a2f3e4d5c6b7a8f9e0d"
 
-    assert check_implements(upkeep) == []
+    assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.read_at_commit")]
 
 
 def test_a_scope_of_more_than_one_line_is_named(upkeep: Result) -> None:

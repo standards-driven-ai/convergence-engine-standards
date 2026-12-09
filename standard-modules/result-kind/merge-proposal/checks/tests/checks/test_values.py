@@ -38,27 +38,35 @@ def test_an_absent_field_or_one_that_is_not_a_mapping_is_left_to_the_fields_chec
     del design_work["head"]["commit"]
     design_work["base"] = "main"
     design_work["checks"] = "tests passed"
-    design_work["checked_against"]["standards"] = ["http-apis"]
+    design_work["checked_against"]["standards"] = {"http-apis": "1.0.0"}
 
     assert check_values(design_work) == []
 
 
 def test_a_standard_module_with_a_slug_out_of_form_is_named(design_work: Result) -> None:
-    design_work["checked_against"]["standards"] = {"HTTP APIs": "1.0.0"}
+    design_work["checked_against"]["standards"][0]["module_slug"] = "HTTP APIs"
 
-    assert located(check_values(design_work)) == [(VALUES, "checked_against.standards.HTTP APIs")]
-
-
-def test_a_standard_module_with_neither_a_version_nor_a_commit_is_named(design_work: Result) -> None:
-    design_work["checked_against"]["standards"] = {"http-apis": "latest"}
-
-    assert located(check_values(design_work)) == [(VALUES, "checked_against.standards.http-apis")]
+    assert located(check_values(design_work)) == [(VALUES, "checked_against.standards[0].module_slug")]
 
 
-def test_a_standard_module_pinned_by_commit_passes(design_work: Result) -> None:
-    design_work["checked_against"]["standards"] = {"http-apis": "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"}
+def test_a_standard_module_with_no_version_or_a_stray_sub_field_is_named(design_work: Result) -> None:
+    design_work["checked_against"]["standards"][0]["version"] = "latest"
+    design_work["checked_against"]["standards"].append({"module_slug": "http-apis", "commit": "1.0.0"})
+    design_work["checked_against"]["standards"].append("http-apis")
 
-    assert check_values(design_work) == []
+    assert located(check_values(design_work)) == [
+        (VALUES, "checked_against.standards[0].version"),
+        (VALUES, "checked_against.standards[1].module_uuid"),
+        (VALUES, "checked_against.standards[1].version"),
+        (VALUES, "checked_against.standards[1].commit"),
+        (VALUES, "checked_against.standards[2]"),
+    ]
+
+
+def test_a_standard_module_pinned_by_commit_is_named(design_work: Result) -> None:
+    design_work["checked_against"]["standards"][0]["version"] = "9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d3e2f1a0b"
+
+    assert located(check_values(design_work)) == [(VALUES, "checked_against.standards[0].version")]
 
 
 def test_a_check_named_twice_or_not_by_text_is_named(design_work: Result) -> None:

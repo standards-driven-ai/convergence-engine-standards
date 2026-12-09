@@ -7,7 +7,8 @@ from merge_proposal_checks.domain.check_codes import CheckCode
 from merge_proposal_checks.domain.model import Finding, ResultDocument
 from merge_proposal_checks.domain.shape import CHECKS_FIELD, OUTCOMES, STATUSES
 from merge_proposal_checks.utils.document import mapping_at
-from merge_proposal_checks.utils.formats import is_full_commit, is_slug, is_text, is_version_or_full_commit, is_web_address
+from merge_proposal_checks.utils.formats import is_full_commit, is_text, is_web_address
+from merge_proposal_checks.utils.standard_citation import citation_problems
 
 NOT_TEXT = "is not text"
 NOT_FULL_COMMIT = "is not a full commit hash"
@@ -39,15 +40,15 @@ def check_values(document: ResultDocument) -> list[Finding]:
 
 def _standards_findings(document: ResultDocument) -> list[Finding]:
     checked_against = mapping_at(document, "checked_against")
-    standards = mapping_at(checked_against, "standards") if checked_against is not None else None
-    if standards is None:
+    standards = checked_against.get("standards") if checked_against is not None else None
+    if not isinstance(standards, list):
         return []
     findings = []
-    for slug, version in standards.items():
-        if not is_slug(slug):
-            findings.append(_finding(f"checked_against.standards.{slug}", "is not a standard module's slug, words joined by hyphens"))
-        elif not is_version_or_full_commit(version):
-            findings.append(_finding(f"checked_against.standards.{slug}", "is neither a version nor a full commit hash"))
+    for position, citation in enumerate(standards):
+        at = f"checked_against.standards[{position}]"
+        findings += [
+            _finding(at if sub_field is None else f"{at}.{sub_field}", reason) for sub_field, reason in citation_problems(citation)
+        ]
     return findings
 
 

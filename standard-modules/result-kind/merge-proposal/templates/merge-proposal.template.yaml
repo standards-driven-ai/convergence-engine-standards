@@ -15,15 +15,15 @@ base:
 # For design work:
 implements:
   design_uuid: {the ratified technical design's UUID}
-  read_at_commit: {the merged commit the design was read at, on the first-parent line of its repository's default branch}
   fulfils: [{each use case or responsibility of the design it fulfils, by id}]
 # For upkeep, instead:
 # implements:
-#   standard: {reference: "{kind:slug}", version: {the version of the repository or standard module that holds it}}
+#   standard: {module_uuid: {the standard module's UUID}, module_slug: {its slug}, version: {its version, MAJOR.MINOR.PATCH}}
 #   scope: "{what it changes, in one line}"
 checked_against:
   kernel: {the kernel's full commit}
-  standards: {{each standard module's slug}: {its version, or its full commit where selected by commit}}
+  standards:
+    - {module_uuid: {each standard module's UUID}, module_slug: {its slug}, version: {its version, MAJOR.MINOR.PATCH}}
 checks:
   - {check: {a check run on the head commit}, outcome: {passed or failed}}
 state:

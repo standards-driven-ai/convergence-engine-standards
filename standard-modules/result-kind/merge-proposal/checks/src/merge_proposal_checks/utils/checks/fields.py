@@ -38,9 +38,9 @@ def _sub_field_findings(at: str, value: object, required: Sequence[str], optiona
 
 def _standards_findings(document: ResultDocument) -> list[Finding]:
     checked_against = mapping_at(document, "checked_against")
-    if checked_against is None or "standards" not in checked_against or isinstance(checked_against["standards"], Mapping):
+    if checked_against is None or "standards" not in checked_against or isinstance(checked_against["standards"], list):
         return []
-    return [_finding("checked_against.standards", "is not a mapping of standard modules to their versions")]
+    return [_finding("checked_against.standards", "is not a list of standard modules, each by UUID, slug and version")]
 
 
 def _check_entry_findings(entries: object) -> list[Finding]:
