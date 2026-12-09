@@ -1,0 +1,31 @@
+# The technical-design module's manifest, in the kernel's manifest shape (the kernel's
+# artifact-types/registry.md § Module Manifest). Draft: not ratified.
+# module_uuid was minted by the kernel's tool and never changes. The version is carried only by
+# the release tag, technical-design-{MAJOR.MINOR.PATCH}. It defines a result kind, so it sits in result-kind/ and
+# carries no domain. It requires use-case: a design names the use cases it realizes as records of that module's kind.
+module_uuid: c5767379-2e85-435b-a0b2-f6f5c51d4e15
+module_slug: technical-design
+module_name: "Technical design"
+module_purpose: "Defines the technical-design result kind: the design of a product's system as a whole, precise enough that independent implementers build the same responsibilities, contracts, records and tests, with the files it owns."
+standing: draft
+defines_result_kind: technical-design
+supply_by_person_allowed: false
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
+  - {module_uuid: fe79bf28-0019-49a1-aeef-c8c23ff08628, module_slug: use-case}
+provides:
+  record_kinds: record-kinds.yaml
+  templates: [templates/technical-design.template.md]
+  check_providers:
+    - provider_slug: technical-design
+      provider_api_version: 1
+      python_path: checks/src
+      entry_point: technical_design_checks.handlers.engine_lint:check_records
+      check_ids:
+        - TECHNICAL_DESIGN_PARTS
+        - TECHNICAL_DESIGN_INPUTS
+        - TECHNICAL_DESIGN_MADE_UNDER
+        - TECHNICAL_DESIGN_OWNED_FILES
+        - TECHNICAL_DESIGN_DEFERRALS
+        - TECHNICAL_DESIGN_OPEN_QUESTIONS
+        - TECHNICAL_DESIGN_VERSIONS

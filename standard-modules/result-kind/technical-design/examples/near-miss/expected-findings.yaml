@@ -1,0 +1,23 @@
+# The findings the near miss must produce under definition.md § Checks, and no others. The check tool's tests read this
+# file; `at` is where the finding is: a part's name, an entry's identifier, a header field, or a path inside the
+# design's folder.
+example: library-catalogue-system/technical-design.md
+rule_based:
+  - check: TECHNICAL_DESIGN_PARTS
+    at: 17. Capacity and Cost
+    reason: "States that it does not apply, but not why."
+  - check: TECHNICAL_DESIGN_INPUTS
+    at: realized_use_cases[0]
+    reason: "The use case is cited with no read point, and the design has no read_at_commit."
+  - check: TECHNICAL_DESIGN_MADE_UNDER
+    at: made_under[0]
+    reason: "The module's commit is shortened, so it names no state for certain."
+  - check: TECHNICAL_DESIGN_OWNED_FILES
+    at: events/events.md
+    reason: "A file in the design's folder that the design does not list as its own."
+  - check: TECHNICAL_DESIGN_DEFERRALS
+    at: DS-1
+    reason: "Gives the target and the trigger, but not the gap meanwhile."
+  - check: TECHNICAL_DESIGN_OPEN_QUESTIONS
+    at: Q-1
+    reason: "Gives no proposal, so implementers would each choose."

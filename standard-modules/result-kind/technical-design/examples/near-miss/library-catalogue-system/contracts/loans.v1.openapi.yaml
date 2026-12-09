@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info:
+  title: Library catalogue loans service
+  version: 1.0.0
+  description: Renewing a borrower's loans. A fictional example; it names no real service.
+paths:
+  /v1/borrowers/{borrower_id}/renewals:
+    post:
+      operationId: renewLoans
+      parameters:
+        - {name: borrower_id, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [loan_ids]
+              properties:
+                loan_ids: {type: array, minItems: 1, maxItems: 50, uniqueItems: true, items: {type: string, format: uuid}}
+      responses:
+        "200": {description: Each loan's new due date, or why it was not renewed}
+        "422": {description: The request is invalid; every failure is named}
+        "503": {description: The loan records are unavailable; nothing changed}
