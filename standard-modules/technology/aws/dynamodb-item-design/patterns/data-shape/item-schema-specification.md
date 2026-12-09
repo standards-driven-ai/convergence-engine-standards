@@ -4,7 +4,7 @@ pattern_slug: item-schema-specification
 title: "Item Schema Specification"
 record_schema_version: 1
 scope: dynamodb-item-design
-standing: active
+standing: draft
 pattern_type: data-shape
 related_records:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
@@ -25,9 +25,9 @@ Every parameter is required unless marked optional.
 | Parameter | Holds |
 | --- | --- |
 | `table` | The table the items live in |
-| `partition_key` | The concrete partition-key pattern, variables in angle brackets |
+| `partition_key_pattern` | The partition-key pattern, variables in angle brackets |
 | `sort_key_pattern` | The sort-key pattern, variables in angle brackets |
-| `schema_category` | The shape it takes from `pattern:sort-key-shapes` |
+| `sort_key_shape` | The shape it takes, by its value in `pattern:sort-key-shapes` |
 | `fields` | Each field: `name`; `type`, one of `STRING`, `INTEGER`, `NUMERIC`, `BOOLEAN`, `TIMESTAMP`, `DATE`, `RECORD`; an optional `description`; and, for a `RECORD`, its nested `fields` in the same form |
 | `variable_elements` | Optional. The variable elements of the keys |
 
@@ -46,9 +46,9 @@ Every parameter is required unless marked optional.
 ```markdown
 ---
 table: library-holds
-partition_key: "BRANCH#<branch_uuid>"
+partition_key_pattern: "BRANCH#<branch_uuid>"
 sort_key_pattern: "HOLD#<hold_uuid>"
-schema_category: collection-of-independent-items
+sort_key_shape: collection-of-independent-items
 fields:
   - {name: hold_uuid, type: STRING}
   - {name: book_uuid, type: STRING}

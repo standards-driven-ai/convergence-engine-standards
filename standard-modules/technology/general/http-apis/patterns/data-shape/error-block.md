@@ -4,7 +4,7 @@ pattern_slug: error-block
 title: "The Error Block"
 record_schema_version: 1
 scope: http-apis
-standing: active
+standing: draft
 pattern_type: data-shape
 related_records:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}

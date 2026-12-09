@@ -3,7 +3,7 @@ guideline_uuid: f05f62a5-8b31-4813-a8cd-54e327a17bf8
 guideline_slug: restful-endpoint-structure
 title: "RESTful Endpoint Structure"
 record_schema_version: 1
-standing: active
+standing: draft
 principles:
   - {record_kind: principle, record_uuid: 90aed28f-0b42-4471-8404-6da27fc0116d, record_title: "Validate Once at the Boundary"}
   - {record_kind: principle, record_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420, record_title: "Fail Closed"}
@@ -53,8 +53,8 @@ Each statement carries a permanent identifier, written `http-apis#{words}`, neve
 - `http-apis#hierarchy-is-ownership` Each level of a path is a real parent owning its children, and each level narrows the scope. Two or three levels are usual; a fourth is acceptable for a time segment.
 - `http-apis#one-tree-per-domain` A service that exposes several distinct domains gives each its own URL tree. Which audiences reach which tree is decided by authorization, never by the shape of the URL.
 - `http-apis#no-omnibus-endpoints` An endpoint serves a use case, never "everything", and is never built for one page of one interface: a reason given as "this screen needs it" is restated in terms of the domain before it is accepted.
-- `http-apis#responses-follow-stored-facets` When one entity is stored as several record schemas, its responses keep those boundaries: one endpoint per stored facet. A client widens a response by whole facets, through the facet's own endpoint, never by picking single fields across schemas.
-- `http-apis#facet-scoped-writes` An entity with several editable facets takes one `PATCH` per facet; the entity's own `PATCH` changes only its primary facet. Saving everything in one action is a convenience for a client SDK helper, not for the API. One `PATCH` across facets is acceptable only while authorization, status guards, rules for computed fields and the events emitted are the same for every facet and are expected to stay so; it is split as soon as any of them differs or is expected to.
+- `http-apis#responses-follow-stored-record-schemas` When one entity is stored as several record schemas, its responses keep those boundaries: one endpoint per stored record schema. A client widens a response by whole record schemas, through each one's own endpoint, never by picking single fields across schemas.
+- `http-apis#record-schema-scoped-writes` An entity stored as several editable record schemas takes one `PATCH` per record schema; the entity's own `PATCH` changes only its primary one. Saving everything in one action is a convenience for a client SDK helper, not for the API. One `PATCH` across record schemas is acceptable only while authorization, status guards, rules for computed fields and the events emitted are the same for every one and are expected to stay so; it is split as soon as any of them differs or is expected to.
 - `http-apis#time-segmented-series` A time series is served by period (`/branches/{branch_uuid}/circulation-reports/annual`, `/branches/{branch_uuid}/circulation-reports/monthly/{year}`), never in one response.
 
 ## Path and Query Parameters

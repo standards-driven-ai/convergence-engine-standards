@@ -86,7 +86,7 @@ Naming the domain `technology` and its sub-classification `stack` reads the way 
 
 ## Consequences
 
-- `registries/domains.md` holds `technology`; `registries/stacks.md` holds `python`, `typescript` and `react`.
+- `registries/domains.md` holds `technology`; `registries/ecosystems.md` holds `python`, `typescript` and `react`.
 - The kernel's manifest names the domain set and the sub-classification under `classifications`, and its slot cardinality "one per technology" becomes `one-per-sub-value`.
 - The software design principles module sits in `standard-modules/technology/general/`; the language modules, once moved here, sit in `standard-modules/technology/{stack}/`.
 

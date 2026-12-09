@@ -19,7 +19,7 @@ related_paths: [standard-modules/technology/aws/lambda-functions]
 
 ## Challenge Statement
 
-A function invoked by its published version, or by its unpublished latest code, can only be released by changing every invoker: each front door, event rule and queue that names it. A release then lands invoker by invoker, traffic splits between old and new code without anyone choosing it, and a staged rollout cannot be expressed at all. The rule that prevents this could be stated in the RESTful contract standards, where a front door meets a function, but it holds whatever invokes the function and whether or not that module is selected: it is a rule about the Lambda service, so a standard module of the `aws` ecosystem must hold it, and the RESTful core must assume no host.
+A function invoked by its published version, or by its unpublished latest code, can only be released by changing every invoker: each front door, event rule and queue that names it. A release then lands invoker by invoker, traffic splits between old and new code without anyone choosing it, and a staged rollout cannot be expressed at all. The rule that prevents this could be stated in the RESTful contract standards, where a front door meets a function, but it holds whatever invokes the function and whether or not that module is selected: it is a rule about the Lambda service, so a standard module of the `aws` ecosystem must hold it, and the `http-apis` core must assume no host.
 
 ## Decision
 
@@ -30,7 +30,7 @@ A function invoked by its published version, or by its unpublished latest code, 
 
 An alias is the one name every invoker shares, so moving it changes what all of them run in one step, and Lambda's weighted aliases let that step be staged. Naming a version in each invoker spreads one fact (which code is live) across every invoker, which is the drift the principles forbid; naming the latest code removes the release step altogether.
 
-The rule binds whenever handlers run on Lambda, whatever else is selected: by the placement test of the kernel's `guideline:standard-modules` § Facets, a statement that would still bind with the RESTful module left out belongs to the module governing the facet's product, not in a conditional part of another module. Stating it for every invoker, not only an API front door, follows from the same reasoning: the reason holds for each.
+The rule binds whenever handlers run on Lambda, whatever else is selected: by the placement test of the kernel's `guideline:standard-modules` § Facets, a statement that would still bind with `http-apis` left out belongs to the module governing the facet's product, not in a conditional part of another module. Stating it for every invoker, not only an API front door, follows from the same reasoning: the reason holds for each.
 
 **When to revisit:** when Lambda gains a release mechanism that does not rest on aliases, or when a group runs functions that are never released twice.
 
@@ -41,13 +41,13 @@ The rule binds whenever handlers run on Lambda, whatever else is selected: by th
 **Advantages**
 
 - One home for a rule about the Lambda service; selecting it is the same act as saying handlers run on Lambda.
-- The RESTful core assumes no host.
+- The `http-apis` core assumes no host.
 
 **Disadvantages**
 
 - A module with one guideline until more Lambda rules are adopted.
 
-### A conditional part of the RESTful module for `handler-host-aws-lambda`
+### A conditional part of `http-apis` for `handler-host-aws-lambda`
 
 **Advantages**
 
@@ -55,9 +55,9 @@ The rule binds whenever handlers run on Lambda, whatever else is selected: by th
 
 **Disadvantages**
 
-- The rule would bind only where the RESTful module is selected, though it holds for event rules and queues too.
+- The rule would bind only where `http-apis` is selected, though it holds for event rules and queues too.
 
-### Leave the rule in the RESTful core
+### Leave the rule in the `http-apis` core
 
 **Advantages**
 

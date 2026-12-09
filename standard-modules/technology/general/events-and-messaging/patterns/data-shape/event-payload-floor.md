@@ -4,7 +4,7 @@ pattern_slug: event-payload-floor
 title: "The Event Payload Floor"
 record_schema_version: 1
 scope: events-and-messaging
-standing: active
+standing: draft
 pattern_type: data-shape
 related_records:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}

@@ -3,7 +3,7 @@ guideline_uuid: fc0c375f-3e68-43f8-bad6-74b8d9220772
 guideline_slug: invoking-functions-through-aliases
 title: "Invoking Functions Through Aliases"
 record_schema_version: 1
-standing: active
+standing: draft
 principles:
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
 related_records:

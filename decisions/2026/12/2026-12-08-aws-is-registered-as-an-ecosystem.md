@@ -12,6 +12,7 @@ principles:
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
 revises:
   - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification", part: "the technology domain's sub-classification is stack, valued in registry:stacks"}
+  - {record_kind: decision, record_uuid: 7770cf16-e606-4987-8061-c3ab944db44e, record_title: "Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order", part: "a cross-over rule's separate part loads only when the other slot is filled, its condition naming a slot"}
 related_paths: [registries/ecosystems.md, registries/domains.md, guidelines/classification-and-placement.md, standard-modules/technology/aws]
 ---
 
@@ -28,6 +29,7 @@ The sub-classification was also named `stack`. Once standards can key conditiona
 - **The `technology` domain's sub-classification is the ecosystem:** the body of products and conventions a module's core governs. The registry of stacks becomes `registry:ecosystems` (`registries/ecosystems.md`), `registry:domains` names it, and manifests carry `classifications.ecosystem`. Only a module's core is judged; a conditional part never classifies it. A named stack is published as a bundle of modules and facets.
 - **`aws` is a value of `registry:ecosystems`:** Amazon Web Services, its managed services, its accounts and organizations, IAM, and the configuration and policy languages those services use. Its membership test: does the standard state anything that holds only when the system runs on AWS?
 - A module whose core carries `ecosystem: [aws]` and no other ecosystem sits in `standard-modules/technology/aws/`.
+- **A cross-over part is keyed to a facet,** the one mechanism behind a conditional part in the kernel's `decision:2026-12-09-facets-make-standard-modules-composable`: where neither standard requires the other, the rule lives with the standard whose units it restricts, in a conditional part keyed to a facet the other's selection puts in force, never to a particular standard, and the other is named in the part's `cites_modules`. This replaces the part keyed to a slot in `decision:2026-12-03-standards-are-classified-by-named-types-and-cross-overs-live-with-what-they-restrict`; the rule's home and its never loosening the main text are unchanged. The standard: `guideline:classification-and-placement` § Cross-Over Rules.
 
 ## Rationale
 
@@ -62,7 +64,7 @@ The rename follows the kernel, whose manifests now carry `ecosystem`, and keeps 
 
 **Disadvantages**
 
-- Disagrees with the kernel's manifests, which no longer accept `classifications.stack`.
+- Keeps a name the kernel's facets ruling (`decision:2026-12-09-facets-make-standard-modules-composable`) renamed to `ecosystem`.
 - Reads as the set of products a group runs, which is a bundle.
 
 ### A value per service (`dynamodb`, `lambda`, `eventbridge`)

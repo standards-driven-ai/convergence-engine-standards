@@ -3,14 +3,14 @@ registry_uuid: db954222-c2a6-4b8c-b87a-6e483cf81b0a
 registry_slug: facets
 title: "Facets"
 record_schema_version: 1
-standing: active
+standing: draft
 governed_by:
   - {record_kind: decision, record_uuid: df847286-65f2-4dd6-a712-08a1250dc7d0, record_title: "Technology standards keep a core that assumes no facet, and the facets they key conditional parts to are defined in one module"}
 ---
 
 # Facets
 
-The facets of technology work that standard modules key conditional parts to, each defined once (the kernel's `decision:2026-12-09-facets-make-standard-modules-composable`; here: `decision:2026-12-09-facets-make-technology-standards-composable`). A facet in force means its condition occurs in the root or the project; a conditional statement binds only the items that pass the facet's membership test. Each row is a facet instance, one value of a facet type (the axis: `payload-format`, `datastore`, `paging-style`), and its slug reads `{facet type}-{value}`; a slug is never renamed or reused.
+The facets of technology work that standard modules key conditional parts to, each defined once (the kernel's `decision:2026-12-09-facets-make-standard-modules-composable`; here: `decision:2026-12-09-facets-make-technology-standards-composable`). What a facet in force means, how a conditional statement binds and how a slug is formed are the kernel's `guideline:standard-modules` § Facets; here a slug's aspect is the part before its value (`payload-format`, `api-front-door`, `handler-host`, `datastore`, `event-transport`, `paging-style`), and the value names the vendor's product where the aspect alone does not.
 
 | Facet | Definition | Membership test |
 | --- | --- | --- |

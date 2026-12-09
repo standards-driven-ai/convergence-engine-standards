@@ -3,7 +3,7 @@ guideline_uuid: 3dace6fb-e360-44c3-9f9c-48693a2cb849
 guideline_slug: designing-item-schemas
 title: "Designing DynamoDB Item Schemas"
 record_schema_version: 1
-standing: active
+standing: draft
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
@@ -37,7 +37,7 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 
 - `dynamodb-item-design#under-the-size-limit` Every item stays under DynamoDB's 400 KB item limit under every circumstance, expected or not. Reaching the limit loses writes and forces a redesign and a backfill. Data that could grow past it is spread across several items by a variable element in the sort key.
 - `dynamodb-item-design#one-pattern-one-shape` One sort-key pattern holds exactly one item shape. A pattern that holds two shapes leaves every reader of an item guessing which shape it has.
-- `dynamodb-item-design#structured-fields-only` Every field is structured. Nested data is a nested record or a repeated record, never a serialized string such as JSON: no reader can query or validate inside a string, and its contents escape the schema.
+- `dynamodb-item-design#structured-fields-only` Every field is structured. Nested data is a nested record or a repeated record, never a serialized string such as JSON: no reader can query or validate inside a string, and its contents escape the schema. The one exception is a verbatim copy of a message received from elsewhere, kept only for replay or audit and never queried or read by its contents.
 - `dynamodb-item-design#standard-fields` Every item carries the standard fields: its keys, the standard timestamps, and, on an item more than one writer may change, the version its conditional writes check and its entity tag is derived from (an HTTP entity tag, where the item is served over HTTP).
 - `dynamodb-item-design#one-concept-one-name` `naming-rules#one-name-system-wide` holds across every item shape of the table, and field names are spelled out (`naming-rules#spell-out`).
 - `dynamodb-item-design#key-matches-primary-access` The sort-key pattern serves the item's primary access pattern.

@@ -42,7 +42,7 @@ How a standard is classified, how a domain or another classification value is ad
 A rule between two standards is placed by the first line that fits:
 
 1. it lives in the one that requires the other;
-2. if neither requires the other, it lives with the standard whose units it restricts, in a separate part that loads only when the other slot is filled, its condition naming a slot, never a particular standard;
+2. if neither requires the other, it lives with the standard whose units it restricts, in a conditional part keyed to a facet the other's selection puts in force, never to a particular standard, naming the other in the part's `cites_modules` (`decision:2026-12-08-aws-is-registered-as-an-ecosystem`);
 3. if that standard's publisher will not carry it, an integration standard that requires both holds it.
 
 A conditional part may only add a restriction, never loosen the main text.
