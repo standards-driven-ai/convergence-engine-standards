@@ -2,11 +2,11 @@
 pattern_uuid: 2c25aa2b-8cb7-4994-89a6-63ed80aabb53
 pattern_slug: response-envelope
 title: "The Response Envelope"
-record_schema_version: 1
+record_schema_version: 2
 scope: http-apis
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
 

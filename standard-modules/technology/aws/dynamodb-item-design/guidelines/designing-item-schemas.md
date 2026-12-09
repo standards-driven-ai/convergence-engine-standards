@@ -2,19 +2,19 @@
 guideline_uuid: 3dace6fb-e360-44c3-9f9c-48693a2cb849
 guideline_slug: designing-item-schemas
 title: "Designing DynamoDB Item Schemas"
-record_schema_version: 1
-standing: draft
+record_schema_version: 2
+standing: active
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
 ---
 
 # Designing DynamoDB Item Schemas
 
-How a DynamoDB item schema is designed, or materially revised, and how to choose between two designs that both work. Read it before adding a sort-key pattern, changing what an item holds, or splitting or combining item shapes. Writes are race-free by construction, conditional writes and transactions rather than a read followed by a write (`dynamodb-item-design#uniqueness-by-lock-item`). Each schema is written down as `pattern:item-schema-specification`. Why: `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns`.
+How a DynamoDB item schema is designed, or materially revised, and how to choose between two designs that both work. Read it before adding a sort-key pattern, changing what an item holds, or splitting or combining item shapes. Writes are race-free by construction (`dynamodb-item-design#race-free-writes`). Each schema is written down as `pattern:item-schema-specification`. Why: `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns`.
 
 Each statement carries a permanent identifier, written `dynamodb-item-design#{words}`.
 
@@ -41,6 +41,7 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 - `dynamodb-item-design#standard-fields` Every item carries the standard fields: its keys, the standard timestamps, and, on an item more than one writer may change, the version its conditional writes check and its entity tag is derived from (an HTTP entity tag, where the item is served over HTTP).
 - `dynamodb-item-design#one-concept-one-name` `naming-rules#one-name-system-wide` holds across every item shape of the table, and field names are spelled out (`naming-rules#spell-out`).
 - `dynamodb-item-design#key-matches-primary-access` The sort-key pattern serves the item's primary access pattern.
+- `dynamodb-item-design#race-free-writes` A write that depends on what is stored is race-free by construction: its check travels with it, as a conditional write or a transaction, never as a read followed by a write. A conditional write sees only the item it writes, so a check that spans items is made by an item written in the same transaction.
 - `dynamodb-item-design#uniqueness-by-lock-item` A value that must be unique across items is claimed by a lock item written in the same transaction as the items it protects, with a condition that the lock does not already exist (`pattern:sort-key-shapes` § Lock Items). A value unique within a scope, such as a name, is locked under a key derived from the scope and the normalized value (`pattern:sort-key-shapes` § Unique Value Within a Scope). A query followed by a write is never a uniqueness check.
 
 ### Firm Qualities, in Order

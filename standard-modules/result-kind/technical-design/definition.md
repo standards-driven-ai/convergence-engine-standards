@@ -55,7 +55,7 @@ made_under:
   - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, version: 0.1.0}
 ```
 
-- One entry names the producing engine, `{engine_slug, engine_uuid, version}`, once, its slug, UUID and `engine_version` as the engine's own `engine.yaml` holds them (`decision:2026-11-25-record-header-and-identity-fields`). The result kind implies an engine made the design; naming it, at the version it ran at, says which.
+- One entry names the producing engine, `{engine_slug, engine_uuid, version}`, once, its slug and UUID as the engine's own `engine.yaml` holds them (`decision:2026-11-25-record-header-and-identity-fields`), and the version it ran at. The result kind implies an engine made the design; naming it, at the version it ran at, says which.
 - Each other entry names one standard module, `{module_slug, module_uuid, version}`: its slug and UUID as its `module.yaml` holds them, and its released version; a module appears once. The design's own module, this one, is not listed until results stamp the version of their kind (`backlog:stamp-result-kind-versions`).
 - Each `version` is `MAJOR.MINOR.PATCH`. No entry cites a commit.
 - The list is a snapshot taken when the design is written or changed: while the design is a draft, each module entry names a module the lock where the design sits pins, under the same slug; once confirmed, it is never compared with a later lock.
@@ -160,7 +160,7 @@ Each identifier is unique within the design. A reference object citing a part us
 
 ### Confirmation
 
-A design comes into force when a member holding the capability `confirm-technical-design` marks it (`ratified`), and it is on the default branch; the kind's declaration names that capability as its `signed_by` (`record-kinds.yaml`). How a grant names a standard module's capability is the kernel's to rule (the kernel's `guideline:members-and-grants` § Grants). A kernel Decision not yet merged, `decisions/2026/12/2026-12-09-a-grant-names-a-standard-modules-capability-qualified-by-its-slug.md` in the kernel repository (read at commit `fc23fc33aa799e714634948c37e3ff1032a04afb`), names it bare, `confirm-technical-design`, where the module is selected, and qualified by the module's slug with a slash, `technical-design/confirm-technical-design`, anywhere. A design is put forward for confirmation only when every check in § Checks passes, with the producer's own checks. Who holds the capability is the group's to grant.
+A design comes into force when a member holding the capability `confirm-technical-design` marks it (`ratified`), and it is on the default branch; the kind's declaration names that capability as its `signed_by` (`record-kinds.yaml`). How a grant names a standard module's capability is the kernel's to rule (the kernel's `guideline:members-and-grants` § Grants). The kernel's `decision:2026-12-09-a-grant-names-a-standard-modules-capability-qualified-by-its-slug` names it bare, `confirm-technical-design`, where the module is selected, and qualified by the module's slug with a slash, `technical-design/confirm-technical-design`, anywhere. A design is put forward for confirmation only when every check in § Checks passes, with the producer's own checks. Who holds the capability is the group's to grant.
 
 ### Deferred From This Definition
 

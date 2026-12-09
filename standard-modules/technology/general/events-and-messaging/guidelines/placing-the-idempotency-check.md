@@ -2,12 +2,12 @@
 guideline_uuid: c45c2bcd-b1e4-486f-8fb2-80b2696dabb9
 guideline_slug: placing-the-idempotency-check
 title: "Placing the Idempotency Check, and How Long a Marker Lives"
-record_schema_version: 1
-standing: draft
+record_schema_version: 2
+standing: active
 principles:
   - {record_kind: principle, record_uuid: fb608904-f9a9-49f9-814c-553fc22161a9, record_title: "Fail Loud, Never Silent Loss"}
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
 ---
 

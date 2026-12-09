@@ -2,11 +2,11 @@
 pattern_uuid: 01688536-0561-4f96-b19a-86812441d202
 pattern_slug: sort-key-shapes
 title: "Sort-Key Shape Catalogue"
-record_schema_version: 1
+record_schema_version: 2
 scope: dynamodb-item-design
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
 ---
 
@@ -18,7 +18,7 @@ The shapes a DynamoDB item schema's keys take. A designer picks one of them for 
 
 ## Shape
 
-A shape's value, which an item schema specification names in `sort_key_shape`, is its heading in lower kebab case: `single-static-item`, `collection-of-independent-items`, `parent-and-child`, `multi-level-time-hierarchy`, `parallel-independent-collections`, `discovery-without-known-partition-keys`, `generic-lock-across-entity-types`, `lock-bound-to-one-entity-type`, `unique-value-within-a-scope`, `append-only-event-log`, `at-a-glance-overview-item`.
+Each shape's value, which an item schema specification names in `sort_key_shape`, is registered in `registry:sort-key-shapes`.
 
 ### 1. Single Static Item
 

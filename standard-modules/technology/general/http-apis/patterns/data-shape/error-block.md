@@ -2,11 +2,11 @@
 pattern_uuid: d438acdb-3315-47ae-a2d0-1619d5c1ad63
 pattern_slug: error-block
 title: "The Error Block"
-record_schema_version: 1
+record_schema_version: 2
 scope: http-apis
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
   - {record_kind: decision, record_uuid: c1737023-31c7-4da1-aefb-0586b66b0dce, record_title: "Validation keeps its fixed order and reports every failure it can determine in one response"}
 ---

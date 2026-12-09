@@ -2,11 +2,11 @@
 guideline_uuid: fc0c375f-3e68-43f8-bad6-74b8d9220772
 guideline_slug: invoking-functions-through-aliases
 title: "Invoking Functions Through Aliases"
-record_schema_version: 1
-standing: draft
+record_schema_version: 2
+standing: active
 principles:
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: b8ad84e8-4f2f-4d4e-9de2-b7bf094166e1, record_title: "Every invoker of a Lambda function invokes an alias, never a version"}
 ---
 

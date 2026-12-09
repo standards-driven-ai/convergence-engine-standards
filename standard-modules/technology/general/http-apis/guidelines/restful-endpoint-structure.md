@@ -2,13 +2,13 @@
 guideline_uuid: f05f62a5-8b31-4813-a8cd-54e327a17bf8
 guideline_slug: restful-endpoint-structure
 title: "RESTful Endpoint Structure"
-record_schema_version: 1
-standing: draft
+record_schema_version: 2
+standing: active
 principles:
   - {record_kind: principle, record_uuid: 90aed28f-0b42-4471-8404-6da27fc0116d, record_title: "Validate Once at the Boundary"}
   - {record_kind: principle, record_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420, record_title: "Fail Closed"}
   - {record_kind: principle, record_uuid: 9318b612-7fdc-409d-9afa-cb1dcb66a28e, record_title: "Typed Errors, Translated at the Edge"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
 
@@ -86,7 +86,7 @@ Each statement carries a permanent identifier, written `http-apis#{words}`, neve
 
 ## Browser Origins
 
-- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist is configuration per environment, and it holds on every response, the errors a front door generates itself included; the request's origin is never copied in unchecked, and no response grants `*`. A header that names the environment's one allowed origin whatever the request grants no other origin, and meets this statement. How a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
+- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist is configuration per environment, and it holds on every response, the errors a front door generates itself included; the request's origin is never copied in unchecked, and no response grants `*`. A header that names the environment's one allowed origin, whatever the request, grants no other origin, and meets this statement. How a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
 
 ## Versioning
 

@@ -1,0 +1,26 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25bf4-871b-701c-9eb1-7f2e4ede813e
+ran_at: 2026-12-09T17:57:00Z
+branch: review/post-launch
+mode: agentic
+# Range reviewed: standards #7: conflict resolution of merge 266b318 (a914f7a..266b318).
+reviewed_head: 266b3187d60a3a39e65d81fa9374af77a79b0255
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches: []

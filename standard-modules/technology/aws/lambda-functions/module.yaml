@@ -7,11 +7,11 @@ module_uuid: 3baa10d1-db83-499f-8c03-0113c1cc4a98
 module_slug: lambda-functions
 module_name: "Lambda functions"
 module_purpose: "How AWS Lambda functions are invoked and released, so that a release shifts traffic at once and can be staged."
-standing: draft
+standing: active
 classifications:
   domain: [technology]
   ecosystem: [aws]
 requires:
   - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
   - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
-asserts_facets: [handler-host-aws-lambda]
+asserts_facet_instances: [handler-host-aws-lambda]

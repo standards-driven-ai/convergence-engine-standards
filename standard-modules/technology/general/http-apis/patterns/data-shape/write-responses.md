@@ -2,11 +2,11 @@
 pattern_uuid: d2e4cc3b-c39f-430e-a3f7-9882ff8f7a59
 pattern_slug: write-responses
 title: "Write Responses"
-record_schema_version: 1
+record_schema_version: 2
 scope: http-apis
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
 

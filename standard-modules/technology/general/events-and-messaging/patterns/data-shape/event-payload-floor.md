@@ -2,11 +2,11 @@
 pattern_uuid: 0295ac4e-9e9d-48f8-805e-ed0a0cb2b3b7
 pattern_slug: event-payload-floor
 title: "The Event Payload Floor"
-record_schema_version: 1
+record_schema_version: 2
 scope: events-and-messaging
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
 ---
 
@@ -34,6 +34,7 @@ The fields every published event's payload builds on, whatever the event type. T
 - `events-and-messaging#recommended-names-exact` Where a recommended field applies, it takes exactly the name above.
 - `events-and-messaging#self-contained` A payload is self-contained: a consumer acts on it without calling the publisher back. Assume several consumers, and never shape a payload around one of them.
 - `events-and-messaging#facts-not-commands` An event states a fact in the past tense, never a command. A command goes to the service that carries it out, never onto the bus.
+- `events-and-messaging#one-type-per-meaning` An event type has one meaning: one kind of fact, never two kinds told apart by a field of its payload, so a consumer subscribes to exactly the facts it acts on.
 
 ## Example
 

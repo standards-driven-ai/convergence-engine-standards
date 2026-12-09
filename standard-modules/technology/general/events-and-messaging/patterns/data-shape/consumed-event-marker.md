@@ -2,11 +2,11 @@
 pattern_uuid: d7c4a3bd-903b-4036-804b-832fdc11f857
 pattern_slug: consumed-event-marker
 title: "Consumed-Event Marker"
-record_schema_version: 1
+record_schema_version: 2
 scope: events-and-messaging
-standing: draft
+standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
 ---
 

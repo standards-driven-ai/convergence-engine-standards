@@ -2,11 +2,11 @@
 pattern_uuid: 7b74b8c9-2016-42b0-b9a7-3b1046ab767b
 pattern_slug: event-source-names
 title: "Event Source Names"
-record_schema_version: 1
+record_schema_version: 2
 scope: events-and-messaging
-standing: draft
+standing: active
 pattern_type: naming-format
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
 ---
 
