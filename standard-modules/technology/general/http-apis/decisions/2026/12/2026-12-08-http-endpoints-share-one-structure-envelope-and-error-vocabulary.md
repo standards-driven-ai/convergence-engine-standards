@@ -106,6 +106,16 @@ A domain refusal needs a code that names its condition, since a client must tell
 
 - A client cannot branch on the condition, only on the shared code, so every refusal shows the same message.
 
+### API Gateway's REST and HTTP flavours as handling variants of one facet
+
+**Advantages**
+
+- A selection names its flavour once, and each flavour's text stands apart.
+
+**Disadvantages**
+
+- A selection chooses one handling variant per facet, while one project may run both flavours, one service on each; scoping words in one part bind each statement only to the APIs of its flavour.
+
 ### Each service defines its own envelope and errors
 
 **Advantages**
