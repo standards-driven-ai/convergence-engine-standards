@@ -6,7 +6,7 @@ record_schema_version: 1
 scope: merge-proposal
 decided_on: 2026-12-09
 concerns: [change-control]
-ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T12:01:10Z"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T12:09:12Z"}
 related_paths: [standard-modules/result-kind/merge-proposal/definition.md, standard-modules/result-kind/merge-proposal/checks]
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
