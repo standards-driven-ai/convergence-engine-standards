@@ -6,6 +6,7 @@ record_schema_version: 1
 scope: technical-design
 decided_on: 2026-12-09
 concerns: [documentation, repository-structure, decision-records]
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-09, stated_at: "2026-12-09T14:07:32Z"}
 related_records:
   - {record_kind: decision, record_uuid: 8ec8e61b-94cd-49e7-8cb5-fd54c6d94a16, record_title: "Engines name slots and defaults; a project pins what it selects; a result lists its standards"}
 related_paths: [standard-modules/result-kind/technical-design/definition.md, standard-modules/result-kind/technical-design/record-kinds.yaml, standard-modules/result-kind/technical-design/checks]
