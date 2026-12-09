@@ -1,0 +1,37 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b40-6e6d-756b-8057-6c7204a20c14
+ran_at: 2026-12-09T14:41:00Z
+branch: result-kind/technical-design
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: decision-retrospective, class: violation, note: "a grant's module-capability form stated with no record behind it; now cited to the unmerged kernel Decision at its commit (slash form)"}
+  - {by: reference-integrity, class: violation, note: "same grant-form claim credited to the kernel's members-and-grants guideline; citation corrected"}
+  - {by: reference-semantics, class: violation, note: "the Decision called the merge proposal defined here; claim dropped"}
+  - {by: reference-semantics, class: violation, note: "a display number from the supersession chain credited to the kernel; clause dropped"}
+  - {by: versioning-semantics, class: violation, note: "a version number written in definition.md; removed, and the rule narrowed to the definition's version"}
+  - {by: ruling-conformance, class: violation, note: "the inventory and test-case forms and the rework rule given to the producing engine; deferred in the definition instead"}
+  - {by: ruling-conformance, class: violation, note: "content exemption without its reason; reason added"}
+  - {by: standards-conformance, class: violation, note: "a field-name constant shortened and two written as literals; named consistently"}
+  - {by: standards-conformance, class: violation, note: "the conforming example's stack implied an earlier design; stated in full"}
+  - {by: standards-conformance, class: violation, note: "no reader named for each header field; a Read by column added to the definition"}
+  - {by: intake-completeness, class: violation, note: "the owned-files lint ask was not met and not deferred; a backlog item added and the ask marked deferred, pending the maintainer"}
+  - {by: intake-completeness, class: violation, note: "the description had no per-ask state and no questions asked; both added"}
+  - {by: reference-integrity, class: escalation, note: "the tool copies the declared sections, home and check ids; tests now assert the copies match"}
