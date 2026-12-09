@@ -1,0 +1,59 @@
+# The technical-design kind, as data, in the kernel's declaration format (the kernel's Decision "Engines and modules
+# extend the record kinds by declaration, and one engine-lint loads their checks"). The kernel's baseline lint checks a
+# design's header against this declaration; the parts, the owned files and the checks are in definition.md.
+# The record sits in a folder named by its slug, stored once and updated in place, and owns every other file in that folder
+# (definition.md § Home and Owned Files).
+kinds:
+  - name: technical_design
+    cited_as: technical-design
+    record_schema_version: 1
+    identity_class: standing
+    shape: sealed
+    storage: markdown
+    repository: workspace
+    homes: ["products/{product_slug}/designs/{slug}/technical-design.md"]
+    slug_form: words
+    template: templates/technical-design.template.md
+    purpose: "The design of one product's system as a whole, updated in place, with the files the design owns in its folder."
+    fields:
+      technical_design_uuid: {type: uuid, required: true}
+      technical_design_slug: {type: slug, required: true}
+      title: {type: text, required: true}
+      product_slug: {type: slug, required: true}
+      written_on: {type: date, required: true}
+      realized_use_cases: {type: references, reference_kinds: [use_case]}
+      read_at_commit: {type: commit}
+      made_under: {type: structure, required: true, defined_in: "definition.md § Standards It Was Made Under", checked_by: TECHNICAL_DESIGN_MADE_UNDER}
+      owned_files: {type: paths}
+      ratified: {type: mark}
+      related_records: {type: references}
+    sections:
+      - "1. Inputs"
+      - "2. Responsibilities"
+      - "3. Responsibility Inventory"
+      - "4. Execution Order and Timing"
+      - "5. Where Managers Sit"
+      - "6. Data"
+      - "7. Contracts"
+      - "8. Validation"
+      - "9. User Experience and Interface"
+      - "10. Infrastructure"
+      - "11. Migration Plan"
+      - "12. Test Specifications"
+      - "13. Deferred Scope"
+      - "14. Open Questions"
+      - "15. System Context"
+      - "16. Quality Targets"
+      - "17. Capacity and Cost"
+      - "18. Dependencies and Their Failures"
+      - "19. Security and Privacy"
+      - "20. Observability"
+      - "21. Rollout and Rollback"
+      - "22. Design Choices"
+      - "23. Risks and Accepted Debt"
+      - "24. Glossary"
+      - "25. Stack"
+    signed_by: confirm-technical-design
+    governed_by:
+      - "decision:2026-12-09-a-technical-design-is-a-result-kind-whose-record-owns-its-folder"
+      - "definition.md"

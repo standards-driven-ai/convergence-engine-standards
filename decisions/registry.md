@@ -48,6 +48,14 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | --- | --- |
 | `decision:2026-12-09-the-merge-proposal-result-is-a-result-kind` | The merge-proposal result is a result kind, defined in a module every reader can select |
 
+## In the `technical-design` Module
+
+`standard-modules/result-kind/technical-design/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-09-a-technical-design-is-a-result-kind-whose-record-owns-its-folder` | A technical design is a result kind: one record, updated in place, owning the files in its folder |
+
 ## In the `naming-rules` Module
 
 `standard-modules/general/naming-rules/decisions/`.

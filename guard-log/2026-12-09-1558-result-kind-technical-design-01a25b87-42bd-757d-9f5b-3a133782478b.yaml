@@ -1,0 +1,32 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b87-42bd-757d-9f5b-3a133782478b
+ran_at: 2026-12-09T15:58:00Z
+branch: result-kind/technical-design
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: intake-completeness, class: violation, note: "the Confirmation section deleted by accident in the corrections commit; restored"}
+  - {by: reference-integrity, class: violation, note: "the product_slug row named the removed versions check; dropped"}
+  - {by: reference-integrity, class: violation, note: "Decision point 5 named the citation rule only in words; cited to guideline:versioning Citations rules 2 and 6"}
+  - {by: reference-semantics, class: violation, note: "the full-hash rule credited to Citations; cited to Names rule 2"}
+  - {by: standards-conformance, class: violation, note: "made_under key vocabularies named on different conventions; renamed in parallel"}
+  - {by: ruling-conformance, class: violation, note: "a confirmed design changed in place while the kind is declared sealed; named as a second deviation and deferred to the maintainer, kind left sealed meanwhile"}
+  - {by: intake-completeness, class: violation, note: "the description's deferral and questions were stale; updated"}
+  - {by: decision-retrospective, class: advisory, note: "the rework deferral's interim gap now cites the kernel's altered/corrected Change declaration"}
