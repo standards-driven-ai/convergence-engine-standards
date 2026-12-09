@@ -140,7 +140,7 @@ class UseCase:
 
 @dataclass(frozen=True, slots=True)
 class SupersessionChain:
-    """The versions a use case supersedes, newest first, and the UUID the chain could not follow, if any."""
+    """The use cases a use case supersedes, newest first, and the UUID the chain could not follow, if any."""
 
     superseded_use_cases: tuple[UseCase, ...]
     unresolved_uuid: str | None

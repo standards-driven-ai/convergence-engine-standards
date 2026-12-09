@@ -3,7 +3,7 @@ from use_case_checks.services.check_use_case.parse_use_case import parse_use_cas
 from use_case_checks.utils.supersession import resolve_supersession_chain
 
 
-def test_a_first_version_has_an_empty_chain(conforming_text: str) -> None:
+def test_a_use_case_that_supersedes_none_has_an_empty_chain(conforming_text: str) -> None:
     chain = resolve_supersession_chain(parse_use_case(conforming_text), ())
 
     assert chain.superseded_use_cases == ()

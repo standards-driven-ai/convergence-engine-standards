@@ -39,7 +39,7 @@ def test_read_header_reads_identity_confirmation_and_supersession() -> None:
     )
 
 
-def test_read_header_of_a_draft_first_version() -> None:
+def test_read_header_of_a_draft_that_supersedes_none() -> None:
     header = read_header("use_case_uuid: 7\ntitle: T\n")
 
     assert (header.use_case_uuid, header.use_case_slug, header.is_confirmed, header.superseded_uuids) == (None, None, False, ())

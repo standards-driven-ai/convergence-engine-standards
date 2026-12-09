@@ -1,0 +1,39 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b82-bf4f-741f-9f0a-c455b4be7343
+ran_at: 2026-12-09T15:53:00Z
+branch: use-case/product-home
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: privacy-and-forbidden-names, class: violation, note: "the Decision named an engine where a generic phrase serves; reworded"}
+  - {by: reference-integrity, class: violation, note: "the Decision's revision of the 2026-12-03 ruling was in related_records; now revises with part"}
+  - {by: ruling-conformance, class: violation, note: "a confirmed use case revised in place contradicted the kernel's sealed records; narrowed to drafts, a confirmed one superseded"}
+  - {by: reference-semantics, class: violation, note: "the -v{n} rule and version line attributed to a Decision that held neither; attributed to the definition"}
+  - {by: reference-integrity, class: violation, note: "the kernel's home-placeholder rule restated with no owner; cited"}
+  - {by: standards-conformance, class: violation, note: "no options weighed for the versioning ruling; three added"}
+  - {by: standards-conformance, class: violation, note: "the slug no longer covered the title; renamed"}
+  - {by: standards-conformance, class: violation, note: "version wording kept in identifiers and test names; renamed to supersession wording"}
+  - {by: intake-completeness, class: violation, note: "the description did not restate this round's asks; rewritten with each ask's state"}
+  - {by: versioning-semantics, class: escalation, note: "record_schema_version stays 1 though product_slug is required; put to the maintainer"}
+  - {by: reference-semantics, class: violation, note: "round 2: revises named a ruling the change left unaltered; back to related_records, the ruling said to be applied"}
+  - {by: reference-integrity, class: violation, note: "round 2: kernel rules in the new options named no owner; cited"}
+  - {by: standards-conformance, class: violation, note: "round 2: version wording left in docstrings, a fixture and test names; renamed"}
+  - {by: intake-completeness, class: violation, note: "round 2: questions to the maintainer not listed with owners checked; listed"}
+  - {by: ruling-conformance, class: escalation, note: "round 2: the 15:30:15Z mark predates the narrowed ruling text; put to the maintainer"}
