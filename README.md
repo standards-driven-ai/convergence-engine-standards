@@ -11,6 +11,7 @@ A standard module (module, for short) is a versioned bundle of standards with th
 | Module | Where | Defines |
 | --- | --- | --- |
 | [`use-case`](standard-modules/result-kind/use-case/definition.md) | `result-kind/` | The `use-case` result kind: what one actor needs to achieve with a product, how it behaves on the way, and how anyone can tell the behaviour is there |
+| [`merge-proposal`](standard-modules/result-kind/merge-proposal/definition.md) | `result-kind/` | The `merge-proposal` result kind: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, stating what it implements and what it was checked against |
 | [`naming-rules`](standard-modules/general/naming-rules/guidelines/registry.md) | `general/` | How anything an engine or a standard creates is named, and how a name others will read is chosen; included by default when no other naming module is selected |
 | [`principles`](standard-modules/general/principles/README.md) | `general/` | The principles that hold in every line of work, one record each |
 | [`design-principles`](standard-modules/technology/general/design-principles/README.md) | `technology/general/` | The principles of designing and building software, one record each |
@@ -43,14 +44,18 @@ A module that is made of guidelines, such as `naming-rules`, holds `module.yaml`
 | `examples/` | One conforming example and one near miss, with the findings the near miss must produce, and the stored sources they cite |
 | `checks/` | The rule-based checks as a tool, with its tests, and the adapter `engine-lint` runs where an engine lists the `use-case` provider; the closed-question checks' planners and conclusion, which the kernel's `engine-review closed-questions` runs |
 
+A module whose result is not a Markdown record, such as `merge-proposal`, whose result is a YAML document, holds no `record-kinds.yaml`, and its `checks/` hold the rule-based checks as a tool alone (its `definition.md` § Running the Rule-Based Checks).
+
 ## Documentation index
 
 | Need | Go to |
 | --- | --- |
 | How modules are held, classified, placed and cited | `guidelines/` |
 | The use-case definition | `standard-modules/result-kind/use-case/definition.md` |
+| The merge-proposal definition | `standard-modules/result-kind/merge-proposal/definition.md` |
 | The naming rules | `standard-modules/general/naming-rules/guidelines/` |
 | Checking a use case | `standard-modules/result-kind/use-case/checks/` (`use-case-check`) |
+| Checking a merge-proposal result | `standard-modules/result-kind/merge-proposal/checks/` (`merge-proposal-check`) |
 | The principles standards rest on | `standard-modules/general/principles/`, `standard-modules/technology/general/design-principles/` |
 | HTTP endpoint contracts | `standard-modules/technology/general/http-apis/` |
 | Events between services | `standard-modules/technology/general/events-and-messaging/` |

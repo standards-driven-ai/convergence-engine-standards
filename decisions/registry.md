@@ -40,6 +40,14 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog` | A use case carries only the questions that block it; one that changes nothing in it goes to the backlog |
 | `decision:2026-12-09-a-use-case-names-its-product-and-is-superseded-never-versioned` | A use case names its product and may sit in its directory; a confirmed one is superseded, never versioned |
 
+## In the `merge-proposal` Module
+
+`standard-modules/result-kind/merge-proposal/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-09-the-merge-proposal-result-is-a-result-kind` | The merge-proposal result is a result kind, defined in a module every reader can select |
+
 ## In the `naming-rules` Module
 
 `standard-modules/general/naming-rules/decisions/`.

@@ -1,0 +1,19 @@
+# The merge-proposal module's manifest, in the kernel's manifest shape (the kernel's
+# artifact-types/registry.md § Module Manifest). Draft: not ratified.
+# module_uuid was minted by the kernel's tool and never changes. The version is carried only by
+# the release tag, merge-proposal-{MAJOR.MINOR.PATCH}. It defines a result kind, so it sits in result-kind/ and carries
+# no domain.
+# A merge-proposal result is a YAML document, not a Markdown record: the kernel refuses a YAML kind declared by a
+# standard module, so it declares no record kind, and with no records of its kind for engine-lint to hand a check
+# provider, its rule-based checks run as their own tool (definition.md § Running the Rule-Based Checks).
+module_uuid: 0a9e7f51-be75-42ab-a3ac-15fc878a7a1d
+module_slug: merge-proposal
+module_name: "Merge proposal"
+module_purpose: "Defines the merge-proposal result kind: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, stating what it implements and what it was checked against."
+standing: draft
+defines_result_kind: merge-proposal
+supply_by_person_allowed: false
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
+provides:
+  templates: [templates/merge-proposal.template.yaml]
