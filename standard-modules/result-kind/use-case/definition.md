@@ -1,7 +1,5 @@
 # The `use-case` Result Kind
 
-Version 0.1.0 (its release tag, `use-case-0.1.0`).
-
 It starts from the use-case format proven on the group's website and adds two improvements (§ Where This Format Came From; `decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`). The rulings it rests on are the ratified Decisions in this module's `decisions/` (§ Decisions Behind This Definition).
 
 ## Summary
@@ -32,19 +30,20 @@ A use case is a Markdown record of the kind declared in `record-kinds.yaml`: sea
 | Field | Holds |
 | --- | --- |
 | `use_case_uuid` | A version-4 UUID minted by the kernel's tool (`engine-record mint-uuid standing`); never typed or invented |
-| `use_case_slug` | Words joined by hyphens, equal to the file's name (§ Versions of a Use Case for later versions) |
+| `use_case_slug` | Words joined by hyphens, naming its subject, equal to the file's name |
 | `title` | The actor's goal in the actor's own words ("Renew a Library Loan", not "Loan renewal endpoint"); equal to the single H1 |
-| `written_on` | The date this version was written |
+| `product_slug` | The product whose behaviour the use case states, in words joined by hyphens; equal to the directory under `products/` when the use case sits there (§ Home) |
+| `written_on` | The date it was written |
 | `supplied_by_member_uuid` | Present only when a person supplied the use case: the UUID of the member who supplied it |
 | `ratified` | The confirmation mark, made under the capability `confirm-use-case`; absent while the use case is a draft |
-| `supersedes` | The earlier version this one replaces, as a reference object |
+| `supersedes` | The use case this one replaces, as a reference object |
 | `related_records` | Other records it relates to, as reference objects |
 
-A use case stores no status. Its standing is computed as for any sealed record: a draft until it carries the confirmation mark and is on the default branch; then in force until a later version supersedes it.
+A use case stores no status. Its standing is computed as for any sealed record: a draft until it carries the confirmation mark and is on the default branch; then in force until a use case that replaces it supersedes it.
 
 ### Home
 
-`use-cases/{use_case_slug}.md` in the workspace. A workspace with several products keeps each product's use cases under that product's own directory.
+`use-cases/{use_case_slug}.md` in a workspace that holds one product's use cases. A workspace with several products keeps each product's use cases under that product's own directory, `products/{product_slug}/use-cases/{use_case_slug}.md`, whose name equals the use case's `product_slug`; the kernel's lint checks that they agree (`HOME_FIELD`).
 
 ### Parts
 
@@ -155,7 +154,7 @@ A use case carries only the questions that block it. Each says what it would cha
 
 - **Affects** lists every part or identifier the answer could change: `Goal`, `Actor`, `Assumptions`, `Preconditions`, `T{n}`, `step {n}`, `{flow}`, `{flow} step {n}`, `AC-{n}`, `QC-{n}`, `C-{n}`, `OS-{n}`. It is never `None`.
 - Every open question blocks confirmation: a use case carrying the confirmation mark has none.
-- A question whose answer would change nothing in the use case, such as whether a related goal is wanted as a use case of its own, is not written here. It becomes a backlog item in the repository that holds the use case, citing the use case in `related_records`, with what would settle it as its `trigger`. It is found by that trigger and as one of the use case's incoming links, and settling it never needs a new version of the use case.
+- A question whose answer would change nothing in the use case, such as whether a related goal is wanted as a use case of its own, is not written here. It becomes a backlog item in the repository that holds the use case, citing the use case in `related_records`, with what would settle it as its `trigger`. It is found by that trigger and as one of the use case's incoming links, and settling it never changes the use case.
 
 ### Sources
 
@@ -192,11 +191,11 @@ Each identifier is unique within the use case. A reference object citing a part 
 
 ### Versions of a Use Case
 
-- A use case carries no version field and no semantic version; git holds the history of its edits. Semantic versioning applies to this definition (§ Versioning This Definition).
-- While a use case is a draft it is edited in place, however many times.
-- Once confirmed it is sealed. A change of mind is a new use case that names the earlier one in `supersedes`, starts as a draft, and is in force once confirmed. Its slug is the first version's slug with `-v{n}` added (`renew-a-library-loan-v2`); the `-v{n}` only tells the use cases of one chain apart and is not a semantic version.
-- A criterion number is never reused for a different criterion. A criterion that carries over unchanged keeps its number and short name; a dropped one leaves a gap; a new or changed one takes the next number never used in any earlier version.
-- A reference to a use case may cite any version's UUID; the version in force is the head of its supersession chain.
+- A use case is stored once. It carries no version field, no version number in its slug or file name, and no copy of an earlier state: git and the kernel's version tool hold its versions (the kernel's `guideline:versioning` § A Record's Number; `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`). Semantic versioning applies only to this definition (§ Versioning This Definition).
+- While a use case is a draft it is revised in place, however many times.
+- Once confirmed it is sealed (`record-kinds.yaml`). A change to it is a new use case with its own slug, named for its subject, that names the one it replaces in `supersedes`; it starts as a draft and is in force once confirmed.
+- A criterion number is never reused for a different criterion. A criterion that carries over unchanged keeps its number and short name; a dropped one leaves a gap; a new or changed one takes the next number never used, in the use case or in one it supersedes.
+- A reference to a use case cites its UUID and the commit it was read at (the kernel's `guideline:versioning` § Citations); where use cases supersede one another, the one in force is the head of the chain.
 
 ### Confirmation
 
@@ -224,7 +223,7 @@ The header itself is checked by the kernel's baseline lint against `record-kinds
 | `USE_CASE_CONSTRAINTS` | A constraint lacks Constraint, Reason or Sources, has one twice, or has them out of order |
 | `USE_CASE_DEFERRALS` | An Out of Scope item lacks Target, Reopens when, Gap meanwhile or Sources |
 | `USE_CASE_OPEN_QUESTIONS` | A question lacks Affects or Settles it; its Affects holds `None` (the question belongs in the backlog); an Affects entry names no part or identifier of this use case; the use case carries the confirmation mark and has an open question |
-| `USE_CASE_VERSIONS` | A use case that supersedes another: its slug is not the first version's slug with `-v{n}`, where `n` is one more than its predecessor's (the first version counting as 1); a criterion number it shares with an earlier version carries a different short name; a new criterion's number was already used in an earlier version |
+| `USE_CASE_VERSIONS` | A use case that supersedes another: no use case beside it has the UUID it names; a criterion number it shares with a use case it supersedes carries a different short name |
 
 ### Closed-question
 
@@ -255,7 +254,7 @@ Every question passes on yes and fails on no; a no is a finding at the item's id
 uv run --frozen use-case-check path/to/use-case.md
 ```
 
-It takes one or more files, prints one finding per line, `{file}: {check} {identifier}: {reason}` (the identifier of the part that fails, or the part's name where it has none), and exits 0 when there is no finding, 1 when there are findings, and 2 when a file cannot be read as a use case. `USE_CASE_VERSIONS` finds the earlier versions among the use cases beside the file checked, by their `use_case_uuid`, and reports one it cannot find. A repository that selects this module and lists the provider `use-case` under `extensions:` in its `.engine-lint.yaml` runs the same checks in `engine-lint` (the kernel's `artifact-types/registry.md` § Module Manifest, Check providers); what remains before a workspace does is `backlog:load-use-case-checks-in-engine-lint`.
+It takes one or more files, prints one finding per line, `{file}: {check} {identifier}: {reason}` (the identifier of the part that fails, or the part's name where it has none), and exits 0 when there is no finding, 1 when there are findings, and 2 when a file cannot be read as a use case. `USE_CASE_VERSIONS` finds the use cases it supersedes among those beside the file checked, by their `use_case_uuid`, and reports one it cannot find. A repository that selects this module and lists the provider `use-case` under `extensions:` in its `.engine-lint.yaml` runs the same checks in `engine-lint` (the kernel's `artifact-types/registry.md` § Module Manifest, Check providers); what remains before a workspace does is `backlog:load-use-case-checks-in-engine-lint`.
 
 ### Running the Closed-Question Checks
 
@@ -273,7 +272,7 @@ Whether the use case says what the member meant; whether independent readers der
 
 ## Versioning This Definition
 
-The version is carried only by the module's release tag, `use-case-{MAJOR.MINOR.PATCH}`; no file in the module holds a version number.
+This definition's version is carried only by the module's release tag, `use-case-{MAJOR.MINOR.PATCH}`; no file in the module holds it.
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |
@@ -294,7 +293,7 @@ Both are about a fictional library catalogue. The UUIDs in them name no real rec
 
 ## Decisions Behind This Definition
 
-Each ruling-sized choice is a Decision in this module's `decisions/`, listed in the repository's `decisions/registry.md`: the parts and the two improvements, the forms that make flows and coverage checkable, the split of checks between this definition and a producer, confirmation, versioning, the Constraints part, and which open questions a use case carries.
+Each ruling-sized choice is a Decision in this module's `decisions/`, listed in the repository's `decisions/registry.md`: the parts and the two improvements, the forms that make flows and coverage checkable, the split of checks between this definition and a producer, confirmation, versioning, the home and the product a use case names, the Constraints part, and which open questions a use case carries.
 
 ## Template
 
@@ -302,7 +301,7 @@ Each ruling-sized choice is a Decision in this module's `decisions/`, listed in 
 
 ## Where This Format Came From
 
-The starting point is the use-case format proven on the group's website (`decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`). Its parts, their order, `None.` for an empty part, Given/When/Then with one behaviour per criterion, criteria never renumbered, and versions cut once a use case is in force are kept. What changed, and why:
+The starting point is the use-case format proven on the group's website (`decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`). Its parts, their order, `None.` for an empty part, Given/When/Then with one behaviour per criterion, and criteria never renumbered are kept. What changed, and why:
 
 | On the website | Here | Why |
 | --- | --- | --- |
@@ -311,7 +310,7 @@ The starting point is the use-case format proven on the group's website (`decisi
 | Alternative flows state branch and rejoin in prose; some error flows state no exit | Branches from, and Rejoins at or Ends, on their own lines, with goal met or not met | The brief asks that branch and rejoin points resolve; a program can check only a fixed form |
 | Coverage of every flow by criteria is a rule | Each criterion names the flows it Covers | Makes the coverage rule checkable |
 | Negative cases implied | An optional Not line, and a closed-question check where it is absent | Every criterion has positive and negative tests (`decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements`) |
-| Open Questions must be `None.` before approval | Each question names what it Affects; a question that changes nothing in the use case goes to the backlog instead | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog`: such a question is found by its trigger and links, and never forces a new version |
+| Open Questions must be `None.` before approval | Each question names what it Affects; a question that changes nothing in the use case goes to the backlog instead | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog`: such a question is found by its trigger and links, and never forces a change to the use case |
 | `id`, `file_version` and `status` | `use_case_uuid`, `use_case_slug`, `supersedes` and a computed standing | The kernel's record header and its sealed records |
 | `status: implemented` | Not stored | Whether behaviour is built and tested is the builder's to report, through tests that cite each criterion |
 | `domain` | Not a field; directories group use cases | The kernel's term `domain` means a division of a discipline's work |

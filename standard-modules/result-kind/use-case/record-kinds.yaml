@@ -9,13 +9,14 @@ kinds:
     shape: sealed
     storage: markdown
     repository: workspace
-    homes: ["use-cases/{slug}.md"]
+    homes: ["use-cases/{slug}.md", "products/{product_slug}/use-cases/{slug}.md"]
     slug_form: words
     template: templates/use-case.template.md
     fields:
       use_case_uuid: {type: uuid, required: true}
       use_case_slug: {type: slug, required: true}
       title: {type: text, required: true}
+      product_slug: {type: slug, required: true}
       written_on: {type: date, required: true}
       supplied_by_member_uuid: {type: uuid}
       ratified: {type: mark}
