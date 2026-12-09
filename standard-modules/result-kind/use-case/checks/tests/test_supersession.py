@@ -12,8 +12,8 @@ def test_a_first_version_has_an_empty_chain(conforming_text: str) -> None:
 
 def test_the_chain_runs_newest_first(conforming_text: str) -> None:
     first = parse_use_case(conforming_text)
-    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-v2", FIRST_UUID))
-    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-v3", SECOND_UUID))
+    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-online", FIRST_UUID))
+    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-by-phone", SECOND_UUID))
 
     chain = resolve_supersession_chain(third, (first, second))
 
@@ -22,8 +22,8 @@ def test_the_chain_runs_newest_first(conforming_text: str) -> None:
 
 
 def test_a_missing_predecessor_is_reported_with_the_versions_found(conforming_text: str) -> None:
-    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-v2", FIRST_UUID))
-    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-v3", SECOND_UUID))
+    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-online", FIRST_UUID))
+    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-by-phone", SECOND_UUID))
 
     chain = resolve_supersession_chain(third, (second,))
 
@@ -32,8 +32,8 @@ def test_a_missing_predecessor_is_reported_with_the_versions_found(conforming_te
 
 
 def test_a_cycle_stops_at_the_repeated_uuid(conforming_text: str) -> None:
-    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-v2", THIRD_UUID))
-    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-v3", SECOND_UUID))
+    second = parse_use_case(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-online", THIRD_UUID))
+    third = parse_use_case(later_version(conforming_text, THIRD_UUID, "renew-a-library-loan-by-phone", SECOND_UUID))
 
     chain = resolve_supersession_chain(third, (second, third))
 

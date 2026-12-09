@@ -8,7 +8,7 @@ written_on: {YYYY-MM-DD}
 # Template guidance, never kept in a use case: delete every line starting `#` here. Add a field below only when it applies.
 # supplied_by_member_uuid: {your member UUID, when you supply this use case yourself; never a name or contact detail}
 # supersedes:
-#   - {record_kind: use_case, record_uuid: {the earlier version's UUID}, record_title: "{its title}"}
+#   - {record_kind: use_case, record_uuid: {the replaced use case's UUID}, record_title: "{its title}"}
 # related_records:
 #   - {record_kind: {kind}, record_uuid: {UUID}, record_title: "{title}"}
 ---

@@ -36,7 +36,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-03-a-use-case-is-confirmed-under-confirm-use-case` | A use case comes into force when a member holding confirm-use-case marks it |
 | `decision:2026-12-03-use-cases-are-sealed-and-the-definition-is-versioned` | A confirmed use case changes only by a new version, and the definition is versioned by what a conforming use case could fail |
 | `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog` | A use case carries only the questions that block it; one that changes nothing in it goes to the backlog |
-| `decision:2026-12-09-a-use-case-names-its-product-and-may-sit-in-the-products-directory` | A use case names its product, and may sit in that product's directory |
+| `decision:2026-12-09-a-use-case-names-its-product-and-may-sit-in-the-products-directory` | A use case names its product, may sit in that product's directory, and is revised in place rather than versioned |
 
 ## In the `naming-rules` Module
 

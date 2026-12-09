@@ -15,7 +15,7 @@ NO_EARLIER_VERSIONS = SupersessionChain((), None)
 def check_use_case_file(path: Path) -> list[Finding]:
     """The findings for the use case at `path`; raises UseCaseUnreadableError when it cannot be read as one.
 
-    A later version's earlier versions are the use cases beside it; a file there that is not a readable use case is
+    The use cases a use case supersedes are found among those beside it; a file there that is not a readable use case is
     not one of them, and a predecessor not found is reported by USE_CASE_VERSIONS.
     """
     use_case = parse_use_case(read_text(path))

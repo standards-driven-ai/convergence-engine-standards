@@ -30,15 +30,15 @@ def test_read_markdown_beside_leaves_out_the_file_itself_and_what_is_not_markdow
 def test_a_later_version_is_checked_against_the_earlier_one_beside_it(tmp_path: Path, conforming_text: str) -> None:
     (tmp_path / "renew-a-library-loan.md").write_text(conforming_text, encoding="utf-8")
     (tmp_path / "README.md").write_text("# Not a use case\n", encoding="utf-8")
-    second = tmp_path / "renew-a-library-loan-v2.md"
-    second.write_text(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-v2", FIRST_UUID), encoding="utf-8")
+    second = tmp_path / "renew-a-library-loan-online.md"
+    second.write_text(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-online", FIRST_UUID), encoding="utf-8")
 
     assert check_use_case_file(second) == []
 
 
 def test_a_later_version_without_its_earlier_one_is_named(tmp_path: Path, conforming_text: str) -> None:
-    second = tmp_path / "renew-a-library-loan-v2.md"
-    second.write_text(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-v2", FIRST_UUID), encoding="utf-8")
+    second = tmp_path / "renew-a-library-loan-online.md"
+    second.write_text(later_version(conforming_text, SECOND_UUID, "renew-a-library-loan-online", FIRST_UUID), encoding="utf-8")
 
     assert [(finding.check.value, finding.at) for finding in check_use_case_file(second)] == [("USE_CASE_VERSIONS", "supersedes")]
 
