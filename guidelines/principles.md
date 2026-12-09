@@ -9,6 +9,7 @@ principles:
   - {record_kind: principle, record_uuid: 0a65e499-6850-40c0-8951-9321e22f6d17, record_title: "Share What Changes Together"}
 related_records:
   - {record_kind: decision, record_uuid: 41ea393c-52c3-4ba0-8d93-40a3d38a3b58, record_title: "Principles are defined once, in principles modules, and named by every standard and Decision that rests on them"}
+  - {record_kind: decision, record_uuid: 42a03b14-a7ac-424f-8e6b-30078006ea6c, record_title: "A principle set aside is named in the kernel's principles_set_aside"}
 ---
 
 # Principles
