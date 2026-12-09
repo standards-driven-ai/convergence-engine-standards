@@ -1,6 +1,5 @@
-"""The service over a design at its home, with its folder, lock and earlier versions; and the command line."""
+"""The service over a design at its home, with its folder and lock; and the command line."""
 
-import shutil
 from pathlib import Path
 
 import pytest
@@ -8,8 +7,8 @@ import pytest
 from technical_design_checks.domain.errors import TechnicalDesignUnreadableError
 from technical_design_checks.handlers.cli import FINDINGS, PASSED, UNREADABLE, main
 from technical_design_checks.services.check_technical_design import check_technical_design_file
-from technical_design_checks.utils.files import list_folder_files, read_designs_beside, read_nearest_lock, read_text
-from tests.conftest import CONFORMING_EXAMPLE, DESIGNS, NEAR_MISS_EXAMPLE, changed, located
+from technical_design_checks.utils.files import list_folder_files, read_nearest_lock, read_text
+from tests.conftest import CONFORMING_EXAMPLE, NEAR_MISS_EXAMPLE, located
 
 LOCK = """modules:
 - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: %s}
@@ -35,7 +34,7 @@ def test_the_lock_where_the_design_sits_is_read(workspace: Path, design_path: Pa
     assert check_technical_design_file(design_path) == []
 
     (workspace / "selected-modules.lock").write_text(LOCK % ("1" * 40), encoding="utf-8")
-    assert located(check_technical_design_file(design_path)) == [("TECHNICAL_DESIGN_MADE_UNDER", "made_under[0]")]
+    assert located(check_technical_design_file(design_path)) == [("TECHNICAL_DESIGN_MADE_UNDER", "made_under[1]")]
 
 
 def test_a_lock_that_cannot_be_read_compares_nothing(workspace: Path, design_path: Path) -> None:
@@ -51,37 +50,6 @@ def test_the_search_for_a_lock_stops_at_the_repository(workspace: Path, design_p
         assert read_nearest_lock(design_path) is None
     finally:
         (workspace.parent / "selected-modules.lock").unlink()
-
-
-def test_a_later_version_finds_its_predecessor_beside_it(workspace: Path, design_path: Path) -> None:
-    second = workspace / DESIGNS / "library-catalogue-system-v2"
-    shutil.copytree(design_path.parent, second)
-    record = second / "technical-design.md"
-    text = record.read_text(encoding="utf-8").replace("library-catalogue-system", "library-catalogue-system-v2")
-    supersedes = f'supersedes:\n  - {{record_kind: technical_design, record_uuid: {FIRST_UUID}, record_title: "Library Catalogue"}}\n'
-    record.write_text(
-        changed(
-            text,
-            (f"technical_design_uuid: {FIRST_UUID}", "technical_design_uuid: f1ccf61c-7219-4df9-a761-6c0568a05f09"),
-            ("written_on: 2026-12-09\n", "written_on: 2026-12-10\n" + supersedes),
-        ),
-        encoding="utf-8",
-    )
-    (workspace / DESIGNS / "broken").mkdir()
-    (workspace / DESIGNS / "broken" / "technical-design.md").write_text("no header\n", encoding="utf-8")
-
-    assert check_technical_design_file(record) == []
-
-    shutil.rmtree(design_path.parent)
-    assert located(check_technical_design_file(record)) == [("TECHNICAL_DESIGN_VERSIONS", "supersedes")]
-
-
-def test_reading_beside_skips_the_design_itself_and_unreadable_files(design_path: Path) -> None:
-    other = design_path.parent.parent / "other"
-    other.mkdir()
-    (other / "technical-design.md").write_bytes(b"\xff\xfe")
-
-    assert read_designs_beside(design_path) == ()
 
 
 def test_listing_leaves_out_the_record_and_hidden_files(design_path: Path) -> None:

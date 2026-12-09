@@ -21,10 +21,9 @@ def test_a_header_that_is_not_a_mapping_is_unreadable(front_matter: str, reason:
         read_header(front_matter)
 
 
-def test_the_header_keeps_only_well_formed_superseded_uuids() -> None:
-    header = read_header("supersedes:\n  - {record_uuid: abc}\n  - not a reference\n  - {record_uuid: 7}\ntechnical_design_slug: 3")
+def test_the_header_reads_text_fields_only_as_text() -> None:
+    header = read_header("technical_design_slug: 3")
 
-    assert header.superseded_uuids == ("abc",)
     assert header.technical_design_slug is None
     assert not header.is_confirmed
 

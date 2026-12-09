@@ -70,7 +70,6 @@ class Header:
     realized_use_cases: Any
     made_under: Any
     owned_files: Any
-    superseded_uuids: tuple[str, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -92,14 +91,11 @@ class LockedModule:
 
 @dataclass(frozen=True, slots=True)
 class Surroundings:
-    """What the tool reads beside the design: the files in its folder, the lock where it sits, its earlier versions.
+    """What the tool reads beside the design: the files in its folder and the lock where it sits.
 
     `folder_files` are paths inside the design's folder, the record and hidden files left out. `locked_modules` is None
-    where no lock was found. `earlier_versions` are the designs it supersedes, newest first; `unresolved_uuid` names a
-    predecessor not found beside it.
+    where no lock was found.
     """
 
     folder_files: tuple[str, ...]
     locked_modules: tuple[LockedModule, ...] | None
-    earlier_versions: tuple[TechnicalDesign, ...]
-    unresolved_uuid: str | None

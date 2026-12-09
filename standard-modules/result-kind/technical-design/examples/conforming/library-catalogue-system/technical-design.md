@@ -9,6 +9,7 @@ realized_use_cases:
   - {record_kind: use_case, record_uuid: 9cc429e9-882f-4792-b73c-06b4232fbf3f, record_title: "Renew a Library Loan"}
 read_at_commit: 4be0c9d1f2a3b4c5d6e7f8091a2b3c4d5e6f7081
 made_under:
+  - {engine_slug: example-design, engine_uuid: fa3d9185-91d9-46ee-b13f-a81f9837419d, commit: 3c8e1f0a9b7d6c5e4f3a2b1c0d9e8f7a6b5c4d3e}
   - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: 7d1e2f3a4b5c6d7e8f9011223344556677889900}
 owned_files:
   - products/library-catalogue/designs/library-catalogue-system/contracts/loans.v1.openapi.yaml

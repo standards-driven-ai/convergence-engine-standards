@@ -6,7 +6,8 @@ product_slug: {the product's slug, equal to the directory under products/}
 record_schema_version: 1
 written_on: {YYYY-MM-DD}
 made_under:
-  - {module_slug: {a standard module the design applies}, module_uuid: {its UUID}, commit: {the full commit the lock pins it at}}
+  - {engine_slug: {the engine that produced the design}, engine_uuid: {its UUID}, commit: {the merged commit it ran at}}
+  - {module_slug: {a standard module the design applies}, module_uuid: {its UUID}, commit: {the full commit the lock pins it at, a merged commit}}
 # Template guidance, never kept in a design: delete every line starting `#` here. Add a field below only when it applies.
 # realized_use_cases: every use case the design realizes, each read at a commit (its own, or read_at_commit below)
 #   - {record_kind: use_case, record_uuid: {UUID}, record_title: "{title}", read_at_commit: {full commit}}
@@ -14,7 +15,7 @@ made_under:
 # owned_files: every other file in the design's folder, as a repository path
 #   - products/{product_slug}/designs/{technical_design_slug}/{path inside the folder}
 # supersedes:
-#   - {record_kind: technical_design, record_uuid: {the earlier version's UUID}, record_title: "{its title}"}
+#   - {record_kind: technical_design, record_uuid: {the UUID of the design this one replaces}, record_title: "{its title}"}
 # related_records:
 #   - {record_kind: {kind}, record_uuid: {UUID}, record_title: "{title}"}
 ---

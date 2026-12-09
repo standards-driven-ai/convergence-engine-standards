@@ -10,7 +10,7 @@ rule_based:
     at: realized_use_cases[0]
     reason: "The use case is cited with no read point, and the design has no read_at_commit."
   - check: TECHNICAL_DESIGN_MADE_UNDER
-    at: made_under[0]
+    at: made_under[1]
     reason: "The module's commit is shortened, so it names no state for certain."
   - check: TECHNICAL_DESIGN_OWNED_FILES
     at: events/events.md

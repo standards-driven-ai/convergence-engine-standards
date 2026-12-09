@@ -24,19 +24,6 @@ def list_folder_files(design_path: Path) -> tuple[str, ...]:
     return tuple(sorted(found))
 
 
-def read_designs_beside(design_path: Path) -> tuple[str, ...]:
-    """The text of the design in each other folder beside this design's folder; one that cannot be read is left out."""
-    texts = []
-    for candidate in sorted(design_path.parent.parent.glob(f"*/{DESIGN_FILE_NAME}")):
-        if candidate.resolve() == design_path.resolve():
-            continue
-        try:
-            texts.append(candidate.read_text(encoding="utf-8"))
-        except OSError, UnicodeDecodeError:
-            continue
-    return tuple(texts)
-
-
 def read_nearest_lock(design_path: Path) -> str | None:
     """The nearest selected-modules lock above the design's folder, within its repository; None when none is found."""
     for directory in design_path.resolve().parent.parents:
