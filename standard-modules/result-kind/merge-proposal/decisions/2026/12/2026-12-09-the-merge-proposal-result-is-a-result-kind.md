@@ -23,7 +23,7 @@ An engine that turns a ratified design into code hands over a reference to a mer
 ## Decision
 
 1. **`merge-proposal` is a result kind, defined by this module**, like `use-case`: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, with its shape, its checks and its versioning here.
-2. **The shape is the one the implementation engine's two ratified Decisions rule**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design's UUID and the merged commit it was read at, in the kernel's citation form, and what of it is fulfilled) and one for upkeep (the cited standard in force it is made under, and its scope).
+2. **The shape is the one the implementation engine's two ratified Decisions rule, except in how design work names its design**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design's UUID and the merged commit it was read at, under the kernel's read-at rule in `guideline:versioning` § Citations, rules 1 and 2, rather than a version as those Decisions have it, and what of it is fulfilled) and one for upkeep (the cited standard in force it is made under, and its scope).
 3. **A result describes exactly one head commit**, and is updated to the new head, with its checks run again, when new commits land.
 4. **A host's pull request, merge request or change proposal is a merge proposal**, and no field name names a host's vendor.
 5. **Supply by a person is not allowed:** the rulings it rests on name an engine as the producer.
@@ -33,7 +33,7 @@ The standard: `standard-modules/result-kind/merge-proposal/definition.md` § Who
 
 ## Rationale
 
-A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision does not reopen it, but gives it the home and the checks a result kind has. One sub-field follows the kernel instead: a design is named by its UUID and the commit it was read at, not by a version, because the kernel writes no version number into a file and keeps semver for interfaces and packages, which a design is not (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
+A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision reopens only one sub-field of it, and gives it the home and the checks a result kind has. That sub-field follows the kernel: a design is named by its UUID and the commit it was read at, not by a version, because the kernel writes no version number into a file and keeps semver for interfaces and packages, which a design is not (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
 
 Describing one head commit keeps the result a snapshot of what was checked: checks claimed for one commit say nothing about the next, so a result that followed the branch without being checked again would claim checks for code they were never run on. A name and fields free of any host's terms let the result describe any host's unit of proposed code, and let a reader understand it without knowing which host holds it.
 
@@ -84,7 +84,7 @@ The checks follow the `use-case` precedent: the definition owns every check that
 - The producing engine selects this module and cites it for the result's shape, keeping only its own rules on handing results over.
 - `merge-proposal-check` checks any result file and reports findings by check and field.
 - A later change to the shape is a release of this module, under § Versioning This Definition.
-- The implementation engine's Decision that names a design's version is revised in that engine to name the design's read-at commit instead.
+- A later Decision in the implementation engine revises the part of its earlier Decision that names a design's version, so that it names the design's read-at commit instead; the earlier Decision is not edited.
 
 ## Authors and Contributors
 

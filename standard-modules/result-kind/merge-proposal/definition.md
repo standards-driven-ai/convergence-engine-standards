@@ -97,11 +97,11 @@ It takes one or more files, prints one finding per line, `{file}: {check} {field
 
 ### What These Checks Leave to the Producer
 
-Whether each listed check was in fact run on `head.commit`; whether `implements.read_at_commit` is a merged commit on the first-parent line of the design's repository; whether the result was updated when the head moved; whether `implements` names the right design or standard; and whether the proposal exists at its address with the state stated. Only the producer, which ran the checks and opened the proposal, can tell.
+Whether each listed check was in fact run on `head.commit`; whether `implements.read_at_commit` meets the kernel's read-at rule (§ `implements` for Design Work); whether the result was updated when the head moved; whether `implements` names the right design or standard; and whether the proposal exists at its address with the state stated. Only the producer, which ran the checks and opened the proposal, can tell.
 
 ## Versioning This Definition
 
-This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design has no version of its own: a result names the design by its UUID and the commit it was read at, since the kernel keeps semver for interfaces and packages (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`).
+This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design carries no stored version: git holds its history, so a result names the design by its UUID and the merged commit it was read at, and semver is kept for interfaces and packages (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |

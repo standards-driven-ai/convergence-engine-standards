@@ -34,7 +34,7 @@ def test_mixing_the_two_forms_is_one_finding(design_work: Result) -> None:
 
 
 def test_holding_neither_form_is_named_with_each_stray_sub_field(design_work: Result) -> None:
-    design_work["implements"] = {"ticket": "CT-12"}
+    design_work["implements"] = {"ticket": "EX-12"}
 
     findings = check_implements(design_work)
 
@@ -43,7 +43,7 @@ def test_holding_neither_form_is_named_with_each_stray_sub_field(design_work: Re
 
 
 def test_a_stray_sub_field_beside_one_form_is_named(design_work: Result) -> None:
-    design_work["implements"]["ticket"] = "CT-12"
+    design_work["implements"]["ticket"] = "EX-12"
 
     assert located(check_implements(design_work)) == [(IMPLEMENTS, "implements.ticket")]
 
