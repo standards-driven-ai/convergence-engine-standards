@@ -30,17 +30,16 @@ A design is a Markdown record of the kind declared in `record-kinds.yaml`: one r
 | `technical_design_uuid` | A version-4 UUID minted by the kernel's tool (`engine-record mint-uuid standing`); never typed or invented | The kernel's lint; every reference to the design |
 | `technical_design_slug` | Words joined by hyphens, naming the system; equal to the design's folder name | The kernel's lint; `TECHNICAL_DESIGN_OWNED_FILES` |
 | `title` | The system's name, `{Product}: Technical Design of the System`; equal to the single H1 | The kernel's lint; readers |
-| `product_slug` | The product whose system it designs; equal to the directory under `products/` (§ Home and Owned Files) | The kernel's lint (the home); `TECHNICAL_DESIGN_OWNED_FILES`, `TECHNICAL_DESIGN_VERSIONS` |
+| `product_slug` | The product whose system it designs; equal to the directory under `products/` (§ Home and Owned Files) | The kernel's lint (the home); `TECHNICAL_DESIGN_OWNED_FILES` |
 | `written_on` | The date the design was first written | Readers |
 | `realized_use_cases` | Each use case the design realizes, as a reference object of kind `use_case`, each with a read point (§ Citing the Use Cases); absent only when Inputs does not apply | `TECHNICAL_DESIGN_INPUTS`; the kernel's lint (references); implementation |
 | `read_at_commit` | The merged commit every citation in the design was read at, unless a citation names its own | The kernel's lint (`READ_AT_COMMIT`); `TECHNICAL_DESIGN_INPUTS` |
 | `made_under` | The producing engine and the standard modules it was made under, each pinned (§ Standards It Was Made Under) | `TECHNICAL_DESIGN_MADE_UNDER`; the engine that builds on the design |
 | `owned_files` | Every other file in the design's folder, as repository paths (§ Home and Owned Files); absent when there is none | `TECHNICAL_DESIGN_OWNED_FILES`; the kernel's lint (paths) |
 | `ratified` | The confirmation mark, made under the capability `confirm-technical-design`; absent while the design is a draft | The kernel's standing; `TECHNICAL_DESIGN_MADE_UNDER` |
-| `supersedes` | The design this one replaces, as a reference object (§ Changing a Design) | The kernel's standing and lint (references) |
 | `related_records` | Other records it relates to, as reference objects | The kernel's lint (references); readers |
 
-A design stores no status and no version number. Its standing is computed from its confirmation mark: a draft until it carries the mark and is on the default branch; then in force, approved for implementation, until a design that replaces it supersedes it. Git holds its versions, and the kernel's version tool works out a number when one is needed (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; the kernel's `guideline:versioning` § A Record's Number).
+A design stores no status and no version number. Its standing is computed from its confirmation mark: a draft until it carries the mark and is on the default branch; then in force, approved for implementation. Git holds its versions, and the kernel's version tool works out a number when one is needed (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; the kernel's `guideline:versioning` § A Record's Number).
 
 ### Citing the Use Cases
 
@@ -56,18 +55,19 @@ made_under:
   - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: 7d1e2f3a4b5c6d7e8f9011223344556677889900}
 ```
 
-- One entry names the producing engine, `{engine_slug, engine_uuid, commit}`, once. The result kind implies an engine made the design; naming it, at the commit it ran at, says which.
-- Each other entry names one standard module, `{module_slug, module_uuid, commit}`, in the form the selected-modules lock gives it; a module appears once. The design's own module, this one, is not listed.
-- Each `commit` is a full commit hash, and a merged commit on the first-parent line of the default branch of the repository that holds the engine or module, never a branch commit, as for every citation (the kernel's `guideline:versioning` § Citations, rules 2 and 6). A commit already on that line stays there under every merge method, squash merging included.
+- One entry names the producing engine, `{engine_slug, engine_uuid, commit}`, once, its slug and UUID as the engine's own manifest holds them (`decision:2026-11-25-record-header-and-identity-fields`). The result kind implies an engine made the design; naming it, at the commit it ran at, says which.
+- Each other entry names one standard module, `{module_slug, module_uuid, commit}`, in the form the selected-modules lock gives it; a module appears once. The design's own module, this one, is not listed until results stamp the version of their kind (`backlog:stamp-result-kind-versions`).
+- Each `commit` is a full commit hash, and a merged commit on the first-parent line of the default branch of the repository that holds the engine or module, never a branch commit, as for every citation (the kernel's `guideline:versioning` § Names, rule 2, for the full hash; § Citations, rule 2, for the merged commit, and rule 6 for modules cited through the lock). A commit already on that line stays there under every merge method, squash merging included.
 - The list is a snapshot taken when the design is written or changed: while the design is a draft, each module entry agrees with the lock where the design sits; once confirmed, it is never compared with a later lock.
 
 ### Home and Owned Files
 
-`products/{product_slug}/designs/{technical_design_slug}/technical-design.md` in the workspace. The folder is the design's, named by its slug, and exists because the design owns companion files: it holds the record and every file the design owns, each once. The directory under `products/` equals `product_slug` (`HOME_FIELD`), and the folder's name equals `technical_design_slug`.
+`products/{product_slug}/designs/{technical_design_slug}/technical-design.md` in the workspace. The folder is the design's, named by its slug, and exists because the design owns companion files: it holds the record and every file the design owns. The directory under `products/` equals `product_slug` (`HOME_FIELD`), and the folder's name equals `technical_design_slug`.
 
-- **Owned files** are every other file in the folder, each the one home of what it holds and changed on its own, at any depth, hidden files (a name starting with a dot) aside. Each is listed in `owned_files` by its repository path, and the folder holds no file the list leaves out.
+- **Owned files** are every other file in the folder, each changed on its own, at any depth, hidden files (a name starting with a dot) aside. Each is listed in `owned_files` by its repository path, and the folder holds no file the list leaves out.
 - **Each owned file is the one home of what it holds**, in the form its own standard gives it: a contract in OpenAPI, an item schema in its datastore module's form, test specifications in the form § Deferred From This Definition holds open. No owned file carries a record header.
 - **The part an owned file serves names it** by its path inside the folder, in backticks (`contracts/loans.v1.openapi.yaml` in 7. Contracts), so a reader of the record finds every file from the part it belongs to.
+- **Owned files belong only to a design held in a workspace**, the kind's one home; `owned_files` has no meaning elsewhere. This may be revisited if a need arises.
 - **Confirmation covers the folder.** The mark on the record confirms every owned file as it stands.
 
 ```text
@@ -155,13 +155,18 @@ Each identifier is unique within the design. A reference object citing a part us
 
 - A design is stored once and updated in place, its owned files included; nothing is copied and no version is stored. Git holds its versions (the kernel's `guideline:versioning` § A Record's Number).
 - Designing a further use case into the system, or any other change, edits the design and the files it owns where they are.
-- A design that genuinely replaces another, rather than changing it, is a new record with its own slug, given by its subject, that names the design it replaces in `supersedes`.
+- A design is never replaced by another: the kind has no `supersedes`, and every change, however large, is made to the design in place.
 - Which changes to a confirmed design force rework in code built against it is not yet ruled (§ Deferred From This Definition).
+
+### Confirmation
+
+A design comes into force when a member holding the capability `confirm-technical-design` marks it (`ratified`), and it is on the default branch; the kind's declaration names that capability as its `signed_by` (`record-kinds.yaml`). How a grant names a standard module's capability is the kernel's to rule (the kernel's `guideline:members-and-grants` § Grants). A kernel Decision not yet merged, `decisions/2026/12/2026-12-09-a-grant-names-a-standard-modules-capability-qualified-by-its-slug.md` in the kernel repository (read at commit `fc23fc33aa799e714634948c37e3ff1032a04afb`), names it bare, `confirm-technical-design`, where the module is selected, and qualified by the module's slug with a slash, `technical-design/confirm-technical-design`, anywhere. A design is put forward for confirmation only when every check in § Checks passes, with the producer's own checks. Who holds the capability is the group's to grant.
 
 ### Deferred From This Definition
 
 - **The forms of the responsibility inventory and the test cases.** Target: each a fixed form here, with rule-based checks that every acceptance criterion traces to test cases and that the call graph keeps the layer rules. Reopens when: the producing engine settles the forms in a trial. Gap meanwhile: each design states its own form in parts 3 and 12, and implementation reads it there.
-- **Which changes to a design force rework.** Target: a rule here naming the changes to a confirmed design that force rework in code built against it. Reopens when: a confirmed design is first changed. Gap meanwhile: the change's own description says what changed.
+- **Which changes to a design force rework.** Target: a rule here naming the changes to a confirmed design that force rework in code built against it. Reopens when: a confirmed design is first changed. Gap meanwhile: each Change to a design declares whether it alters or corrects it (the kernel's `guideline:versioning` § A Record's Number, rule 2); the rule would add which alterations force rework.
+- **Confirming a change to a confirmed design.** Target: how a change made in place to a confirmed design is confirmed, and whether the kind stays sealed or becomes living, given that the kernel keeps one mark per record (`decision:2026-11-26-ratification-is-a-mark-backed-by-a-grant`). Reopens when: the maintainer rules on it, before any confirmed design is changed. Gap meanwhile: no confirmed design exists yet, and the first change to one waits for this ruling; until then the kind is declared sealed, as `record-kinds.yaml` says.
 - **Owned files under the kernel's lint.** The kernel's lint does not yet treat the files in a record's folder as the record's, so a workspace's lint reports the Markdown files a design owns (`backlog:kernel-lint-treats-a-records-folder-as-the-records`).
 
 ## Checks

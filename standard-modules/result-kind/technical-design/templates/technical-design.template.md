@@ -14,8 +14,6 @@ made_under:
 # read_at_commit: {the merged commit every citation was read at, unless a citation names its own}
 # owned_files: every other file in the design's folder, as a repository path
 #   - products/{product_slug}/designs/{technical_design_slug}/{path inside the folder}
-# supersedes:
-#   - {record_kind: technical_design, record_uuid: {the UUID of the design this one replaces}, record_title: "{its title}"}
 # related_records:
 #   - {record_kind: {kind}, record_uuid: {UUID}, record_title: "{title}"}
 ---

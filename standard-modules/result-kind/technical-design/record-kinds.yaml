@@ -26,7 +26,6 @@ kinds:
       made_under: {type: structure, required: true, defined_in: "definition.md § Standards It Was Made Under", checked_by: TECHNICAL_DESIGN_MADE_UNDER}
       owned_files: {type: paths}
       ratified: {type: mark}
-      supersedes: {type: references}
       related_records: {type: references}
     sections:
       - "1. Inputs"

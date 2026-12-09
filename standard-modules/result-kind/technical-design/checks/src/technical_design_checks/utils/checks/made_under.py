@@ -4,7 +4,7 @@ from typing import Any
 
 from technical_design_checks.domain.check_codes import CheckCode
 from technical_design_checks.domain.model import Finding, LockedModule, TechnicalDesign
-from technical_design_checks.domain.vocabulary import ENGINE_KEYS, FULL_COMMIT, MADE_UNDER_KEYS, SLUG_VALUE, UUID_VALUE
+from technical_design_checks.domain.vocabulary import ENGINE_ENTRY_KEYS, FULL_COMMIT, MODULE_ENTRY_KEYS, SLUG_VALUE, UUID_VALUE
 
 MADE_UNDER = "made_under"
 
@@ -22,15 +22,17 @@ def check_made_under(design: TechnicalDesign, locked_modules: tuple[LockedModule
     seen: set[str] = set()
     for position, entry in enumerate(entries):
         at = f"{MADE_UNDER}[{position}]"
-        if isinstance(entry, dict) and set(entry) == set(ENGINE_KEYS):
+        if isinstance(entry, dict) and set(entry) == set(ENGINE_ENTRY_KEYS):
             engines += 1
             problem = _form_problem(entry, "engine_slug", "engine_uuid")
             if problem:
                 findings.append(Finding(CheckCode.MADE_UNDER, at, problem))
             continue
-        if not isinstance(entry, dict) or set(entry) != set(MADE_UNDER_KEYS):
+        if not isinstance(entry, dict) or set(entry) != set(MODULE_ENTRY_KEYS):
             findings.append(
-                Finding(CheckCode.MADE_UNDER, at, f"holds exactly {', '.join(ENGINE_KEYS)}, or exactly {', '.join(MADE_UNDER_KEYS)}")
+                Finding(
+                    CheckCode.MADE_UNDER, at, f"holds exactly {', '.join(ENGINE_ENTRY_KEYS)}, or exactly {', '.join(MODULE_ENTRY_KEYS)}"
+                )
             )
             continue
         problem = _form_problem(entry, "module_slug", "module_uuid")

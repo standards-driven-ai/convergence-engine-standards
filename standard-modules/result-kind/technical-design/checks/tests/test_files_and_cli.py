@@ -14,7 +14,6 @@ LOCK = """modules:
 - {module_slug: http-apis, module_uuid: 0eac9242-e9df-499f-bf1b-57ab2243538d, commit: %s}
 """
 PINNED = "7d1e2f3a4b5c6d7e8f9011223344556677889900"
-FIRST_UUID = "c9915949-bc54-4a3b-9f0a-c3f24e5cc43e"
 
 
 def test_a_design_at_its_home_passes(design_path: Path) -> None:

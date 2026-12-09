@@ -59,8 +59,8 @@ FULL_COMMIT = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 SLUG_VALUE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 BACKTICKED = re.compile(r"`([^`]+)`")
 
-MADE_UNDER_KEYS = ("module_slug", "module_uuid", "commit")
-ENGINE_KEYS = ("engine_slug", "engine_uuid", "commit")
+MODULE_ENTRY_KEYS = ("module_slug", "module_uuid", "commit")
+ENGINE_ENTRY_KEYS = ("engine_slug", "engine_uuid", "commit")
 READ_POINT_KEYS = ("read_at_commit", "read_after_change_uuid")
 LOCK_FILE_NAME = "selected-modules.lock"
 REPOSITORY_MARKER = ".git"
