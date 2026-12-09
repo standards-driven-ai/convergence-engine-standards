@@ -33,7 +33,7 @@ The standard: `standard-modules/result-kind/merge-proposal/definition.md` § Who
 
 ## Rationale
 
-A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision does not reopen it, but gives it the home and the checks a result kind has. One sub-field follows the kernel instead: a design is named by its UUID and the commit it was read at, not by a version, because the kernel writes no version number into a record and keeps semver for public releases (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
+A result kind is an interface between engines, so it needs a home every party to it can select and pin, and a version that tells one definition from the next. A definition held in the engine that produces the result can be read there alone; a module in this repository is selected by the producer and every reader alike, and its release tag versions it. The shape itself was ruled where the result is produced, by the two Decisions this one cites; this Decision does not reopen it, but gives it the home and the checks a result kind has. One sub-field follows the kernel instead: a design is named by its UUID and the commit it was read at, not by a version, because the kernel writes no version number into a file and keeps semver for interfaces and packages, which a design is not (`decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`; `guideline:versioning` § Citations).
 
 Describing one head commit keeps the result a snapshot of what was checked: checks claimed for one commit say nothing about the next, so a result that followed the branch without being checked again would claim checks for code they were never run on. A name and fields free of any host's terms let the result describe any host's unit of proposed code, and let a reader understand it without knowing which host holds it.
 
@@ -84,6 +84,7 @@ The checks follow the `use-case` precedent: the definition owns every check that
 - The producing engine selects this module and cites it for the result's shape, keeping only its own rules on handing results over.
 - `merge-proposal-check` checks any result file and reports findings by check and field.
 - A later change to the shape is a release of this module, under § Versioning This Definition.
+- The implementation engine's Decision that names a design's version is revised in that engine to name the design's read-at commit instead.
 
 ## Authors and Contributors
 

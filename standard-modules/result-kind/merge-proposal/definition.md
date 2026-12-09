@@ -101,7 +101,7 @@ Whether each listed check was in fact run on `head.commit`; whether `implements.
 
 ## Versioning This Definition
 
-This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design has no version of its own: a result names the design by its UUID and the commit it was read at, and semver is kept for public releases (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`).
+This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design has no version of its own: a result names the design by its UUID and the commit it was read at, since the kernel keeps semver for interfaces and packages (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`).
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |
