@@ -63,7 +63,7 @@ Each rule has a test. § Which Rules Apply says which rules each type of name mu
 | R10 | Values-consistent connotations | List every association, slang and symbols included. Does any contradict the group's values? | "Investments" framed users as revenue; an S-shaped mark read as a dollar sign; a pyramid risked "pyramid scheme" |
 | R11 | Durable | Is any part a current buzzword likely to fade or sour? | "AI" was chosen over "agents"; "agentic" was dropped from the system type |
 | R12 | Describes, doesn't sell | For a general capability or protocol: is it a neutral description anyone could adopt, not a product name? | Protocols over products: charter, exchange |
-| R13 | Ownable and available (brand names only) | Are the domain, handles and trademark clear, checked privately before anything is announced? | standardsdriven.com was taken, so standardsdrivenai.com was chosen; a 15-character handle limit forced @StdsDrivenAI |
+| R13 | Ownable and available (brand names only) | Are the domain, handles and trademark clear, checked privately before anything is announced? | The domain standardsdrivenai.com was secured; a 15-character handle limit forced @StdsDrivenAI |
 | R14 | Reclaim only with care | If a term has a negative use elsewhere, is the scope small enough to redefine, and does the text address it? | "Convergence" kept as the concept, not the headline, beside a published warning about an agentic convergence trap |
 | R15 | Name and description can differ | Is the name doing too much? Split a short spoken name from a precise description | "Steward" is the name; "orchestration suite" is the description |
 
