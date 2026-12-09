@@ -1,0 +1,43 @@
+version: "3"
+
+env:
+  # uv's cache stays inside the repository, as in the kernel (ignored by the root .gitignore).
+  UV_CACHE_DIR: "{{.ROOT_DIR}}/../../../../.uv-cache"
+
+tasks:
+  install:
+    desc: Install the tool and its development tools from the lockfile
+    cmds:
+      - uv sync --frozen
+
+  check-use-case:
+    desc: "Run the rule-based checks on use-case files (task check-use-case -- path/to/use-case.md)"
+    cmds:
+      - uv run --frozen use-case-check {{.CLI_ARGS}}
+
+  lint:
+    desc: Lint and format-check with ruff
+    cmds:
+      - uv run --frozen ruff check .
+      - uv run --frozen ruff format --check .
+
+  types:
+    desc: Type-check with mypy (strict)
+    cmds:
+      - uv run --frozen mypy src/ tests/
+
+  test:
+    desc: Run the tests with line and branch coverage
+    cmds:
+      - uv run --frozen pytest --cov --cov-branch --cov-report=term-missing
+
+  pre-commit:
+    desc: Lint, types and tests, each reported even when an earlier one fails; fails when any failed
+    cmds:
+      - |
+        status=0
+        for step in "ruff check ." "ruff format --check ." "mypy src/ tests/" "pytest --cov --cov-branch --cov-report=term-missing"; do
+          echo "pre-commit: $step"
+          uv run --frozen $step || status=1
+        done
+        exit $status

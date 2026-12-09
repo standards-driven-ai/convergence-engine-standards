@@ -1,0 +1,14 @@
+# The naming-rules module's manifest, in the kernel's manifest shape (the kernel's
+# artifact-types/registry.md § Module Manifest). Draft: not ratified.
+# module_uuid was minted by the kernel's tool and never changes. The module holds no record kinds, templates, guardrails
+# or check providers yet, so it declares no `provides`: its standards are the two guidelines in guidelines/
+# (guidelines/registry.md). It fills the naming slot once a slot registry defines one (decisions/registry.md,
+# the Decision that naming rules are a default standards package). It holds in every line of work,
+# so it carries no domain and sits in general/; its version is carried only by the release tag naming-rules-{MAJOR.MINOR.PATCH}.
+module_uuid: 7aba3f24-bb93-40ee-a853-e4f26a9a798a
+module_slug: naming-rules
+module_name: "Naming rules"
+module_purpose: "How anything an engine or a standard creates is named: the rules every name meets, the forms by kind of name, and how a name that others will read is chosen."
+standing: draft
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}

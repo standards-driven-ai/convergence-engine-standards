@@ -1,0 +1,23 @@
+# The findings the near miss must produce under definition.md § Checks, and no others. A check tool's tests read this
+# file; `at` is the identifier of the part that fails (definition.md § Identifiers and Citing a Part).
+example: renew-a-library-loan.md
+rule_based:
+  - check: USE_CASE_FLOW_LINKS
+    at: A1
+    reason: "States where it branches but neither where it rejoins nor that it ends."
+  - check: USE_CASE_FLOW_COVERAGE
+    at: E4
+    reason: "No acceptance criterion covers the error flow."
+  - check: USE_CASE_DEFERRALS
+    at: OS-1
+    reason: "Says where the work went, but not its target, what reopens it, or the gap meanwhile."
+  - check: USE_CASE_SOURCES
+    at: step 3
+    reason: "The step names no source."
+  - check: USE_CASE_OPEN_QUESTIONS
+    at: Q-1
+    reason: "The question changes nothing in the use case, so it belongs in the backlog."
+closed_question:
+  - check: USE_CASE_OBSERVABLE
+    at: AC-3
+    reason: "The Then names a service and a stored column, not what the borrower can observe."

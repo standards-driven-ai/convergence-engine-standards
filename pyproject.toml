@@ -1,0 +1,22 @@
+[project]
+name = "convergence-engine-standards"
+version = "0.1.0"
+description = "The official standards shared between convergence engines, linted by the kernel at its pinned commit"
+# The kernel's floor, Python 3.14; `.python-version` selects it so a newer global pin does not override the project.
+requires-python = ">=3.14"
+dependencies = ["convergence-engine-kernel"]
+
+[tool.uv]
+# This repository is not a package; it holds standard modules and records and runs the kernel's tools. Each module's
+# checks are a project of their own, with their own lockfile (standard-modules/result-kind/use-case/checks).
+package = false
+# uv's cache, git clones included, stays inside the repository so git applies this tree's configuration (its SSH
+# key, for one) when uv fetches the pinned kernel. The path is relative to where uv runs; tasks and the pre-commit
+# hook set UV_CACHE_DIR to the root's copy.
+cache-dir = ".uv-cache"
+# Resolve only releases at least 14 days old; move this date forward deliberately when upgrading.
+exclude-newer = "2026-11-11T00:00:00Z"
+
+[tool.uv.sources]
+# The kernel, pinned at one commit. uv.lock records it; change it only through a kernel pin update.
+convergence-engine-kernel = { git = "https://github.com/standards-driven-ai/convergence-engine-kernel.git", rev = "9ee3324761b3ba2c1aac9cb47848f4238f87ff20" }

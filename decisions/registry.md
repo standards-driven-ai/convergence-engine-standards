@@ -1,0 +1,46 @@
+---
+registry_uuid: 7dfe67e3-a606-43ca-8d90-f8c262447bc4
+registry_slug: decisions
+title: "Decision Registry"
+record_schema_version: 1
+standing: draft
+---
+
+# Decision Registry
+
+This repository's Decisions, in the kernel's Decision format (the kernel's `artifact-types/registry.md` § Decision). A Decision that would still bind if any one module were retired is about standards as a whole and lives in `decisions/` here, with `scope: repository`; a Decision that would fall with one module lives in that module's `decisions/`, with the module's slug as its `scope` (`decision:2026-12-08-decisions-about-standards-as-a-whole-live-at-the-root`). Every Decision is listed here. Create one with the kernel's `engine-record new decision --root <this repository> --slug … --title … --concern …`.
+
+## About Standards as a Whole
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-11-25-official-standards-live-in-one-open-source-repository` | Official standards shared between engines live in one open-source repository |
+| `decision:2026-12-03-a-selectable-standard-is-a-module-marked-by-scope` | A selectable standard is a module marked by scope; a shared standard holds what every engine must read alike |
+| `decision:2026-12-03-engines-name-slots-and-a-result-lists-its-standards` | Engines name slots and defaults; a project pins what it selects; a result lists its standards |
+| `decision:2026-12-03-standards-are-classified-by-named-types-and-cross-overs-live-with-what-they-restrict` | Standards are classified by named types, a cross-over rule lives with the standard it restricts, and a module's directory follows a fixed order |
+| `decision:2026-12-03-selectable-standards-in-engine-drafts-become-modules-before-merge` | Selectable standards in the engines' draft pull requests become modules before they merge |
+| `decision:2026-12-03-general-layout-rules-come-out-of-the-language-guidance-before-release` | The general layout rules come out of the Python and TypeScript guidance before release |
+| `decision:2026-12-03-a-path-is-never-an-identifier` | A path is never an identifier, and a module is retired, never deleted |
+| `decision:2026-12-08-lines-of-work-are-admitted-as-domains-one-at-a-time` | Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification |
+| `decision:2026-12-08-decisions-about-standards-as-a-whole-live-at-the-root` | Decisions about standards as a whole live at the repository's root; a Decision about one standard lives in its module |
+| `decision:2026-12-08-principles-are-defined-once-and-named-by-what-rests-on-them` | Principles are defined once, in principles modules, and named by every standard and Decision that rests on them |
+
+## In the `use-case` Module
+
+`standard-modules/result-kind/use-case/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-11-29-a-use-case-starts-from-the-websites-format-with-two-improvements` | A use case starts from the website's format, with deferrals that say what reopens them, a source on every statement, a part for constraints, and forms a program can check |
+| `decision:2026-12-03-the-definition-owns-every-check-run-on-the-file` | The definition owns every check that runs on the file; the producer keeps what only it can judge |
+| `decision:2026-12-03-a-use-case-is-confirmed-under-confirm-use-case` | A use case comes into force when a member holding confirm-use-case marks it |
+| `decision:2026-12-03-use-cases-are-sealed-and-the-definition-is-versioned` | A confirmed use case changes only by a new version, and the definition is versioned by what a conforming use case could fail |
+| `decision:2026-12-06-a-question-that-changes-nothing-in-a-use-case-goes-to-the-backlog` | A use case carries only the questions that block it; one that changes nothing in it goes to the backlog |
+
+## In the `naming-rules` Module
+
+`standard-modules/general/naming-rules/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-11-24-naming-rules-are-a-default-standards-package` | Naming rules are a default standards package |

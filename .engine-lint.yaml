@@ -1,0 +1,11 @@
+# engine-lint configuration (the kernel's tool, at the commit pinned in pyproject.toml; `task lint`).
+# Check IDs and severities: the kernel's lint/findings.py.
+governed_dirs: [backlog, decisions, guidelines, registries, standard-modules]
+scanned_suffixes: [".md", ".yaml", ".yml"]
+excluded_dirs: [".git", ".venv", ".uv-cache", ".claude", ".pytest_cache", ".mypy_cache", "__pycache__", ".ruff_cache", "htmlcov"]
+content_exempt_paths: ["standard-modules/result-kind/use-case/examples"]
+# Every Decision names the principles that ground it, and each classified module sits where its classifications place it
+# (the kernel's guideline:standard-modules).
+decisions_require_principles: true
+module_placement_root: standard-modules
+

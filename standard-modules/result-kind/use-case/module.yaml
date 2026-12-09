@@ -1,0 +1,47 @@
+# The use-case module's manifest, in the kernel's manifest shape (the kernel's
+# artifact-types/registry.md § Module Manifest). Draft: not ratified.
+# module_uuid was minted by the kernel's tool and never changes. The version is carried only by
+# the release tag, use-case-{MAJOR.MINOR.PATCH}. It defines a result kind, so it sits in result-kind/ and carries no
+# domain.
+module_uuid: fe79bf28-0019-49a1-aeef-c8c23ff08628
+module_slug: use-case
+module_name: "Use case"
+module_purpose: "Defines the use-case result kind: what one actor needs to achieve with a product, how it behaves on the way, and how anyone can tell the behaviour is there."
+standing: draft
+defines_result_kind: use-case
+supply_by_person_allowed: true
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
+provides:
+  record_kinds: record-kinds.yaml
+  templates: [templates/use-case.template.md]
+  check_providers:
+    - provider_slug: use-case
+      provider_api_version: 1
+      python_path: checks/src
+      entry_point: use_case_checks.handlers.engine_lint:check_records
+      check_ids:
+        - USE_CASE_PARTS
+        - USE_CASE_IDENTIFIERS
+        - USE_CASE_FLOW_LINKS
+        - USE_CASE_CRITERION_FORM
+        - USE_CASE_FLOW_COVERAGE
+        - USE_CASE_SOURCES
+        - USE_CASE_CONSTRAINTS
+        - USE_CASE_DEFERRALS
+        - USE_CASE_OPEN_QUESTIONS
+        - USE_CASE_VERSIONS
+  closed_question_providers:
+    - provider_slug: use-case
+      provider_api_version: 1
+      python_path: checks/src
+      plan_entry_point: use_case_checks.handlers.closed_questions:plan
+      conclude_entry_point: use_case_checks.handlers.closed_questions:conclude
+      check_ids:
+        - USE_CASE_ONE_GOAL
+        - USE_CASE_OBSERVABLE
+        - USE_CASE_ONE_BEHAVIOUR
+        - USE_CASE_NEGATIVE_TEST
+        - USE_CASE_MEASURABLE_QUALITY
+        - USE_CASE_SOURCE_SUPPORTS
+        - USE_CASE_READABLE

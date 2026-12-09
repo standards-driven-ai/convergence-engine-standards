@@ -1,0 +1,41 @@
+# engine-review configuration for the shared standards (the kernel's engine-review, at the commit pinned in
+# pyproject.toml; `task review`). The keys and what each holds: the kernel's registry:configuration-keys.
+
+base: main
+
+generated_files: [.claude/agents/guard-*.md, .claude/skills/review-battery/SKILL.md, "**/uv.lock"]
+
+surfaces:
+  records: [backlog/**, decisions/**, registries/**]
+  modules: [standard-modules/**]
+  tooling: [.engine-lint.yaml, .engine-review.yaml, .gitignore, REUSE.toml, pyproject.toml, .python-version, Taskfile.yml, .githooks/**]
+  guidance: [README.md, .claude/**]
+
+guardrails:
+  privacy-and-forbidden-names: [all]
+  standards-conformance: [records, modules, tooling, guidance]
+  reference-integrity: [records, modules, guidance]
+  reference-semantics: [records, modules, guidance]
+  ratification-backing: [records, guidance]
+  ruling-conformance: [all]
+  versioning-semantics: [records, modules, tooling]
+  explain-back: [all]
+  token-efficiency: [records, modules, guidance]
+  decision-retrospective: [all]
+  intake-completeness: [all]
+  hidden-choice: [all]
+
+# change_signer: who signs each Change before it merges. person: a member signs it, so guardrail:hidden-choice is held; none: nobody signs, and the guardrail gates it.
+# A .engine-review.yaml in a subdirectory may set it for that subtree; a Change takes the strictest among its paths.
+# Who may sign is decided by grants (ratify-change), never here.
+change_signer: person
+
+agent_models:
+  default: claude-opus-5-5
+  by_agent:
+    # The readers' pairing: the kernel's guardrail:explain-back § Checklist.
+    guard-explain-back-reader-a: claude-haiku-5-5
+    guard-explain-back-reader-b: claude-sonnet-5-5
+
+# Public strings only. Private ones go under the same key in the git-ignored .engine-review.local.yaml.
+forbidden_strings: []

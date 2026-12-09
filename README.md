@@ -1,1 +1,61 @@
 # convergence-engine-standards
+
+The official standards shared between convergence engines: what several engines adopt, as distinct from what every engine needs unchanged, which is the kernel's (`convergence-engine-kernel`, `guideline:repository-routing`). Engines select these standards and pin them at a version. No personal data belongs here.
+
+> **Status:** early. A ratified Decision carries a mark recording when it was ratified (`stated_at`, UTC) and by which member (`member_uuid`); none is in force until it reaches the default branch.
+
+## Modules
+
+A standard module (module, for short) is a versioned bundle of standards with the guardrails, templates, programs and examples that go with them, and a manifest (the kernel's `registries/terms.md`, `module`). Its version is carried only by its release tag, `{module_slug}-{MAJOR.MINOR.PATCH}`. Each module lives in a directory named for its slug under `standard-modules/`, placed by the first line that fits (`guideline:classification-and-placement` § Directories): `result-kind/` for a module that defines a result kind; `{domain}/{stack or general}/` for one tied to a line of work (`registries/domains.md`; today only `technology`, whose sub-classification is `registries/stacks.md`); `general/` for one that holds in every line of work.
+
+| Module | Where | Defines |
+| --- | --- | --- |
+| [`use-case`](standard-modules/result-kind/use-case/definition.md) | `result-kind/` | The `use-case` result kind: what one actor needs to achieve with a product, how it behaves on the way, and how anyone can tell the behaviour is there |
+| [`naming-rules`](standard-modules/general/naming-rules/guidelines/registry.md) | `general/` | How anything an engine or a standard creates is named, and how a name others will read is chosen; included by default when no other naming module is selected |
+| [`principles`](standard-modules/general/principles/README.md) | `general/` | The principles that hold in every line of work, one record each |
+| [`design-principles`](standard-modules/technology/general/design-principles/README.md) | `technology/general/` | The principles of designing and building software, one record each |
+
+Every module is a draft. A principle is defined once, in a principles module, and named by every standard and Decision that rests on it (`guideline:principles`). A Decision about one module lives in that module's `decisions/`; one about standards as a whole lives in `decisions/` here; in both, under `{YYYY}/{MM}/` (`guideline:modules` § Where a Decision Lives).
+
+## Guidelines About Standards as a Whole
+
+The standards for how this repository's modules are held, classified, placed and cited live in `guidelines/` at the root, each backed by a root Decision; a module's own guidelines live in that module.
+
+| Guideline | Title |
+| --- | --- |
+| [`guideline:modules`](guidelines/modules.md) | Modules, Slots and References |
+| [`guideline:classification-and-placement`](guidelines/classification-and-placement.md) | Classification and Placement |
+| [`guideline:principles`](guidelines/principles.md) | Principles |
+
+A module that is made of guidelines, such as `naming-rules`, holds `module.yaml` and `guidelines/`, with its `registry.md`. A principles module holds `module.yaml`, `principles/` (one `principle` record each) and a navigation `README.md`. A module that defines a result kind holds:
+
+| File | Holds |
+| --- | --- |
+| `module.yaml` | Its manifest, in the kernel's shape: identity, the result kind it defines, and what it provides (the kernel's `artifact-types/registry.md` § Module Manifest) |
+| `definition.md` | The standard: summary, parts, checks and versioning |
+| `record-kinds.yaml` | The record kind, as data, in the kernel's declaration format |
+| `templates/` | The template a person fills in |
+| `examples/` | One conforming example and one near miss, with the findings the near miss must produce, and the stored sources they cite |
+| `checks/` | The rule-based checks as a tool, with its tests, and the adapter `engine-lint` runs where an engine lists the `use-case` provider; the closed-question checks' planners and conclusion, which the kernel's `engine-review closed-questions` runs |
+
+## Documentation index
+
+| Need | Go to |
+| --- | --- |
+| How modules are held, classified, placed and cited | `guidelines/` |
+| The use-case definition | `standard-modules/result-kind/use-case/definition.md` |
+| The naming rules | `standard-modules/general/naming-rules/guidelines/` |
+| Checking a use case | `standard-modules/result-kind/use-case/checks/` (`use-case-check`) |
+| The principles standards rest on | `standard-modules/general/principles/`, `standard-modules/technology/general/design-principles/` |
+| Domains and stacks that place a module | `registries/domains.md`, `registries/stacks.md` |
+| The rulings behind the standards, at the root and in each module | `decisions/registry.md` |
+| Open items | `backlog/` |
+| License | `REUSE.toml`, `LICENSE` |
+
+## Contribution
+
+In progress. Contributions are not open yet; the organization's [contributing guide](https://github.com/standards-driven-ai/.github/blob/main/CONTRIBUTING.md) says what is welcome now.
+
+## License
+
+Apache-2.0, declared for every file in `REUSE.toml`.

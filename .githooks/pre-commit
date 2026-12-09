@@ -1,0 +1,21 @@
+#!/bin/sh
+# Installed by `task install` (git config core.hooksPath .githooks). Every step runs and reports, even after one
+# fails; the commit is refused if any failed.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+UV_CACHE_DIR="$PWD/.uv-cache"
+export UV_CACHE_DIR
+failed=0
+run() {
+    echo "pre-commit: $*"
+    "$@" || failed=1
+}
+run uv run --frozen engine-lint .
+# Each module's checks are a project of their own, with their own lockfile and tools.
+for checks in standard-modules/*/*/checks standard-modules/*/*/*/checks; do
+    [ -f "$checks/pyproject.toml" ] || continue
+    for step in "ruff check ." "ruff format --check ." "mypy src/ tests/"; do
+        echo "pre-commit: ($checks) $step"
+        (cd "$checks" && uv run --frozen $step) || failed=1
+    done
+done
+exit $failed

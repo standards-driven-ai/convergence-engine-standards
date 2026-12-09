@@ -1,0 +1,75 @@
+version: "3"
+
+env:
+  # uv's cache, git clones included, stays inside the repository (pyproject.toml, [tool.uv] cache-dir).
+  UV_CACHE_DIR: "{{.ROOT_DIR}}/.uv-cache"
+
+tasks:
+  install:
+    desc: Install the environment (the kernel at its pinned commit), each module's checks, the pre-commit hook, and what the harness running it needs
+    cmds:
+      - uv sync --frozen
+      - task: install-checks
+      - git config core.hooksPath .githooks
+      - uv run --frozen engine-harness install
+
+  install-checks:
+    desc: Install each module's checks from its own lockfile
+    cmds:
+      - for checks in standard-modules/*/*/checks standard-modules/*/*/*/checks; do [ -f "$checks/pyproject.toml" ] || continue; (cd "$checks" && uv sync --frozen) || exit 1; done
+
+  lint:
+    desc: Lint this repository's records and modules (blocking findings fail; warnings are reported)
+    cmds:
+      - uv run --frozen engine-lint .
+
+  lint-strict:
+    desc: Lint, treating warnings as failures
+    cmds:
+      - uv run --frozen engine-lint . --strict
+
+  test:
+    desc: Run each module's checks' tests
+    cmds:
+      - for checks in standard-modules/*/*/checks standard-modules/*/*/*/checks; do [ -f "$checks/pyproject.toml" ] || continue; (cd "$checks" && uv run --frozen pytest -q) || exit 1; done
+
+  pre-commit:
+    desc: Everything the pre-commit hook runs, plus the tests
+    cmds:
+      - .githooks/pre-commit
+      - task: test
+
+  review:
+    desc: "The review battery's tooling (task review -- scope|write-context|write-reviewers|…; task review -- --help)"
+    cmds:
+      - uv run --frozen engine-review {{.CLI_ARGS}}
+
+  module:
+    desc: "Module tooling (task module -- …; task module -- --help)"
+    cmds:
+      - uv run --frozen engine-module {{.CLI_ARGS}}
+
+  migrate:
+    desc: "Bring machine-read files to the pinned kernel's shapes (task migrate -- --check to only report)"
+    cmds:
+      - uv run --frozen engine-migrate {{.CLI_ARGS}}
+
+  versions:
+    desc: "A record's versions, worked out from history (task versions -- prepare|refresh|number|list|stale|read-at|at-date|agreement|check-changes …)"
+    cmds:
+      - uv run --frozen engine-versions {{.CLI_ARGS}}
+
+  harness:
+    desc: "Install what a harness needs here (task harness -- install [--harness claude-code|opencode]; task harness -- --help)"
+    cmds:
+      - uv run --frozen engine-harness {{.CLI_ARGS}}
+
+  stop-guard:
+    desc: "What a session still owes, and whether it may stop (task stop-guard -- check|decide --session-id …; task stop-guard -- --help)"
+    cmds:
+      - uv run --frozen engine-stop-guard {{.CLI_ARGS}}
+
+  record:
+    desc: "Create a record with a minted UUID (task record -- new decision --slug … --title …; task record -- --help)"
+    cmds:
+      - uv run --frozen engine-record {{.CLI_ARGS}}
