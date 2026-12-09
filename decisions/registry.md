@@ -3,7 +3,7 @@ registry_uuid: 7dfe67e3-a606-43ca-8d90-f8c262447bc4
 registry_slug: decisions
 title: "Decision Registry"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Decision Registry

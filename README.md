@@ -2,7 +2,7 @@
 
 The official standards shared between convergence engines: what several engines adopt, as distinct from what every engine needs unchanged, which is the kernel's (`convergence-engine-kernel`, `guideline:repository-routing`). Engines select these standards and pin them at a version. No personal data belongs here.
 
-> **Status:** early. A ratified Decision carries a mark recording when it was ratified (`stated_at`, UTC) and by which member (`member_uuid`); none is in force until it reaches the default branch.
+A ratified Decision carries a mark recording when it was ratified (`stated_at`, UTC) and by which member (`member_uuid`); none is in force until it reaches the default branch.
 
 ## Modules
 
@@ -15,7 +15,7 @@ A standard module (module, for short) is a versioned bundle of standards with th
 | [`principles`](standard-modules/general/principles/README.md) | `general/` | The principles that hold in every line of work, one record each |
 | [`design-principles`](standard-modules/technology/general/design-principles/README.md) | `technology/general/` | The principles of designing and building software, one record each |
 
-Every module is a draft. A principle is defined once, in a principles module, and named by every standard and Decision that rests on it (`guideline:principles`). A Decision about one module lives in that module's `decisions/`; one about standards as a whole lives in `decisions/` here; in both, under `{YYYY}/{MM}/` (`guideline:modules` § Where a Decision Lives).
+A principle is defined once, in a principles module, and named by every standard and Decision that rests on it (`guideline:principles`). A Decision about one module lives in that module's `decisions/`; one about standards as a whole lives in `decisions/` here; in both, under `{YYYY}/{MM}/` (`guideline:modules` § Where a Decision Lives).
 
 ## Guidelines About Standards as a Whole
 

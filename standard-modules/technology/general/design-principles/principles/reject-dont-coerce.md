@@ -4,7 +4,7 @@ principle_slug: reject-dont-coerce
 title: "Reject, Don't Coerce"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Reject, Don't Coerce

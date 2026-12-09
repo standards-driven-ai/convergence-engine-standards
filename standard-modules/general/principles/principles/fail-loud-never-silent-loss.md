@@ -4,7 +4,7 @@ principle_slug: fail-loud-never-silent-loss
 title: "Fail Loud, Never Silent Loss"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Fail Loud, Never Silent Loss

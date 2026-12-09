@@ -4,7 +4,7 @@ principle_slug: names-self-describe
 title: "Names Describe Themselves"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Names Describe Themselves

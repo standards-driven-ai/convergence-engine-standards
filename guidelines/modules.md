@@ -3,7 +3,7 @@ guideline_uuid: 9c24ad21-df35-428f-a69e-fa04376f5440
 guideline_slug: modules
 title: "Modules, Slots and References"
 record_schema_version: 1
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 0a65e499-6850-40c0-8951-9321e22f6d17, record_title: "Share What Changes Together"}

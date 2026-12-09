@@ -4,7 +4,7 @@ principle_slug: one-order-of-validation
 title: "One Order of Validation"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # One Order of Validation

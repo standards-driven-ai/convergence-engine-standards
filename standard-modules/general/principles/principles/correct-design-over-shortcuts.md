@@ -4,7 +4,7 @@ principle_slug: correct-design-over-shortcuts
 title: "Correct Design Over Shortcuts"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Correct Design Over Shortcuts
