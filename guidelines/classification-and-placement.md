@@ -3,7 +3,7 @@ guideline_uuid: 68f77940-6f5f-4e6d-ac84-94eafd734aca
 guideline_slug: classification-and-placement
 title: "Classification and Placement"
 record_schema_version: 1
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 694a8579-c14a-4d9c-89f2-7d1aca6b1f85, record_title: "Build for Confirmed Needs"}

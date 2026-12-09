@@ -4,7 +4,7 @@ principle_slug: macro-services-by-default
 title: "Macro-Services by Default"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Macro-Services by Default

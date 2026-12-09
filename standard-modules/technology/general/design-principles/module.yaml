@@ -1,5 +1,5 @@
 # The technology domain's principles module (the kernel's artifact-types/registry.md § Module
-# Manifest). Draft: not ratified. It holds the principles
+# Manifest). It holds the principles
 # of software design and building, one principle record each under principles/. It is tied to no single stack, so it
 # sits in technology/general/, and it requires only the broader principles module. Its version is carried only by the
 # release tag design-principles-{MAJOR.MINOR.PATCH}.
@@ -7,7 +7,7 @@ module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d
 module_slug: design-principles
 module_name: "Design principles"
 module_purpose: "The principles of designing and building software, each defined once, for the technology domain's standards and Decisions to name rather than restate."
-standing: draft
+standing: active
 classifications:
   domain: [technology]
 requires:

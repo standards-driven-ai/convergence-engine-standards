@@ -4,7 +4,7 @@ principle_slug: snapshot-at-the-boundary
 title: "Snapshot at the Boundary"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Snapshot at the Boundary

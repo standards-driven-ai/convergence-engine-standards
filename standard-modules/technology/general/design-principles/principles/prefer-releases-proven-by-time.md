@@ -4,7 +4,7 @@ principle_slug: prefer-releases-proven-by-time
 title: "Prefer Releases Proven by Time"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Prefer Releases Proven by Time

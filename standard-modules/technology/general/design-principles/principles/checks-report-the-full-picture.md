@@ -4,7 +4,7 @@ principle_slug: checks-report-the-full-picture
 title: "Checks Report the Full Picture"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Checks Report the Full Picture

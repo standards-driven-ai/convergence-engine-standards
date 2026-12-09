@@ -3,7 +3,7 @@ registry_uuid: 73c6f38a-be23-4b3a-a535-93a66f78f926
 registry_slug: stacks
 title: "Stacks"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Stacks

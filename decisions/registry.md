@@ -3,7 +3,7 @@ registry_uuid: 7dfe67e3-a606-43ca-8d90-f8c262447bc4
 registry_slug: decisions
 title: "Decision Registry"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Decision Registry
@@ -24,6 +24,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-08-lines-of-work-are-admitted-as-domains-one-at-a-time` | Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification |
 | `decision:2026-12-08-decisions-about-standards-as-a-whole-live-at-the-root` | Decisions about standards as a whole live at the repository's root; a Decision about one standard lives in its module |
 | `decision:2026-12-08-principles-are-defined-once-and-named-by-what-rests-on-them` | Principles are defined once, in principles modules, and named by every standard and Decision that rests on them |
+| `decision:2026-12-09-a-principle-set-aside-is-named-in-the-kernels-principles-set-aside` | A principle set aside is named in the kernel's principles_set_aside |
 
 ## In the `use-case` Module
 

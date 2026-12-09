@@ -4,7 +4,7 @@ principle_slug: share-what-changes-together
 title: "Share What Changes Together"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Share What Changes Together

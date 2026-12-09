@@ -3,7 +3,7 @@ registry_uuid: 18cc0025-a30a-4984-8a23-364af6eb1511
 registry_slug: domains
 title: "Domains"
 record_schema_version: 1
-standing: draft
+standing: active
 ---
 
 # Domains
