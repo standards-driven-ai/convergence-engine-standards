@@ -18,7 +18,7 @@ The categories an error block's `type` takes (`pattern:error-block`), written in
 | `AUTHENTICATION_ERROR` | No valid credentials; answers `401` |
 | `AUTHORIZATION_ERROR` | Authenticated but not allowed this operation; answers `403` |
 | `RESOURCE_NOT_FOUND` | The resource does not exist or the caller cannot reach it; answers `404` |
-| `CONFLICT_ERROR` | The request conflicts with the target resource's current state, whether or not time or other work can clear it: a status that moved, a transition the current state does not allow, a required stored field not set, an item already deleted, a value already held where it must be unique, or a condition of the domain named by one of the API's own state-refusal codes (`http-apis#conflict-or-invalid`); answers `409` |
+| `CONFLICT_ERROR` | The request conflicts with the target resource's current state, whether or not time or other work can clear it (`http-apis#conflict-or-invalid`); its detail codes are those of `registry:error-detail-codes` that answer `409`, or the API's own (`http-apis#state-refusal-codes-per-api`); answers `409` |
 | `PRECONDITION_ERROR` | A change to a resource guarded by entity tags sent an `If-Match` that is no longer current (answers `412`) or sent none (answers `428`) |
 | `RATE_LIMIT_EXCEEDED` | Too many requests; answers `429` with `Retry-After` |
 | `SERVICE_UNAVAILABLE` | The service cannot handle the request for now (an outage, maintenance, a dependency it cannot reach), and the same request may succeed later; answers `503`, with `Retry-After` where the service can tell when |

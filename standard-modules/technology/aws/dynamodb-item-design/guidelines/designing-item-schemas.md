@@ -14,7 +14,7 @@ related_records:
 
 # Designing DynamoDB Item Schemas
 
-How a DynamoDB item schema is designed, or materially revised, and how to choose between two designs that both work. Read it before adding a sort-key pattern, changing what an item holds, or splitting or combining item shapes. It extends `software-implementation-convergence-engine:guideline:data-state-and-precision` § State and Concurrency, whose store-level rules (race-free writes, absence is not zero, schema versions) hold here unchanged and are not repeated. Each schema is written down as `pattern:item-schema-specification`. Why: `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns`.
+How a DynamoDB item schema is designed, or materially revised, and how to choose between two designs that both work. Read it before adding a sort-key pattern, changing what an item holds, or splitting or combining item shapes. Writes are race-free by construction, conditional writes and transactions rather than a read followed by a write (`dynamodb-item-design#uniqueness-by-lock-item`). Each schema is written down as `pattern:item-schema-specification`. Why: `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns`.
 
 Each statement carries a permanent identifier, written `dynamodb-item-design#{words}`.
 
@@ -38,8 +38,8 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 - `dynamodb-item-design#under-the-size-limit` Every item stays under DynamoDB's 400 KB item limit under every circumstance, expected or not. Reaching the limit loses writes and forces a redesign and a backfill. Data that could grow past it is spread across several items by a variable element in the sort key.
 - `dynamodb-item-design#one-pattern-one-shape` One sort-key pattern holds exactly one item shape. A pattern that holds two shapes leaves every reader of an item guessing which shape it has.
 - `dynamodb-item-design#structured-fields-only` Every field is structured. Nested data is a nested record or a repeated record, never a serialized string such as JSON: no reader can query or validate inside a string, and its contents escape the schema.
-- `dynamodb-item-design#standard-fields` Every item carries the standard fields: its keys, the standard timestamps, and, on an item more than one writer may change, the version its conditional writes check and its entity tag is derived from (`software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts, `ETag`/`If-Match`).
-- `dynamodb-item-design#one-concept-one-name` A concept carries one field name in every item shape of the table, and the names are `snake_case` full words.
+- `dynamodb-item-design#standard-fields` Every item carries the standard fields: its keys, the standard timestamps, and, on an item more than one writer may change, the version its conditional writes check and its entity tag is derived from (an HTTP entity tag, where the item is served over HTTP).
+- `dynamodb-item-design#one-concept-one-name` `naming-rules#one-name-system-wide` holds across every item shape of the table, and field names are spelled out (`naming-rules#spell-out`).
 - `dynamodb-item-design#key-matches-primary-access` The sort-key pattern serves the item's primary access pattern.
 - `dynamodb-item-design#uniqueness-by-lock-item` A value that must be unique across items is claimed by a lock item written in the same transaction as the items it protects, with a condition that the lock does not already exist (`pattern:sort-key-shapes` § Lock Items). A value unique within a scope, such as a name, is locked under a key derived from the scope and the normalized value (`pattern:sort-key-shapes` § Unique Value Within a Scope). A query followed by a write is never a uniqueness check.
 
@@ -55,11 +55,11 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 
 ### Flexible Refinements
 
-- `dynamodb-item-design#nested-records-group` Fields always read and written together are grouped in a nested record named for the real domain thing they describe (`address`, `opening_hours`), never as prefixed siblings and never merely because their names share a prefix.
+- `dynamodb-item-design#nested-records-group` Fields always read and written together are grouped in a nested record named for the real domain thing they describe (`address`, `opening_hours`), as `naming-rules#group-under-parent` requires, and never merely because their names share a prefix.
 - `dynamodb-item-design#bounded-repeated-records` A repeated nested record is used only when its size is bounded and its elements are always read together; otherwise its elements are spread across items.
 - `dynamodb-item-design#time-in-key-and-field` Time components are explicit both in the sort key and as fields.
 - `dynamodb-item-design#key-elements-as-fields` Every variable element of a key (an identifier, a year, a month) is also stored as its own field, time parts as integers, so no reader ever parses a key.
-- `dynamodb-item-design#key-casing` Sort-key segments are upper case; fields are `snake_case` full words.
+- `dynamodb-item-design#key-casing` Sort-key segments are upper case; fields are `snake_case`.
 
 ## Shaping What an Item Holds
 

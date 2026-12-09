@@ -10,7 +10,7 @@ governed_by:
 
 # HTTP Status Codes
 
-The only status codes an HTTP API response may carry, each with its one meaning, for everyone who designs, implements or calls an endpoint, extending `software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts: answering `200` for everything is forbidden, and the status always agrees with the envelope's `success` (`pattern:response-envelope`).
+The only status codes an HTTP API response may carry, each with its one meaning, for everyone who designs, implements or calls an endpoint: answering `200` for everything is forbidden, and the status always agrees with the envelope's `success` (`pattern:response-envelope`). The error type each failure status carries is `registry:error-types`.
 
 | Value | Meaning |
 | --- | --- |
@@ -22,10 +22,10 @@ The only status codes an HTTP API response may carry, each with its one meaning,
 | `401` | Authentication is required |
 | `403` | The caller is authenticated but not allowed this operation, including a transition none of the caller's permission grants permits |
 | `404` | The addressed resource does not exist or the caller cannot reach it; never for a known resource in the wrong state, never for a refused transition |
-| `409` | The request conflicts with the target resource's current state, whether or not time or other work can clear the conflict: some state the resource can be in would accept it (`http-apis#conflict-or-invalid`); typed `CONFLICT_ERROR` |
+| `409` | The request conflicts with the target resource's current state, whether or not time or other work can clear the conflict: some state the resource can be in would accept it (`http-apis#conflict-or-invalid`) |
 | `412` | The `If-Match` sent names an entity tag other than the resource's current one: the caller read a version that has since changed (`guideline:restful-endpoint-structure` § Concurrency) |
-| `422` | The request is understood but invalid in itself, whatever state the resource is in: every validation failure, reported field by field, and a transition to a state that is unknown or that no state leads to; typed `VALIDATION_ERROR` |
+| `422` | The request is understood but invalid in itself, whatever state the resource is in: every validation failure, reported field by field, and a transition to a state that is unknown or that no state leads to |
 | `428` | A change to a resource guarded by entity tags arrived without `If-Match` |
 | `429` | The rate limit is exceeded; carries `Retry-After`, and, once rate limiting is introduced, headers for the limit, the remainder and the reset |
-| `500` | An unexpected server error; typed `INTERNAL_ERROR` |
-| `503` | A temporary outage; typed `SERVICE_UNAVAILABLE` |
+| `500` | An unexpected server error |
+| `503` | A temporary outage |

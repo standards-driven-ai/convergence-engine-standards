@@ -14,7 +14,7 @@ related_records:
 
 ## Applies To
 
-The outermost object of every response body a RESTful endpoint returns, whatever its payload format: success or failure, a write, one resource or a collection. The service writes it and every client reads it with one parser. It completes the "one documented error envelope" of `software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts with the success side. It does not wrap a file's own content or a redirect (`http-apis#raw-content-endpoints`), nor anything outside RESTful endpoints.
+The outermost object of every response body a RESTful endpoint returns, whatever its payload format: success or failure, a write, one resource or a collection. The service writes it and every client reads it with one parser. It is one envelope for success and failure alike. It does not wrap a file's own content or a redirect (`http-apis#raw-content-endpoints`), nor anything outside RESTful endpoints.
 
 ## Shape
 

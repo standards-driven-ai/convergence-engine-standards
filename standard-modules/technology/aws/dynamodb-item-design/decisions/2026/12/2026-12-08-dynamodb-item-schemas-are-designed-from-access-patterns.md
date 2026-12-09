@@ -19,7 +19,7 @@ related_paths: [standard-modules/technology/aws/dynamodb-item-design]
 
 ## Challenge Statement
 
-A service that owns a DynamoDB table must choose its keys, decide what one item holds, and keep every item under the store's 400 KB limit. `software-implementation-convergence-engine:guideline:data-state-and-precision` § State and Concurrency already requires race-free writes, absence over sentinels and schema versions, but says nothing about keys or item shape. Without a shared discipline, two designers given the same entities produce different keys; a uniqueness rule is checked by a query followed by a write, which races; a list that grows without bound is packed into one item until it reaches the limit and loses writes; and nothing records a schema in a form a reviewer or an implementer can check.
+A service that owns a DynamoDB table must choose its keys, decide what one item holds, and keep every item under the store's 400 KB limit. Race-free writes, absence over sentinels and schema versions are general rules of persisted state, but they say nothing about keys or item shape. Without a shared discipline, two designers given the same entities produce different keys; a uniqueness rule is checked by a query followed by a write, which races; a list that grows without bound is packed into one item until it reaches the limit and loses writes; and nothing records a schema in a form a reviewer or an implementer can check.
 
 ## Decision
 
@@ -29,7 +29,7 @@ A service that owns a DynamoDB table must choose its keys, decide what one item 
 - **Criteria are ranked by the kernel's trade-off tiers:** fixed guarantees (the size limit, one shape per sort-key pattern, structured fields, uniqueness by lock item) are never broken; firm qualities hold in the order given unless a recorded Decision sets one aside; flexible refinements yield first.
 - **A value unique within a scope is claimed by its own lock item,** keyed by a UUID version 5 computed over a namespace minted for the uniqueness rule from the scope's UUID and the normalized value, and written in one transaction with the owning item on the condition that the lock is absent (`pattern:sort-key-shapes` § Unique Value Within a Scope). A lock that guards one entity's claim keeps the shapes it already had.
 - **Each item shape is specified once,** in the form of `pattern:item-schema-specification`. The specification defines the item and nothing beyond it: where its data travels after it is written is no part of the item's definition.
-- **An item more than one writer may change carries the version its conditional writes check,** from which its HTTP entity tag is derived, as the design guideline's `ETag`/`If-Match` requires (`dynamodb-item-design#standard-fields`).
+- **An item more than one writer may change carries the version its conditional writes check,** from which its HTTP entity tag is derived, so HTTP's `ETag`/`If-Match` can guard it (`dynamodb-item-design#standard-fields`).
 
 ## Rationale
 
@@ -39,7 +39,7 @@ The fixed guarantees are the failures that cost a redesign and a backfill: an it
 
 A lock per entity cannot say that a name is unique within a library system; the lock has to be keyed by the value itself. Putting the raw value in the key would carry its length and characters into the key and show it to anyone who reads keys, and the value may be personal data, such as an email address. A UUID version 5 of the scope and the normalized value is deterministic, so every writer derives the same lock, fixed in length, and a UUID like every other key element (`dynamodb-item-design#consistent-identifier-formats`); a namespace per rule keeps two rules over the same values apart. Its hash is SHA-1, but a collision would have to be crafted, and it could only refuse a value, never admit a duplicate. Normalizing before deriving the key is what makes values the rule treats as one collide.
 
-The specification stops at the item because what a store's data feeds downstream changes for other reasons and on another owner's schedule than the item's shape; a destination written into the item's definition would tie the two together and force a placeholder wherever there is none. The version field follows the design guideline's choice of entity tags, so the store holds the value the HTTP layer exposes and no second token exists.
+The specification stops at the item because what a store's data feeds downstream changes for other reasons and on another owner's schedule than the item's shape; a destination written into the item's definition would tie the two together and force a placeholder wherever there is none. The version field is the one entity tags are derived from, so the store holds the value the HTTP layer exposes and no second token exists.
 
 **When to revisit:** when a need arises that no catalogue shape meets and adding one proves contentious; when one table shared across services is put forward; when DynamoDB's limits change.
 

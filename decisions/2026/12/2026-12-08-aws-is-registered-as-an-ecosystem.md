@@ -10,8 +10,8 @@ principles:
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 694a8579-c14a-4d9c-89f2-7d1aca6b1f85, record_title: "Build for Confirmed Needs"}
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
-related_records:
-  - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification"}
+revises:
+  - {record_kind: decision, record_uuid: aa04eeec-e36d-4d99-b103-884240f2f680, record_title: "Lines of work are admitted as domains one at a time; technology is the first, with stack as its sub-classification", part: "the technology domain's sub-classification is stack, valued in registry:stacks"}
 related_paths: [registries/ecosystems.md, registries/domains.md, guidelines/classification-and-placement.md, standard-modules/technology/aws]
 ---
 
@@ -25,7 +25,7 @@ The sub-classification was also named `stack`. Once standards can key conditiona
 
 ## Decision
 
-- **The `technology` domain's sub-classification is the ecosystem:** the body of products and conventions a module's core governs. the registry of stacks becomes `registry:ecosystems` (`registries/ecosystems.md`), `registry:domains` names it, and manifests carry `classifications.ecosystem`. Only a module's core is judged; a conditional part never classifies it. A named stack is published as a bundle of modules and facets.
+- **The `technology` domain's sub-classification is the ecosystem:** the body of products and conventions a module's core governs. The registry of stacks becomes `registry:ecosystems` (`registries/ecosystems.md`), `registry:domains` names it, and manifests carry `classifications.ecosystem`. Only a module's core is judged; a conditional part never classifies it. A named stack is published as a bundle of modules and facets.
 - **`aws` is a value of `registry:ecosystems`:** Amazon Web Services, its managed services, its accounts and organizations, IAM, and the configuration and policy languages those services use. Its membership test: does the standard state anything that holds only when the system runs on AWS?
 - A module whose core carries `ecosystem: [aws]` and no other ecosystem sits in `standard-modules/technology/aws/`.
 
@@ -52,7 +52,7 @@ The rename follows the kernel, whose manifests now carry `ecosystem`, and keeps 
 **Disadvantages**
 
 - A standard about one service carries the whole platform's name, so a group using that service alone through a compatible store elsewhere is not told the standard might hold for it.
-- Existing Decisions that say `stack` are not rewritten; a reader meets the old word there.
+- Existing Decisions keep the word `stack` in their rulings, so a reader meets the old word there; only their citations of the registry follow its new name, an edit made under the kernel's `decision:2026-12-05-foundation-work-may-edit-decisions-and-kept-evidence`.
 
 ### Keep `stack` as the sub-classification's name
 

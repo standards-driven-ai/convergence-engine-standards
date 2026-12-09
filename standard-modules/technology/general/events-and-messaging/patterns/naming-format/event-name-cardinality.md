@@ -14,7 +14,7 @@ related_records:
 
 ## Applies To
 
-The entity segment of an event name that reports a change in an entity's life. The publisher chooses the name and states its choice in the event's contract; consumers read the name to know whether the payload holds one object or an array. It adds to `software-design-convergence-engine:guideline:data-contracts-and-validation` § Events and messages, which names events as domain facts in the past tense with one type per meaning.
+The entity segment of an event name that reports a change in an entity's life. The publisher chooses the name and states its choice in the event's contract; consumers read the name to know whether the payload holds one object or an array. Events are named as domain facts in the past tense, one type per meaning (`events-and-messaging#facts-not-commands`); this record adds only what the entity segment says.
 
 ## Shape
 

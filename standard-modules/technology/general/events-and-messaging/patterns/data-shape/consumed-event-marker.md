@@ -14,7 +14,7 @@ related_records:
 
 ## Applies To
 
-The record a consumer writes in its own store to prove it has processed an event, so that a second delivery, an operator's replay or a re-run workflow does nothing. Every consumer writes it; the consumer itself reads it, through the failure of its conditional write. It extends `software-implementation-convergence-engine:guideline:data-state-and-precision` § State and Concurrency, which requires a durable marker keyed by event id, with the marker's identity, fields and write. Where the check sits and how long the marker lives is `guideline:placing-the-idempotency-check`. The shape holds for any store and any transport; what holds only for one store or one transport is in this module's conditional part for that facet (`registry:facets`).
+The record a consumer writes in its own store to prove it has processed an event, so that a second delivery, an operator's replay or a re-run workflow does nothing. Every consumer writes it; the consumer itself reads it, through the failure of its conditional write. It gives the marker's identity, fields and write. Where the check sits and how long the marker lives is `guideline:placing-the-idempotency-check`. The shape holds for any store and any transport; what holds only for one store or one transport is in this module's conditional part for that facet (`registry:facets`).
 
 ## Shape
 

@@ -1,6 +1,6 @@
 # HTTP APIs
 
-The contract standards for a service's RESTful HTTP endpoints: how an endpoint is structured and named, and the shapes and closed vocabularies every endpoint shares. It extends `software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts. Why: `decision:2026-12-08-http-endpoints-share-one-structure-envelope-and-error-vocabulary`. Each statement carries a permanent identifier, `http-apis#{words}`.
+The contract standards for a service's RESTful HTTP endpoints: how an endpoint is structured and named, and the shapes and closed vocabularies every endpoint shares. Why: `decision:2026-12-08-http-endpoints-share-one-structure-envelope-and-error-vocabulary`. Each statement carries a permanent identifier, `http-apis#{words}`.
 
 | Record | Title |
 | --- | --- |

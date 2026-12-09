@@ -1,6 +1,6 @@
 # Events and Messaging
 
-The standards producers and consumers of events share in every service: how events and their sources are named, the floor every payload carries, and how a consumer proves it has handled an event. It extends `software-design-convergence-engine:guideline:data-contracts-and-validation` § Events and messages. Why: `decision:2026-12-08-events-share-a-payload-floor-and-consumers-prove-handling`. Each statement carries a permanent identifier, `events-and-messaging#{words}`.
+The standards producers and consumers of events share in every service: how events and their sources are named, the floor every payload carries, and how a consumer proves it has handled an event. Why: `decision:2026-12-08-events-share-a-payload-floor-and-consumers-prove-handling`. Each statement carries a permanent identifier, `events-and-messaging#{words}`.
 
 | Record | Title |
 | --- | --- |

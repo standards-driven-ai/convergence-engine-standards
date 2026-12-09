@@ -14,7 +14,7 @@ related_records:
 
 # RESTful Endpoint Structure
 
-The structure every RESTful endpoint of a service takes: its path, its method, its body, its authentication and its version. It extends `software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts, which already requires resource-oriented paths and verbs, `422` for validation failures and `ETag`/`If-Match` for updates to shared resources; this record adds only what that section leaves open. Read it before adding or changing an endpoint. Status codes are `registry:http-status-codes`, the body wrapper `pattern:response-envelope`, failures `pattern:error-block` with `registry:error-types` and `registry:error-detail-codes`, write results `pattern:write-responses`, and the names in a path `pattern:path-segment-names`. Why: `decision:2026-12-08-http-endpoints-share-one-structure-envelope-and-error-vocabulary`.
+The structure every RESTful endpoint of a service takes: its path, its method, its body, its authentication and its version. Read it before adding or changing an endpoint. Status codes are `registry:http-status-codes`, the body wrapper `pattern:response-envelope`, failures `pattern:error-block` with `registry:error-types` and `registry:error-detail-codes`, write results `pattern:write-responses`, and the names in a path `pattern:path-segment-names`. Why: `decision:2026-12-08-http-endpoints-share-one-structure-envelope-and-error-vocabulary`.
 
 Each statement carries a permanent identifier, written `http-apis#{words}`, never renamed or reused. Every statement here holds whatever the payload format, the front door or the platform that runs the handlers; a statement that holds only under one of those conditions is in this module's conditional part for that facet (`registry:facets`).
 
@@ -86,7 +86,7 @@ Each statement carries a permanent identifier, written `http-apis#{words}`, neve
 
 ## Browser Origins
 
-- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist and the rest of the rule are `software-design-convergence-engine:guideline:browser-origin-allowlist`; how a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
+- `http-apis#allowed-origin-only` A response grants a browser origin only when the request's origin is on the allowlist for the environment, and then grants exactly that origin; any other origin, or none, gets no grant. The allowlist is configuration per environment, and it holds on every response, the errors a front door generates itself included; a response that allows credentials never echoes the request's origin, and no response grants `*`. How a front door meets it is in this module's conditional part for that front door's facet (`registry:facets`).
 
 ## Versioning
 

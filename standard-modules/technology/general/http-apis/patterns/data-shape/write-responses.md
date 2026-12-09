@@ -32,13 +32,7 @@ For a `POST` that creates a resource no one updates afterwards. `data` holds the
 
 ### Statuses
 
-| Status | When |
-| --- | --- |
-| `200` | A `PATCH` or `PUT` |
-| `201` | Any `POST` that creates, with `Location` (and `ETag` when the new resource is guarded by entity tags) |
-| `204` | A `DELETE`, or an update that deliberately returns no body |
-| `412` | The `If-Match` sent names an entity tag other than the resource's current one |
-| `428` | A change to a resource guarded by entity tags arrived without `If-Match` |
+The status each write answers, and what a stale or missing `If-Match` answers, is `registry:http-status-codes`. A `201` carries `ETag` as well as `Location` when the new resource is guarded by entity tags.
 
 ## Example
 

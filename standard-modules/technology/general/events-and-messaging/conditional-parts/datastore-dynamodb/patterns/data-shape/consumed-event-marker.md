@@ -18,6 +18,6 @@ A marker in a DynamoDB table, in JSON:
   "handling_status": "handled",
   "consumed_at": "2025-11-18T09:42:02Z",
   "event_payload": "{\"event_uuid\":\"a9c4e2f0-6b1d-4d3a-8e7f-0b2c5d9e1f36\",\"schema_version\":1,\"occurred_at\":\"2025-11-18T09:42:00Z\",\"hold_uuid\":\"e2b7d4a1-3c5f-4e6a-9b8d-7f0e1a2c3b45\"}",
-  "expires_at": 1780497002
+  "expires_at": 1771234922
 }
 ```

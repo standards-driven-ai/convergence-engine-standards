@@ -15,7 +15,7 @@ related_records:
 
 ## Applies To
 
-The `error` object inside `pattern:response-envelope`, written by the service whenever a RESTful request fails and read by clients to branch on the kind of failure and to show messages per field. It is the only error shape: no endpoint or service has a variant of its own. It gives the exact form of the "one documented error envelope" in `software-design-convergence-engine:guideline:data-contracts-and-validation` § HTTP contracts. Surfaces outside RESTful endpoints (failure events, dead-letter payloads, logs) are not bound by it and may borrow it.
+The `error` object inside `pattern:response-envelope`, written by the service whenever a RESTful request fails and read by clients to branch on the kind of failure and to show messages per field. It is the only error shape: no endpoint or service has a variant of its own. Surfaces outside RESTful endpoints (failure events, dead-letter payloads, logs) are not bound by it and may borrow it.
 
 ## Shape
 
@@ -33,7 +33,7 @@ Each entry of `details`:
 | `code` | The rule that failed, in `UPPER_SNAKE_CASE`: a value of `registry:error-detail-codes`, or one of the API's own state-refusal codes (`http-apis#state-refusal-codes-per-api`) |
 | `message` | A description for diagnosing the failure |
 
-- `http-apis#all-issues-at-once` Every failure validation can determine is reported in the one response, one entry per issue, never one at a time across retries. Checks still run in the fixed order of `principle:one-order-of-validation`; a check that depends on an earlier one passing is skipped for that field when the earlier one fails, so a field carries the entry of its first failing check and no entry built on a value already refused.
+- `http-apis#all-issues-at-once` Every failure validation can determine is reported in the one response, one entry per issue, never one at a time across retries. Which checks run, and which are skipped after an earlier failure, is `principle:one-order-of-validation`.
 
 ## Example
 

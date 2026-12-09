@@ -14,7 +14,7 @@ related_records:
 
 ## Applies To
 
-The fields every published event's payload builds on, whatever the event type. The producer declares each event type's full payload in its contract, and that payload conforms to this floor; every consumer may rely on it. The floor is stated without a transport or a payload format; what holds only for one is in this module's conditional part for that facet (`registry:facets`). It gives the names for what `software-design-convergence-engine:guideline:data-contracts-and-validation` § Events and messages requires of every payload: a schema version, an event id, an occurrence time and the values the event fixes. The event's source and name follow their own patterns (`pattern:event-source-names`, `pattern:event-name-cardinality`).
+The fields every published event's payload builds on, whatever the event type. The producer declares each event type's full payload in its contract, and that payload conforms to this floor; every consumer may rely on it. The floor is stated without a transport or a payload format; what holds only for one is in this module's conditional part for that facet (`registry:facets`). It names what every payload carries: a schema version, an event id, an occurrence time and the values the event fixes. The event's source and name follow their own patterns (`pattern:event-source-names`, `pattern:event-name-cardinality`).
 
 ## Shape
 
