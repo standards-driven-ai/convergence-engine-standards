@@ -8,7 +8,7 @@ module_uuid: 4669bde4-091b-4277-b7d6-9fc5b966d56e
 module_slug: dynamodb-item-design
 module_name: "DynamoDB item design"
 module_purpose: "How DynamoDB item schemas are designed, specified and keyed, and the catalogue of sort-key shapes they choose from."
-standing: draft
+standing: active
 classifications:
   domain: [technology]
   ecosystem: [aws]

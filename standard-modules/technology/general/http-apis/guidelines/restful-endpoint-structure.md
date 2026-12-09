@@ -3,7 +3,7 @@ guideline_uuid: f05f62a5-8b31-4813-a8cd-54e327a17bf8
 guideline_slug: restful-endpoint-structure
 title: "RESTful Endpoint Structure"
 record_schema_version: 2
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: 90aed28f-0b42-4471-8404-6da27fc0116d, record_title: "Validate Once at the Boundary"}
   - {record_kind: principle, record_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420, record_title: "Fail Closed"}

@@ -3,7 +3,7 @@ registry_uuid: db954222-c2a6-4b8c-b87a-6e483cf81b0a
 registry_slug: facets
 title: "Facets"
 record_schema_version: 1
-standing: draft
+standing: active
 governed_by:
   - {record_kind: decision, record_uuid: df847286-65f2-4dd6-a712-08a1250dc7d0, record_title: "Technology standards keep a core that assumes no facet, and the facets they key conditional parts to are defined in one module"}
 ---
