@@ -23,7 +23,7 @@ An engine that turns a ratified design into code hands over a reference to a mer
 ## Decision
 
 1. **`merge-proposal` is a result kind, defined by this module**, like `use-case`: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, with its shape, its checks and its versioning here.
-2. **The shape is the one the implementation engine's two ratified Decisions rule, except in how it cites a design and a standard**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design by its UUID alone, rather than with a version as those Decisions have it, and what of it is fulfilled) and one for upkeep (the standard module in force it is made under, and its scope). Every standard, in upkeep and in `checked_against`, is cited by its module's UUID, slug and version, never by a commit.
+2. **The shape is the one the producing engine's two ratified Decisions rule, except in how it cites a design and a standard**: repository, proposal, head, base, `implements`, `checked_against`, checks and state. `implements` takes one of two forms, one for design work (the design by its UUID alone, rather than with a version as those Decisions have it, and what of it is fulfilled) and one for upkeep (the standard module in force it is made under, and its scope). Every standard, in upkeep and in `checked_against`, is cited by its module's UUID, slug and version, never by a commit.
 3. **A result describes exactly one head commit**, and is updated to the new head, with its checks run again, when new commits land.
 4. **A host's pull request, merge request or change proposal is a merge proposal**, and no field name names a host's vendor.
 5. **Supply by a person is not allowed:** the rulings it rests on name an engine as the producer.
@@ -84,7 +84,7 @@ The checks follow the `use-case` precedent: the definition owns every check that
 - The producing engine selects this module and cites it for the result's shape, keeping only its own rules on handing results over.
 - `merge-proposal-check` checks any result file and reports findings by check and field.
 - A later change to the shape is a release of this module, under § Versioning This Definition.
-- A later Decision in the implementation engine revises the part of its earlier Decision that names a design's version, so that it names the design by its UUID alone and cites standards by UUID, slug and version; the earlier Decision is not edited.
+- A later Decision in the producing engine revises the part of its earlier Decision that names a design's version, so that it names the design by its UUID alone and cites standards by UUID, slug and version; the earlier Decision is not edited.
 
 ## Authors and Contributors
 
