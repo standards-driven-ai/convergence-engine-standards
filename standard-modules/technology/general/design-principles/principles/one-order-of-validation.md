@@ -4,7 +4,7 @@ principle_slug: one-order-of-validation
 title: "One Order of Validation"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 related_records:
   - {record_kind: decision, record_uuid: c1737023-31c7-4da1-aefb-0586b66b0dce, record_title: "Validation keeps its fixed order and reports every failure it can determine in one response"}
 ---

@@ -4,7 +4,7 @@ principle_slug: defer-with-a-recorded-trigger
 title: "Defer With a Recorded Trigger"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Defer With a Recorded Trigger

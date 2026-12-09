@@ -4,7 +4,7 @@ principle_slug: check-before-inventing
 title: "Check Before Inventing"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Check Before Inventing

@@ -4,7 +4,7 @@ principle_slug: fail-closed
 title: "Fail Closed"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Fail Closed

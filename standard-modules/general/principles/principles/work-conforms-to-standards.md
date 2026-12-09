@@ -4,7 +4,7 @@ principle_slug: work-conforms-to-standards
 title: "Work Conforms to Standards"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # Work Conforms to Standards

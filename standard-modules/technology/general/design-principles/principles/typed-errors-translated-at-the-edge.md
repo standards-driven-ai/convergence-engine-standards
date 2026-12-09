@@ -4,7 +4,7 @@ principle_slug: typed-errors-translated-at-the-edge
 title: "Typed Errors, Translated at the Edge"
 record_schema_version: 1
 scope: design-principles
-standing: draft
+standing: active
 ---
 
 # Typed Errors, Translated at the Edge

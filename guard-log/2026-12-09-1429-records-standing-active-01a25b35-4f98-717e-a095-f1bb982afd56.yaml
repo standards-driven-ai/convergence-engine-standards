@@ -1,0 +1,30 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25b35-4f98-717e-a095-f1bb982afd56
+ran_at: 2026-12-09T14:29:00Z
+branch: records/standing-active
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: reference-integrity, class: violation, note: "README's ratification sentence, freed of its banner, restated the kernel's mark rule unowned; now cites its owners"}
+  - {by: standards-conformance, class: violation, note: "same README sentence; same fix"}
+  - {by: ruling-conformance, class: violation, note: "activating guideline:principles would put outweighs (kernel: principles_set_aside) in force; left draft, question put to the ratifier"}
+  - {by: intake-completeness, class: violation, note: "description lacked a request ledger and questions section; rewritten"}
+  - {by: intake-completeness, class: violation, note: "re-run: principles left draft is an unagreed deferral; recorded as an open question for the ratifier"}
+  - {by: decision-retrospective, class: violation, note: "re-run: the outweighs reconciliation was not put to the ratifier; now an open question in the description"}
