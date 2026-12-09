@@ -2,6 +2,7 @@
 use_case_uuid: {a version-4 UUID from the kernel's tool: engine-record mint-uuid standing}
 use_case_slug: {the goal in words joined by hyphens, equal to the file's name}
 title: "{The Actor's Goal in Their Own Words}"
+product_slug: {the product's slug, equal to the directory under products/ when the use case sits there}
 record_schema_version: 1
 written_on: {YYYY-MM-DD}
 # Template guidance, never kept in a use case: delete every line starting `#` here. Add a field below only when it applies.

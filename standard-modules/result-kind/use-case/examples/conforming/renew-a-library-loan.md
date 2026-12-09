@@ -2,6 +2,7 @@
 use_case_uuid: 9cc429e9-882f-4792-b73c-06b4232fbf3f
 use_case_slug: renew-a-library-loan
 title: "Renew a Library Loan"
+product_slug: library-catalogue
 record_schema_version: 1
 written_on: 2026-11-30
 supplied_by_member_uuid: 82f33667-de4c-4fe4-9a14-c302835369b1

@@ -34,6 +34,7 @@ A use case is a Markdown record of the kind declared in `record-kinds.yaml`: sea
 | `use_case_uuid` | A version-4 UUID minted by the kernel's tool (`engine-record mint-uuid standing`); never typed or invented |
 | `use_case_slug` | Words joined by hyphens, equal to the file's name (§ Versions of a Use Case for later versions) |
 | `title` | The actor's goal in the actor's own words ("Renew a Library Loan", not "Loan renewal endpoint"); equal to the single H1 |
+| `product_slug` | The product whose behaviour the use case states, in words joined by hyphens; equal to the directory under `products/` when the use case sits there (§ Home) |
 | `written_on` | The date this version was written |
 | `supplied_by_member_uuid` | Present only when a person supplied the use case: the UUID of the member who supplied it |
 | `ratified` | The confirmation mark, made under the capability `confirm-use-case`; absent while the use case is a draft |
@@ -44,7 +45,7 @@ A use case stores no status. Its standing is computed as for any sealed record: 
 
 ### Home
 
-`use-cases/{use_case_slug}.md` in the workspace. A workspace with several products keeps each product's use cases under that product's own directory.
+`use-cases/{use_case_slug}.md` in a workspace that holds one product's use cases. A workspace with several products keeps each product's use cases under that product's own directory, `products/{product_slug}/use-cases/{use_case_slug}.md`, whose name equals the use case's `product_slug`; the kernel's lint checks that they agree (`HOME_FIELD`).
 
 ### Parts
 
