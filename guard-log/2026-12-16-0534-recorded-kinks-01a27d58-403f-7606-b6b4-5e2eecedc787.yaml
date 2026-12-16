@@ -1,0 +1,27 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a27d58-403f-7606-b6b4-5e2eecedc787
+ran_at: 2026-12-16T05:34:00Z
+branch: recorded-kinks
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: decision-retrospective, class: advisory, note: "design-system placement asserted without its owners; cites classification-and-placement and registry:domains, domain left to the Decision"}
+  - {by: intake-completeness, class: advisory, note: "description still described two items; updated to three, run 4 added"}
