@@ -19,17 +19,15 @@ related_paths: [standard-modules/result-kind/use-case/definition.md]
 
 ## What
 
-The `use-case` definition (`standard-modules/result-kind/use-case/definition.md` § Sources, version 0.1.0) allows three source types: `request`, `supplied-result` and `ruling`. The first use cases written under it cited three sources that fit none of them cleanly:
+The `use-case` definition (`standard-modules/result-kind/use-case/definition.md` § Sources, version 0.1.0) allows three source types: `request`, `supplied-result` and `ruling`. Three kinds of source a use case may need to cite fit none of them cleanly:
 
 - **A brief:** a product brief of suggestions and preferences, not a request for one use case and not a ruling.
 - **A settled-scope document held elsewhere:** a list of what is known and what is open, kept by the product's owners outside the workspace.
 - **An outside regulation:** a published rule set from an external body that the product must follow.
 
-The session typed the brief as a `request` and the other two as `ruling`.
-
 ## Why It Matters
 
-A wrong type misstates how far a source may be relied on: a regulation is not a member's ruling, and a brief's suggestions are not a request the member made. Sessions also type the same kind of source differently, and no check judges the type: `USE_CASE_SOURCES` confirms only that it is one of the three, and `USE_CASE_SOURCE_SUPPORTS` asks only whether the source says what the statement says, so a mistyped source passes both.
+A wrong type misstates how far a source may be relied on: a regulation is not a member's ruling, and a brief's suggestions are not a request the member made. Two sessions may type the same kind of source differently, and no check judges the type: `USE_CASE_SOURCES` confirms only that it is one of the three, and `USE_CASE_SOURCE_SUPPORTS` asks only whether the source says what the statement says, so a mistyped source passes both.
 
 ## Context to Resume
 

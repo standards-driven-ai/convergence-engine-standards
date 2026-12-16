@@ -19,7 +19,7 @@ related_paths: [standard-modules/technology/general/events-and-messaging/pattern
 
 ## What
 
-The event payload floor (`pattern:event-payload-floor`) recommends an `entity_uuid`: the identifier of the entity the event concerns. A design's events already carry that entity's domain identifier under its own name (for example `order_uuid`). The floor does not say whether `entity_uuid` replaces the domain id or sits beside it with the same value. The first design to use the floor carried both.
+The event payload floor (`pattern:event-payload-floor`) recommends an `entity_uuid`: the identifier of the entity the event concerns. A design's events already carry that entity's domain identifier under its own name (for example `order_uuid`). The floor does not say whether `entity_uuid` replaces the domain id or sits beside it with the same value.
 
 ## Why It Matters
 
