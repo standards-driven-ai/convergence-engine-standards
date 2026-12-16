@@ -1,0 +1,30 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2806c-4aae-7377-a434-0f9cb54f4bbf
+ran_at: 2026-12-16T19:55:00Z
+branch: recorded-kinks
+mode: agentic
+# Reviewed the fix commit only: 1973125e6c8326ca3c2526589584a921642d9b0e..81b0d49d63d3012adfdecdcac9c55be8ecb14323 (this pinned kernel has
+# no --since-reviewed-head). external-claims is not selected here; it ran as an agent briefed from the kernel's checklist.
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  # Backlog-only change: lint plus the privacy and external-claims guardrails only (the maintainer's ruling B5,
+  # steward request 01a27cc1-6a21-72aa-b14b-cdf3a0253245); every other selected guardrail is held, not run.
+  ran:
+  - external-claims
+  - privacy-and-forbidden-names
+  not_applicable:
+  - decision-retrospective
+  - explain-back
+  - hidden-choice
+  - intake-completeness
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+catches: []
