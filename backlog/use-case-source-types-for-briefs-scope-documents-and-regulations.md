@@ -8,7 +8,7 @@ backlog_item_status: open
 categories: [gap]
 discovered_on: 2026-12-09
 discovered_by: "A use-case session routed by a steward, 2026-12-09"
-trigger: "The kernel's source records define their forms, or the next use case cites a source none of the three types fits"
+trigger: "The kernel's backlog:source-records defines its source forms, or the next use case cites a source none of the three types fits"
 concerns: [vocabulary, sourcing]
 related_records:
   - {record_kind: decision, record_uuid: c937f7f4-05e4-4613-b5a2-db561bc52894, record_title: "A use case starts from the website's format, with deferrals that say what reopens them, a source on every statement, a part for constraints, and forms a program can check"}
@@ -29,15 +29,15 @@ The session typed the brief as a `request` and the other two as `ruling`.
 
 ## Why It Matters
 
-A wrong type misstates how far a source may be relied on: a regulation is not a member's ruling, and a brief's suggestions are not a request the member made. Sessions also type the same kind of source differently, so the check cannot tell a misused source from a mistyped one.
+A wrong type misstates how far a source may be relied on: a regulation is not a member's ruling, and a brief's suggestions are not a request the member made. Sessions also type the same kind of source differently, so `USE_CASE_SOURCE_SUPPORTS`, which reads a source by its type, cannot tell a misused source from a mistyped one.
 
 ## Context to Resume
 
-- **Routed here** by the steward from the Software Product engine, which recorded the gap as its backlog item `source-types-beyond-request-supplied-result-and-ruling` (`backlog/source-types-beyond-request-supplied-result-and-ruling.md` in `software-product-convergence-engine`, at commit `54389ad2f61971422aea859d6269e96f32601c10`, on an unmerged branch). The source types are this module's vocabulary, so the change is made here; that engine tracks the dependency.
-- **Depends on kernel work not yet recorded:** the kernel's source records, whose form vocabulary would say what a source is as stored. The use-case source type says what role the source plays for the use case. The two should be defined together so neither restates the other.
-- **Defined target:** § Sources covers at least a brief or other member-supplied guidance, a document of settled scope held elsewhere, and an external regulation or standard, each with what it is and is not, how far a statement may rest on it, its locator forms and an invented example; or a ruling that these fit an existing type, with the rule for telling them apart written into the definition. Either way, behind a Decision of this module, and the definition's version moves as its versioning Decision requires.
+- **Routed here** by the steward from the Software Product engine, which recorded the gap as its backlog item `source-types-beyond-request-supplied-result-and-ruling`, `backlog_item_uuid` `4893012b-95d9-4f27-9ea8-11df8b0e90c4` (`backlog/source-types-beyond-request-supplied-result-and-ruling.md` in `software-product-convergence-engine`, at commit `54389ad2f61971422aea859d6269e96f32601c10`, on an unmerged branch). The source types are this module's vocabulary, so the change is made here; that engine tracks the dependency.
+- **Depends on the kernel's `backlog:source-records`** (§ What, items 1 and 6: what a source is as stored, and how far it may be relied on). The use-case source type says what role the source plays for the use case. The two should be defined together so neither restates the other.
+- **Defined target:** § Sources covers at least a brief or other member-supplied guidance, a document of settled scope held elsewhere, and an external regulation or standard, each with what it is and is not, how far a statement may rest on it, its locator forms and an invented example; or a ruling that these fit an existing type, with the rule for telling them apart written into the definition. Either way, behind a Decision of this module, and the definition's version moves as § Versioning This Definition and `decision:2026-12-03-use-cases-are-sealed-and-the-definition-is-versioned` require.
 - **Known gap meanwhile:** such a source cannot be typed correctly. A statement that rests only on it becomes an open question for the member, and a session that must type the source to proceed records the choice as an Assumption (the kernel's `guideline:assumptions-objections-and-waivers` § Assumptions).
 
 ## Intended Shape
 
-A revision of the definition's § Sources, with its Decision and a new release tag, which the engines that cite the definition then pin.
+A revision of the definition's § Sources, with its Decision. Its release waits on the gate in § Versioning This Definition: no second version is released until results pin their kind's version. The engines that cite the definition then pin it.
