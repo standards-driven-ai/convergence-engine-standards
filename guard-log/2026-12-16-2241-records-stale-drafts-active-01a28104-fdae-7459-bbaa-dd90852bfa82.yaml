@@ -1,0 +1,17 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a28104-fdae-7459-bbaa-dd90852bfa82
+ran_at: 2026-12-16T22:41:00Z
+branch: records/stale-drafts-active
+mode: agentic
+lint:
+  findings: {}
+guardrails:
+  # Re-run after fixes to the pull request description only, which run 1's findings asked for: only the guardrail
+  # that reads the description and found violations ran again (guideline:review-battery § When the Battery Runs,
+  # step 9); the reviewed files are unchanged since run 1.
+  ran:
+  - intake-completeness
+  not_applicable:
+  - hidden-choice
+catches: []
