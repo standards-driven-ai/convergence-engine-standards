@@ -3,7 +3,7 @@ registry_uuid: 13914814-6e17-4658-a1ae-6f9c0ca83b5b
 registry_slug: error-types
 title: "Error Types"
 record_schema_version: 1
-standing: draft
+standing: active
 governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
