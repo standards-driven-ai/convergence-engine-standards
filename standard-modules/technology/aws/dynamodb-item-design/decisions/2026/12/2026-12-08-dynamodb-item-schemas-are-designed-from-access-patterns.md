@@ -42,9 +42,9 @@ A lock per entity cannot say that a name is unique within a library system; the 
 
 The specification stops at the item because what a store's data feeds downstream changes for other reasons and on another owner's schedule than the item's shape; a destination written into the item's definition would tie the two together and force a placeholder wherever there is none. The version field is the one entity tags are derived from, so the store holds the value the HTTP layer exposes and no second token exists.
 
-**When to revisit:** when a need arises that no catalogue shape meets and adding one proves contentious; when one table shared across services is put forward; when DynamoDB's limits change.
-
 A verbatim received copy is excepted because its worth is that it is exactly what arrived: parsing it into fields would rewrite it, and nothing reads inside it, so no query or validation is lost. Allowing it only where a consumer's own record names it would leave each consumer to argue the exception again; stating it once with the rule keeps one home.
+
+**When to revisit:** when a need arises that no catalogue shape meets and adding one proves contentious; when one table shared across services is put forward; when DynamoDB's limits change.
 
 ## Options Considered
 

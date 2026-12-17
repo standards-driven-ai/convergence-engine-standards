@@ -2,11 +2,11 @@
 guideline_uuid: 9d0dd477-cbd1-4758-bf8e-cfd6126ded14
 guideline_slug: choosing-a-name
 title: "Choosing a Name"
-record_schema_version: 1
+record_schema_version: 2
 standing: active
 principles:
   - {record_kind: principle, record_uuid: 05198d04-9a62-48f7-9a6c-763a2ae70ead, record_title: "Names Describe Themselves"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 7444230f-65b7-41fb-8a70-2b24a51fc777, record_title: "Naming rules are a default standards package"}
 ---
 

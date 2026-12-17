@@ -1,0 +1,28 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25bf3-4f47-75d0-b62d-e56541e9efc5
+ran_at: 2026-12-09T17:56:00Z
+branch: review/post-launch
+mode: agentic
+# Range reviewed: standards #6: the 15:48:27Z rulings and the 16:16:50Z edits (4bbcf5d..577b0f8).
+reviewed_head: 577b0f806148b0de1063f072f9dfc6843fb2369e
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+  - ratification-backing
+catches:
+  - {by: reference-semantics, class: violation, note: "the engine entry of made_under claimed more than the ruling; reworded to the ruled form"}
+  - {by: reference-semantics, class: violation, note: "§ Confirmation cited a kernel Decision by path as not yet merged; it now cites the merged Decision by slug"}

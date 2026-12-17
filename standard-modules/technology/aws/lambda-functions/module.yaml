@@ -14,4 +14,4 @@ classifications:
 requires:
   - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
   - {module_uuid: 8e277087-f1d6-486f-b330-a5d902e3f4b5, module_slug: technology-facets}
-asserts_facets: [handler-host-aws-lambda]
+asserts_facet_instances: [handler-host-aws-lambda]

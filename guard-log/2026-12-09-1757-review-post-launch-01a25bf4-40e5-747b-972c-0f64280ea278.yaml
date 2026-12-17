@@ -1,0 +1,29 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a25bf4-40e5-747b-972c-0f64280ea278
+ran_at: 2026-12-09T17:57:00Z
+branch: review/post-launch
+mode: agentic
+# Range reviewed: standards #7: round-2 fixes 21764ca and the ratification commit (3bb989d..a914f7a).
+reviewed_head: a914f7a2c93ab3ec4d6ae81ad0da672620a2c9a1
+lint:
+  findings: {}
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: standards-conformance, class: violation, note: "the DynamoDB Decision had a Rationale paragraph after When to revisit; moved before it"}
+  - {by: explain-back, class: violation, note: "the allowed-origin sentence read two ways; punctuation fixes the clause"}
+  - {by: standards-conformance, class: advisory, note: "the AWS ecosystem Decision held a second ruling; the cross-over ruling now has its own draft Decision revising it"}
