@@ -1,5 +1,5 @@
 # The merge-proposal module's manifest, in the kernel's manifest shape (the kernel's
-# artifact-types/registry.md § Module Manifest). Draft: not ratified.
+# artifact-types/registry.md § Module Manifest).
 # module_uuid was minted by the kernel's tool and never changes. The version is carried only by
 # the release tag, merge-proposal-{MAJOR.MINOR.PATCH}. It defines a result kind, so it sits in result-kind/ and carries
 # no domain.
@@ -10,7 +10,7 @@ module_uuid: 0a9e7f51-be75-42ab-a3ac-15fc878a7a1d
 module_slug: merge-proposal
 module_name: "Merge proposal"
 module_purpose: "Defines the merge-proposal result kind: a reference to one proposal to merge a branch of code into a base branch, wherever it is hosted, stating what it implements and what it was checked against."
-standing: draft
+standing: active
 defines_result_kind: merge-proposal
 supply_by_person_allowed: false
 requires:

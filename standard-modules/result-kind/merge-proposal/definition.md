@@ -1,6 +1,6 @@
 # The `merge-proposal` Result Kind
 
-> **Draft.** The ruling it rests on is a Decision in this module's `decisions/` (§ Decisions Behind This Definition); a ratified Decision carries the mark, and none is in force until it reaches the default branch.
+The ruling it rests on is the ratified Decision in this module's `decisions/` (§ Decisions Behind This Definition).
 
 ## Summary
 

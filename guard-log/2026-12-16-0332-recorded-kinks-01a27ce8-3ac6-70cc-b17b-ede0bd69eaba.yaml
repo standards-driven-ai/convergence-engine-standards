@@ -1,0 +1,30 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a27ce8-3ac6-70cc-b17b-ede0bd69eaba
+ran_at: 2026-12-16T03:32:00Z
+branch: recorded-kinks
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: reference-integrity, class: violation, note: "kernel source-records item restated as not yet recorded; cited"}
+  - {by: intake-completeness, class: violation, note: "description listed no asks with states; Requested table added"}
+  - {by: decision-retrospective, class: advisory, note: "options missed the naming rules and the floor name rule; constraints added; release gate named"}
+  - {by: reference-semantics, class: advisory, note: "floor cited by path and engine items by commit; cited as pattern, by UUID and by pull request"}
+  - {by: standards-conformance, class: advisory, note: "unnamed check and versioning Decision; named"}
