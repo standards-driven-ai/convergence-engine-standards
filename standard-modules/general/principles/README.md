@@ -16,3 +16,4 @@ The principles that hold in every line of work. Each is one record in `principle
 | `principle:fail-loud-never-silent-loss` | Fail Loud, Never Silent Loss |
 | `principle:snapshot-at-the-boundary` | Snapshot at the Boundary |
 | `principle:share-what-changes-together` | Share What Changes Together |
+| `principle:least-surprise` | Least Surprise |
