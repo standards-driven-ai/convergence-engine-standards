@@ -17,3 +17,4 @@ The principles that hold in every line of work. Each is one record in `principle
 | `principle:snapshot-at-the-boundary` | Snapshot at the Boundary |
 | `principle:share-what-changes-together` | Share What Changes Together |
 | `principle:least-surprise` | Least Surprise |
+| `principle:disclose-friction-where-it-is-met` | Disclose Friction Where It Is Met |

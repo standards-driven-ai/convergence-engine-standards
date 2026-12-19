@@ -11,8 +11,8 @@ standing: active
 
 ## Statement
 
-Work conforms to its standards, never the reverse; what is already done or deployed is evidence of drift, never authority to change the standard.
+Work conforms to its standards, never the reverse; what is already done or deployed is evidence of drift, and what a tool does not support yet is a gap in the tool, never authority to change the standard.
 
 ## Reason
 
-If existing work could rewrite the standard, every drift would become the new rule and the standard would only describe what happened. A standard is changed on its merits, by its own review.
+If existing work could rewrite the standard, every drift would become the new rule and the standard would only describe what happened. Tools are work too: they exist to support the standards, and a standard trimmed to what a tool does today would be set by whoever last changed the tool. A standard is changed on its merits, by its own review.
