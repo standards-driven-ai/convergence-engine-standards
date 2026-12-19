@@ -45,6 +45,7 @@ No alternative was weighed: this Decision records a directive.
 - `principle:work-conforms-to-standards` states the extension in its statement and reason. Standards and Decisions already naming it need no change.
 - A change that would alter a standard only because a tool lacks support is refused in review under this principle. The tool is changed instead.
 - Where a standard already bent to a tool, the bend is a gap to record and reverse in the repository that owns the standard.
+- The asking rule is agent conduct, which the kernel's `guideline:session-conduct` governs. Once this Decision is ratified, it is added there in a kernel pull request (the kernel's `guideline:repository-routing`).
 
 ## Authors and Contributors
 

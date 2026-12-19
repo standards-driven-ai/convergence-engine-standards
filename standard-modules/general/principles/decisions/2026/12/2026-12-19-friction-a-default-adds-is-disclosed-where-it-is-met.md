@@ -22,14 +22,15 @@ No principle in this module or in the `design-principles` module says that the p
 
 ## Decision
 
-- **`principle:disclose-friction-where-it-is-met` is added to this module:** when a default adds friction, the person who meets it is told, the first time, that it can be turned off or changed, and is offered the change there rather than pointed elsewhere to make it. The principle record holds its statement and reason.
+- **`principle:disclose-friction-where-it-is-met` is added to this module:** when a default adds friction, the person who meets it is told, the first time, that it can be turned off or changed and plainly what the risk of turning it off is, and is offered the change there rather than pointed elsewhere to make it. The principle record holds its statement and reason.
 - **It holds in every line of work.** It covers a product's users and a group's members working through an engine alike, so it lives in this module (`guideline:principles` § A Principle and Its Home).
-- **It applies once per person and default,** at the first encounter. Being told again at every encounter would be friction of its own.
+- **The risk is always stated.** Wherever a person is told that a frictional default can be turned off or changed, they are also told plainly what turning it off risks: what the default protects against, and what can go wrong without it. An offer to turn off a protection without its risk is not a disclosure.
+- **It is disclosed once per person and default,** at the first encounter, and not repeated at later encounters or until dismissed. Being told again at every encounter would be friction of its own.
 - **It declares no tension.** It was asked of each principle in this module and in the `design-principles` module. Following it never requires breaking another: it adds a disclosure and an offer, and it never changes the default itself.
 
 ## Rationale
 
-A default is chosen for most people, so it is wrong for some. The moment a person feels the cost is the moment they can best judge it, because the reason is in front of them. Offering the change in the same place turns the knowledge into a choice they can act on. Pointing them to a file or a settings page leaves most of them where they were.
+A default is chosen for most people, so it is wrong for some. The friction usually exists because the default protects something, so the choice is only informed when the person learns what they would give up along with what they would save. The moment a person feels the cost is the moment they can best judge it, because the reason is in front of them. Offering the change in the same place turns the knowledge into a choice they can act on. Pointing them to a file or a settings page leaves most of them where they were.
 
 The two closed questions of `guideline:principles` § Adding a Principle were asked of every existing principle.
 
@@ -40,9 +41,9 @@ The two closed questions of `guideline:principles` § Adding a Principle were as
 
 **Can following it ever require breaking another? No.**
 
-- `principle:fail-closed` and `principle:prefer-releases-proven-by-time` set protective defaults. This principle does not turn them off; it says that they can be changed and lets the person decide. A default that must not be changed is not a setting, and this principle does not ask for one to be made.
+- `principle:fail-closed` and `principle:prefer-releases-proven-by-time` set protective defaults. This principle does not turn them off; it says that they can be changed, says what turning them off risks, and lets the person decide. A default that must not be changed is not a setting, and this principle does not ask for one to be made.
 
-**When to revisit:** if a default exists whose disclosure would itself cause harm, for example by inviting people to switch off a protection most need; that would be a tension to record with the principle that sets the default.
+**When to revisit:** if a default exists whose disclosure would itself cause harm even with its risk stated, for example by inviting people to switch off a protection most need; that would be a tension to record with the principle that sets the default.
 
 ## Options Considered
 
@@ -51,7 +52,7 @@ No alternative was weighed: this Decision records a directive.
 ## Consequences
 
 - `principle:disclose-friction-where-it-is-met` joins this module's principles and its README index. It is in force once this Decision is ratified.
-- Standards and tools that add a frictional default carry a first-encounter notice with an offer to change it. Each default that does not yet do so is a gap in that tool or standard. It is recorded and fixed in the repository that owns it (`principle:work-conforms-to-standards`).
+- Standards and tools that add a frictional default carry a notice shown once, at the first encounter, that states the risk of turning the default off and offers the change. Each default that does not yet do so is a gap in that tool or standard. It is recorded and fixed in the repository that owns it (`principle:work-conforms-to-standards`).
 - No tension record is added.
 
 ## Authors and Contributors
