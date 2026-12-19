@@ -64,6 +64,16 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | --- | --- |
 | `decision:2026-11-24-naming-rules-are-a-default-standards-package` | Naming rules are a default standards package |
 
+## In the `principles` Module
+
+`standard-modules/general/principles/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-16-least-surprise-holds-in-every-line-of-work` | Least surprise is a principle that holds in every line of work |
+| `decision:2026-12-19-friction-a-default-adds-is-disclosed-where-it-is-met` | Friction a default adds is disclosed where it is met, with the change offered |
+| `decision:2026-12-19-tools-conform-to-standards-never-the-reverse` | Tools conform to standards; a standard is never changed because a tool does not support it yet |
+
 ## In the `design-principles` Module
 
 `standard-modules/technology/general/design-principles/decisions/`.
