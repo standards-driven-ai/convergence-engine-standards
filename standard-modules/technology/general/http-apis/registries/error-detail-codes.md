@@ -3,7 +3,7 @@ registry_uuid: 5bc95bdb-e2cb-431c-bb2a-6a921b250092
 registry_slug: error-detail-codes
 title: "Error Detail Codes"
 record_schema_version: 1
-standing: draft
+standing: active
 governed_by:
   - {record_kind: decision, record_uuid: 80cf800f-b4f2-4161-b0be-02518cc094bb, record_title: "HTTP endpoints share one structure, one envelope and one closed vocabulary of statuses and errors"}
 ---
