@@ -19,7 +19,7 @@ related_records:
 
 ## What
 
-The use-case kind (`standard-modules/result-kind/use-case/record-kinds.yaml`) declares `supplied_by_member_uuid: {type: uuid}`, the member who supplied a use case when a person, not an engine, supplied it (`definition.md` § Who Makes and Uses It, § The Record, § Header). It holds a bare UUID, so nothing checks that it names a member. This item is to make it a reference to the member record, in the form the kernel sets at pull request #17.
+The use-case kind (`standard-modules/result-kind/use-case/record-kinds.yaml`) declares `supplied_by_member_uuid: {type: uuid}`, the member who supplied a use case when a person, not an engine, supplied it (`definition.md` § Who Makes and Uses It, § The Record, § Header). It holds a bare UUID, so nothing checks that it names a member. This item is to make it a reference to the member record, in the form kernel pull request #17 sets (§ Context to Resume).
 
 ## Why It Matters
 

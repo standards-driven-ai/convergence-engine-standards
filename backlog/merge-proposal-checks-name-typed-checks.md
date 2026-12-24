@@ -18,7 +18,7 @@ related_records:
 
 ## What
 
-A merge-proposal result lists the checks run on its head commit as `checks`, each entry `{check, outcome}`. `check` is free text, "by name" (`standard-modules/result-kind/merge-proposal/definition.md` § The Result, § Shape), and `MERGE_PROPOSAL_VALUES` only checks that it is text. Kernel pull request #17 adds typed fields for naming a check:
+A merge-proposal result lists the checks run on its head commit as `checks`, each entry `{check, outcome}`. `check` is free text, "by name" (`standard-modules/result-kind/merge-proposal/definition.md` § The Result, § Shape), and `MERGE_PROPOSAL_VALUES` only checks that it is text. Kernel pull request #17 adds typed fields for naming a check (§ Context to Resume):
 
 - a `lint_check` type, a check ID that `engine-lint` registers;
 - a reference to a guardrail record, as a waiver's `waives_guardrail` uses.
@@ -28,7 +28,7 @@ This item is to have each `checks` entry name its check through those forms, whe
 ## Why It Matters
 
 - Consumers read `checks` to know which checks passed before acting (§ Who Makes and Uses It). With free text, `lint`, `engine-lint` and `task lint` can all name the same check, and nothing confirms that the named check exists. A consumer cannot tell whether a required check is among those that ran.
-- A typed name lets a consumer, and the module's own tool, confirm that a lint check exists and that a guardrail resolves to its record, as the kernel already does for waivers at pull request #17.
+- A typed name lets a consumer, and the module's own tool, confirm that a lint check exists and that a guardrail resolves to its record, as pull request #17 does for waivers (§ Context to Resume).
 
 ## Context to Resume
 
