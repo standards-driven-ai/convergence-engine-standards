@@ -5,6 +5,7 @@
 .engine-signal/
 
 # Rendered from .agent-definitions/ by engine-harness install (the SessionStart hook), for each harness that uses them
+# (the kernel's decision:2026-12-05-agents-and-skills-are-defined-once-and-rendered-per-harness)
 .claude/agents/guard-*.md
 .claude/agents/consideration-*.md
 .claude/skills/review-battery/
