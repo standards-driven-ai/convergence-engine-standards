@@ -4,7 +4,7 @@
 .claude/guard-reports/
 .engine-signal/
 
-# Rendered from the kernel's agent definitions by engine-harness install (the SessionStart hook), for each harness
+# Rendered from .agent-definitions/ by engine-harness install (the SessionStart hook), for each harness that uses them
 .claude/agents/guard-*.md
 .claude/agents/consideration-*.md
 .claude/skills/review-battery/

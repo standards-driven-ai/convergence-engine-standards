@@ -3,13 +3,13 @@
 
 base: main
 
-generated_files: [.claude/agents/guard-*.md, .claude/skills/review-battery/SKILL.md, "**/uv.lock"]
+generated_files: [.agent-definitions/agents/guard-*.md, .agent-definitions/skills/review-battery.md, "**/uv.lock"]
 
 surfaces:
   records: [backlog/**, decisions/**, registries/**]
   modules: [standard-modules/**]
   tooling: [.engine-lint.yaml, .engine-review.yaml, .gitignore, REUSE.toml, pyproject.toml, .python-version, Taskfile.yml, .githooks/**]
-  guidance: [README.md, .claude/**]
+  guidance: [README.md, .claude/**, .agent-definitions/**]
 
 guardrails:
   privacy-and-forbidden-names: [all]
@@ -24,6 +24,7 @@ guardrails:
   decision-retrospective: [all]
   intake-completeness: [all]
   hidden-choice: [all]
+  external-claims: [all]
 
 # change_signer: who signs each Change before it merges. person: a member signs it, so guardrail:hidden-choice is held; none: nobody signs, and the guardrail gates it.
 # A .engine-review.yaml in a subdirectory may set it for that subtree; a Change takes the strictest among its paths.

@@ -10,6 +10,7 @@ run() {
     "$@" || failed=1
 }
 run uv run --frozen engine-lint .
+run uv run --frozen engine-review write-reviewers --check
 # Each module's checks are a project of their own, with their own lockfile and tools.
 for checks in standard-modules/*/*/checks standard-modules/*/*/*/checks; do
     [ -f "$checks/pyproject.toml" ] || continue
