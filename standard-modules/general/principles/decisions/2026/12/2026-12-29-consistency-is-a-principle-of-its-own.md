@@ -1,10 +1,10 @@
 ---
 decision_uuid: b2271cb0-7b29-4a89-a4dc-dcdba9384d8c
-decision_slug: 2026-12-28-consistency-is-a-principle-of-its-own
+decision_slug: 2026-12-29-consistency-is-a-principle-of-its-own
 title: "A term, field or rule means and applies the same everywhere, recorded as a principle of its own"
 record_schema_version: 1
 scope: principles
-decided_on: 2026-12-28
+decided_on: 2026-12-29
 concerns: [vocabulary, standards-packages]
 principles:
   - {record_kind: principle, record_uuid: af2dc17e-1b44-450f-8b0b-458b95b15511, record_title: "One Meaning, Applied the Same Everywhere"}

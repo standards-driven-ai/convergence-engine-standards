@@ -70,7 +70,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 
 | Decision | Title |
 | --- | --- |
-| `decision:2026-12-28-consistency-is-a-principle-of-its-own` | A term, field or rule means and applies the same everywhere, recorded as a principle of its own |
+| `decision:2026-12-29-consistency-is-a-principle-of-its-own` | A term, field or rule means and applies the same everywhere, recorded as a principle of its own |
 
 ## In the `design-principles` Module
 
