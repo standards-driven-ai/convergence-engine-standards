@@ -64,6 +64,14 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | --- | --- |
 | `decision:2026-11-24-naming-rules-are-a-default-standards-package` | Naming rules are a default standards package |
 
+## In the `principles` Module
+
+`standard-modules/general/principles/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2026-12-28-consistency-is-a-principle-of-its-own` | A term, field or rule means and applies the same everywhere, recorded as a principle of its own |
+
 ## In the `design-principles` Module
 
 `standard-modules/technology/general/design-principles/decisions/`.
