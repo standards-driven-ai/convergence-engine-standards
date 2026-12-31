@@ -5,6 +5,8 @@ title: "One Meaning, Applied the Same Everywhere"
 record_schema_version: 1
 scope: principles
 standing: active
+related_records:
+  - {record_kind: decision, record_uuid: b2271cb0-7b29-4a89-a4dc-dcdba9384d8c, record_title: "A term, field or rule means and applies the same everywhere, recorded as a principle of its own"}
 ---
 
 # One Meaning, Applied the Same Everywhere
