@@ -5,6 +5,8 @@ title: "Least Surprise"
 record_schema_version: 1
 scope: principles
 standing: active
+related_records:
+  - {record_kind: decision, record_uuid: 8c795058-af16-41d2-8657-a55ee0bfeb3a, record_title: "Least surprise is a principle that holds in every line of work"}
 ---
 
 # Least Surprise

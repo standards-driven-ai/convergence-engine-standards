@@ -5,6 +5,8 @@ title: "Disclose Friction Where It Is Met"
 record_schema_version: 1
 scope: principles
 standing: active
+related_records:
+  - {record_kind: decision, record_uuid: 4976070a-808a-4f8a-bd1b-a2956b746b3a, record_title: "Friction a default adds is disclosed where it is met, with the change offered"}
 ---
 
 # Disclose Friction Where It Is Met
