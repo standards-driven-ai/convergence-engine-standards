@@ -10,6 +10,7 @@ decision_form: directive
 principles:
   - {record_kind: principle, record_uuid: 68d9acf4-735f-4f71-8b5b-033a9a4cc50e, record_title: "Disclose Friction Where It Is Met"}
   - {record_kind: principle, record_uuid: 7e5bb47b-7f99-424e-9765-69df96be9a0e, record_title: "Least Surprise"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
 ---
 
 # Friction a default adds is disclosed where it is met, with the change offered

@@ -9,6 +9,7 @@ concerns: [change-control, standards-packages]
 decision_form: directive
 principles:
   - {record_kind: principle, record_uuid: 7e5bb47b-7f99-424e-9765-69df96be9a0e, record_title: "Least Surprise"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
 ---
 
 # Least surprise is a principle that holds in every line of work

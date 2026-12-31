@@ -9,6 +9,7 @@ concerns: [change-control, standards-packages]
 decision_form: directive
 principles:
   - {record_kind: principle, record_uuid: bef23568-f832-4630-86f4-f58a1d3668a4, record_title: "Work Conforms to Standards"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
 ---
 
 # Tools conform to standards; a standard is never changed because a tool does not support it yet
