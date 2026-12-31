@@ -4,7 +4,7 @@ principle_slug: one-meaning-applied-the-same-everywhere
 title: "One Meaning, Applied the Same Everywhere"
 record_schema_version: 1
 scope: principles
-standing: draft
+standing: active
 ---
 
 # One Meaning, Applied the Same Everywhere
