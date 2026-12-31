@@ -8,6 +8,7 @@ decided_on: 2026-12-29
 concerns: [vocabulary, standards-packages]
 principles:
   - {record_kind: principle, record_uuid: af2dc17e-1b44-450f-8b0b-458b95b15511, record_title: "One Meaning, Applied the Same Everywhere"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
 related_paths: [standard-modules/general/principles/principles/one-meaning-applied-the-same-everywhere.md]
 ---
 
