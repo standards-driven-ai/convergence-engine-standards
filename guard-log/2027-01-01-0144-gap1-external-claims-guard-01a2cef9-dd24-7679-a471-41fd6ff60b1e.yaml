@@ -19,11 +19,11 @@ guardrails:
   not_applicable:
   - hidden-choice
 catches:
-  - {by: reference-semantics, class: violation, note: "the no-tension sentence did not hold for macro-services-by-default; it is answered on its own (037d2c9)"}
-  - {by: ratification-backing, class: escalation, note: "whether no tension with the design-principles principles needed a decision; the maintainer approved the text at 037d2c9 (STD13-1)"}
-  - {by: ruling-conformance, class: violation, note: "the mark was kept over text edited after it; ratified again over 037d2c9 on the maintainer's approval (b5ef7d0)"}
-  - {by: ruling-conformance, class: violation, note: "runs 1 and 2 shared one log; split into one file per run (fc4f233)"}
+  - {by: reference-semantics, class: violation, note: "the no-tension sentence did not hold for macro-services-by-default; it is answered on its own (037d2c9f6390af963b331a62e283a18b55baaf2d)"}
+  - {by: ratification-backing, class: escalation, note: "whether no tension with the design-principles principles needed a decision; the maintainer approved the text at 037d2c9f6390af963b331a62e283a18b55baaf2d (STD13-1)"}
+  - {by: ruling-conformance, class: violation, note: "the mark was kept over text edited after it; ratified again over 037d2c9f6390af963b331a62e283a18b55baaf2d on the maintainer's approval (b5ef7d0ae00d28f79c2513629ca4b03c2f18eaf1)"}
+  - {by: ruling-conformance, class: violation, note: "runs 1 and 2 shared one log; split into one file per run (fc4f2335966e3eead7661550e90b0eef574bba18)"}
   - {by: ruling-conformance, class: escalation, note: "whether ran_at is a run's start and may be set by hand; ruled RUN-1, set by hand until the tool sets it"}
   - {by: external-claims, class: violation, note: "the description cited the maintainer's allowance; it now cites the kernel's foundation-work Decision and the correction rule kernel #17 is to carry"}
   - {by: external-claims, class: violation, note: "the description said kernel #17 is still open, undated; now dated with its head"}
-  - {by: reference-semantics, class: advisory, note: "typed-errors-translated-at-the-edge was grouped apart from the near instances; regrouped (037d2c9)"}
+  - {by: reference-semantics, class: advisory, note: "typed-errors-translated-at-the-edge was grouped apart from the near instances; regrouped (037d2c9f6390af963b331a62e283a18b55baaf2d)"}

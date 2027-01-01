@@ -19,5 +19,5 @@ guardrails:
   not_applicable:
   - hidden-choice
 catches:
-  - {by: external-claims, class: violation, note: "the plan for PR #17 stood uncited; now under the TODO marker, with the search behind the absence claim (b5ec19c, not yet re-reviewed)"}
+  - {by: external-claims, class: violation, note: "the plan for PR #17 stood uncited; now under the TODO marker, with the search behind the absence claim (b5ec19c8990ee672fd8ffefaff5a4d52819eb369, not yet re-reviewed)"}
   - {by: ratification-backing, class: pending-approval, note: "the ruling awaits a recorded kernel Decision; listed in the description"}

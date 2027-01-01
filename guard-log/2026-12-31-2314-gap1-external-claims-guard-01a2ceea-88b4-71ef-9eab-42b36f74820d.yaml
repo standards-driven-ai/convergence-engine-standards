@@ -24,10 +24,10 @@ guardrails:
   not_applicable:
   - hidden-choice
 catches:
-  - {by: standards-conformance, class: violation, note: "the Decision kept the template's unfilled When-to-revisit placeholder; deleted (50e6f82)"}
+  - {by: standards-conformance, class: violation, note: "the Decision kept the template's unfilled When-to-revisit placeholder; deleted (50e6f823f96a2be7c53eb853abca9ee3f8436537)"}
   - {by: ruling-conformance, class: violation, note: "same placeholder, against the Decision that records carry only what serves them; same fix"}
-  - {by: standards-conformance, class: violation, note: "the principle lacked related_records for its admitting Decision; added (82fe7e7)"}
-  - {by: external-claims, class: violation, note: "the backlog-versioning case stood uncited; now cites the kernel rule at the kernel pull request #17 commit that held it (50e6f82)"}
-  - {by: reference-semantics, class: violation, note: "a request UUID that names no record was cited; now the scope Decision it meant (50e6f82)"}
-  - {by: reference-integrity, class: advisory, note: "the Decision restated the principle's statement; now names it (50e6f82)"}
+  - {by: standards-conformance, class: violation, note: "the principle lacked related_records for its admitting Decision; added (82fe7e785408e0bf13c96f138637b342f5aa1a02)"}
+  - {by: external-claims, class: violation, note: "the backlog-versioning case stood uncited; now cites the kernel rule at the kernel pull request #17 commit that held it (50e6f823f96a2be7c53eb853abca9ee3f8436537)"}
+  - {by: reference-semantics, class: violation, note: "a request UUID that names no record was cited; now the scope Decision it meant (50e6f823f96a2be7c53eb853abca9ee3f8436537)"}
+  - {by: reference-integrity, class: advisory, note: "the Decision restated the principle's statement; now names it (50e6f823f96a2be7c53eb853abca9ee3f8436537)"}
   - {by: intake-completeness, class: advisory, note: "the description still called the principle a draft; corrected"}

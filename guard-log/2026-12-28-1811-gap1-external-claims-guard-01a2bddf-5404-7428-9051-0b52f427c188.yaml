@@ -25,7 +25,7 @@ guardrails:
   - hidden-choice
 catches:
   - {by: reference-semantics, class: violation, note: "the ruling was cited by a request held only in a conversation; now marked TODO(owner: maintainer) until a kernel Decision records it"}
-  - {by: reference-semantics, class: violation, note: "kernel pull request #17 cited with no commit; now cited at head 9a50ba4 for what it lacks"}
+  - {by: reference-semantics, class: violation, note: "kernel pull request #17 cited with no commit; now cited at head 9a50ba4d8fe196215272d3aa680d4bfb25e58f6a for what it lacks"}
   - {by: external-claims, class: violation, note: "same two citations; same fixes"}
   - {by: external-claims, class: violation, note: ".gitignore comment stated kernel tool behaviour uncited; now cites the kernel Decision"}
   - {by: intake-completeness, class: violation, note: "description lacked each ask's state; rewritten with a ledger and questions line"}

@@ -24,11 +24,11 @@ guardrails:
   not_applicable:
   - hidden-choice
 catches:
-  - {by: ruling-conformance, class: violation, note: "the closed questions were asked only of this module's principles; now of design-principles' as well (84437ab)"}
-  - {by: ruling-conformance, class: violation, note: "an option's disadvantage credited the need to a member's asks; restated in the record's own words (84437ab)"}
+  - {by: ruling-conformance, class: violation, note: "the closed questions were asked only of this module's principles; now of design-principles' as well (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
+  - {by: ruling-conformance, class: violation, note: "an option's disadvantage credited the need to a member's asks; restated in the record's own words (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
   - {by: external-claims, class: violation, note: "same sentence, as an uncited fact about a member; same fix"}
   - {by: ruling-conformance, class: violation, note: "runs 3 and 4 had no run log; these two files"}
-  - {by: standards-conformance, class: advisory, note: "the Decision bullet named an option not weighed; now names the two weighed (84437ab)"}
-  - {by: reference-integrity, class: advisory, note: "the Rationale and a Consequence paraphrased the principle; both now name it (84437ab)"}
-  - {by: reference-semantics, class: advisory, note: "what vocabularies-are-closed-registered-sets does not cover was overstated; narrowed (84437ab)"}
-  - {by: explain-back, class: advisory, note: "both readers found the Consequences' 'a draft until ratified' read two ways; now 'in force once ratified' (84437ab)"}
+  - {by: standards-conformance, class: advisory, note: "the Decision bullet named an option not weighed; now names the two weighed (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
+  - {by: reference-integrity, class: advisory, note: "the Rationale and a Consequence paraphrased the principle; both now name it (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
+  - {by: reference-semantics, class: advisory, note: "what vocabularies-are-closed-registered-sets does not cover was overstated; narrowed (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
+  - {by: explain-back, class: advisory, note: "both readers found the Consequences' 'a draft until ratified' read two ways; now 'in force once ratified' (84437abe3d7ab007d7913c4a96a40a7d8477f92e)"}
