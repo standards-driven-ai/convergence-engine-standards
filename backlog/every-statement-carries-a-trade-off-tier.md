@@ -26,9 +26,9 @@ Each untiered statement costs the member an ask that a tier would have spared wh
 
 ## Context to Resume
 
-- The lock's worked test of 2026-12-31 found `http-apis#put-for-bounded-slots` untiered, so it asks even where the recorded facts give exactly one answer.
+- The lock's worked test of 2026-12-31 found `http-apis#put-for-bounded-slots` untiered, so it asks even where the recorded facts give exactly one answer (the same kernel Decision, § Rationale, its worked test).
 - Considered and set aside: treating every statement of an untiered guideline as a fixed guarantee, which would let an agent tell on statements their authors never ranked.
-- The tiers are this repository's owners' to assign; the kernel only reads them (the kernel's `decision:2026-11-25-trade-off-criteria-fall-in-three-tiers`). The item was first recorded in the kernel's backlog and moved here, where its owners are.
+- The tiers are this repository's owners' to assign, since its standards are theirs (`decision:2026-11-25-official-standards-live-in-one-open-source-repository`; `guideline:modules` § Where a Standard Lives), and the kernel only reads them (the lock Decision's rule 11). The item was first recorded in the kernel's backlog and moved here, where its owners are.
 - Open: whether lint here should report a statement with no tier.
 
 ## Intended Shape
