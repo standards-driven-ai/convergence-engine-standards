@@ -10,7 +10,7 @@ principles:
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
 governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
-  - {record_kind: decision, record_uuid: 53681541-d3e9-4820-a6c7-5140348ec05e, record_title: "The sort-key shape registry, race-free writes and one type per meaning are in force"}
+  - {record_kind: decision, record_uuid: b48d6828-2db4-4a4d-a965-05679d90b916, record_title: "DynamoDB sort-key shapes are a registered set, and writes are race-free by construction"}
 ---
 
 # Designing DynamoDB Item Schemas

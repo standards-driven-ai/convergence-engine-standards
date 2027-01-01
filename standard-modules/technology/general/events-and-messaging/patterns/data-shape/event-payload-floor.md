@@ -8,7 +8,7 @@ standing: active
 pattern_type: data-shape
 governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
-  - {record_kind: decision, record_uuid: 53681541-d3e9-4820-a6c7-5140348ec05e, record_title: "The sort-key shape registry, race-free writes and one type per meaning are in force"}
+  - {record_kind: decision, record_uuid: 935cfdb5-f892-495a-b541-d977a67ff740, record_title: "An event type has one meaning"}
 ---
 
 # The Event Payload Floor
