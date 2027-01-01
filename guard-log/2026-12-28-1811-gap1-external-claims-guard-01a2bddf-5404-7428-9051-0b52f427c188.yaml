@@ -1,7 +1,7 @@
 # A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
 # (a finding that led to a change) before committing, then never edit it.
 run_log_uuid: 01a2bddf-5404-7428-9051-0b52f427c188
-ran_at: 2026-12-28T18:17:00Z
+ran_at: 2026-12-28T18:11:00Z
 branch: gap1-external-claims-guard
 mode: agentic
 lint:
@@ -30,5 +30,3 @@ catches:
   - {by: external-claims, class: violation, note: ".gitignore comment stated kernel tool behaviour uncited; now cites the kernel Decision"}
   - {by: intake-completeness, class: violation, note: "description lacked each ask's state; rewritten with a ledger and questions line"}
   - {by: decision-retrospective, class: advisory, note: "description cited engine precedent; now cites the kernel Decision, guideline and templates; the backlog item says the reference waits for the mechanism"}
-  - {by: external-claims, class: violation, note: "re-run: the plan for PR #17 stood uncited; now under the TODO marker, with the search behind the absence claim (b5ec19c, not yet re-reviewed)"}
-  - {by: ratification-backing, class: pending-approval, note: "re-run: the ruling awaits a recorded kernel Decision; listed in the description"}

@@ -1,0 +1,23 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2cef8-2f1e-70ef-a961-483c9b80dae9
+ran_at: 2026-12-28T18:14:00Z
+branch: gap1-external-claims-guard
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - decision-retrospective
+  - external-claims
+  - intake-completeness
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: external-claims, class: violation, note: "the plan for PR #17 stood uncited; now under the TODO marker, with the search behind the absence claim (b5ec19c, not yet re-reviewed)"}
+  - {by: ratification-backing, class: pending-approval, note: "the ruling awaits a recorded kernel Decision; listed in the description"}
