@@ -3,7 +3,7 @@ guideline_uuid: 46cd9927-08ce-470b-9630-251ae0f6618a
 guideline_slug: keeping-persisted-state
 title: "Keeping Persisted State"
 record_schema_version: 2
-standing: draft
+standing: active
 principles:
   - {record_kind: principle, record_uuid: fb608904-f9a9-49f9-814c-553fc22161a9, record_title: "Fail Loud, Never Silent Loss"}
   - {record_kind: principle, record_uuid: 50217f3e-3904-4e53-bccf-0bcf7d29ef47, record_title: "Reject, Don't Coerce"}
