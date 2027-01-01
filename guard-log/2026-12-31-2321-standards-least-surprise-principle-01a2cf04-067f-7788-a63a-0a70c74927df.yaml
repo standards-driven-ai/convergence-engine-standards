@@ -1,0 +1,32 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2cf04-067f-7788-a63a-0a70c74927df
+ran_at: 2026-12-31T23:21:17Z
+branch: standards/least-surprise-principle
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: intake-completeness, class: violation, note: "the description lacked each ask's state, the questions asked and LS3's status; added"}
+  - {by: reference-integrity, class: advisory, note: "the new principles lacked related_records to their Decisions; added (7edadd082f04f903201437b407a4e438049b3f3e)"}
+  - {by: reference-integrity, class: violation, note: "three citations in the ratified Decisions' text; fixed and marked again on the maintainer's approval (f877ca85822625818656b2a09cabeba649192cb5)"}
+  - {by: reference-semantics, class: violation, note: "two citations in the Decisions' text read more than their sources say; fixed (f877ca85822625818656b2a09cabeba649192cb5)"}
+  - {by: ruling-conformance, class: violation, note: "a Decision's text restated a ruling its source does not hold; fixed (f877ca85822625818656b2a09cabeba649192cb5)"}
+  - {by: standards-conformance, class: escalation, note: "the general module cited design-principles principles; ruled STD-2 option A, the three principles moved to the general module under their own Decision (b8a3858bdf454d02fde33aca9fc1082aa37aa31b)"}
+  - {by: ruling-conformance, class: escalation, note: "whether the tools-conform Decision is directive or weighed; made weighed with two options (f877ca85822625818656b2a09cabeba649192cb5)"}
