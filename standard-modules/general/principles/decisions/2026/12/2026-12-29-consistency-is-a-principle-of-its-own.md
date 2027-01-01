@@ -26,23 +26,29 @@ Without a principle to name, each such case is argued afresh, and standards and 
 ## Decision
 
 - **A new principle, `principle:one-meaning-applied-the-same-everywhere`,** in this module; its record holds the statement and reason.
-- **It is not folded into `principle:single-home-per-fact` or `principle:names-self-describe`**; the closed questions below say why.
-- **No tension is declared.** No existing principle was found whose observance could require breaking this one.
+- **It is not folded into `principle:single-home-per-fact` or left to `principle:follow-the-precedent-or-explain-the-deviation`**; the options below say why.
+- **No tension is declared.** No existing principle, in this module or in `design-principles`, was found whose observance could require breaking this one.
 
 ## Rationale
 
-The value is predictability: a reader can tell what a term means and whether a rule applies from the thing in front of them alone. That is a different value from those the nearest principles hold, so it gets its own record rather than a stretched reading of one of them.
+The value is the predictability `principle:one-meaning-applied-the-same-everywhere` § Reason describes. That is a different value from those the nearest principles hold, so it gets its own record rather than a stretched reading of one of them.
 
 The first closed question of `guideline:principles` § Adding a Principle, asked against each existing principle (is this the same value in other words?):
 
 - `principle:single-home-per-fact`: no. It values one home for each fact so copies cannot drift. A term defined once can still be used with different meanings in different places, and a rule stated once can still apply by unrelated context; neither is a second copy.
 - `principle:names-self-describe`: no. It values names a reader understands without help. A self-describing name can still be used inconsistently, and the context-dependence case involves no name at all.
-- `principle:vocabularies-are-closed-registered-sets`: no. It values closed, registered value sets; it says nothing about a term keeping its meaning across uses or a rule's reach.
+- `principle:vocabularies-are-closed-registered-sets`: no. It values closed, registered value sets, each value with one meaning in its registry; beyond a registered value, it says nothing about a term keeping its meaning across uses or a rule's reach.
 - `principle:share-what-changes-together`: no. It values grouping what one intent changes together. It is compatible: where intents differ, this principle asks for different names, not one name stretched over both.
 - `principle:follow-the-precedent-or-explain-the-deviation`: no, though nearest in spirit. It governs how work follows earlier work and records a deviation. This principle governs what a term or rule is, wherever it is used, and requires an exception to be a named rule of its own, not only an explained deviation.
 - `principle:check-before-inventing`, `principle:work-conforms-to-standards`, `principle:correct-design-over-shortcuts`, `principle:build-for-confirmed-needs`, `principle:defer-with-a-recorded-trigger`, `principle:fail-loud-never-silent-loss`, `principle:snapshot-at-the-boundary`: no; each values something else (reuse before invention, conformance, design quality, scope, deferral, loss, capture at a boundary).
 
-The second closed question (can following this ever require breaking that?) found no case: naming an exception as its own rule fits `principle:follow-the-precedent-or-explain-the-deviation`, and giving two meanings two names fits `principle:names-self-describe` and `principle:share-what-changes-together`. So no tension record is drafted.
+The same question asked of each principle in the `design-principles` module, which requires this one:
+
+- `principle:one-order-of-validation` and `principle:validate-once-at-the-boundary`: no, though near. They fix one order and one place for validating input, so the same input meets the same verdict; they are instances of this value for validation, not the value itself, which covers any term, field or rule.
+- `principle:reject-dont-coerce`, `principle:fail-closed`, `principle:the-system-resolves-what-it-knows` and `principle:typed-errors-translated-at-the-edge`: no; they value refusing to guess at input, denying when a check cannot decide, taking known values from the system's own records, and one vocabulary of failures, not a meaning kept across uses.
+- `principle:responsibility-is-the-unit-of-separation`, `principle:single-responsibility-first`, `principle:macro-services-by-default`, `principle:vendor-independence`, `principle:prefer-releases-proven-by-time` and `principle:checks-report-the-full-picture`: no; each values something else (how code is divided, how systems are sized, independence from vendors, when releases are adopted, what checks report).
+
+The second closed question (can following this ever require breaking that?) was asked of every principle in both modules and found no case: naming an exception as its own rule fits `principle:follow-the-precedent-or-explain-the-deviation`, and giving two meanings two names fits `principle:names-self-describe` and `principle:share-what-changes-together`. The `design-principles` principles each fix one meaning or one rule for their own subject, which this principle asks for rather than opposes. So no tension record is drafted.
 
 **When to revisit:** if a standard finds it must apply one term or rule differently by context and a named exception cannot carry the difference, or if a later principle comes to state the same value.
 
@@ -89,13 +95,13 @@ Treat inconsistency as an unexplained deviation from precedent and add nothing.
 
 - A rule can be inconsistent from its first use, before any precedent exists; the backlog-versioning case was inconsistent by design, not by deviation.
 - An explained deviation is still allowed under that principle; this value asks for more, an exception made a named rule of its own.
-- The maintainer's repeated asks would keep being argued case by case with no principle to name.
+- Each case would keep being argued afresh, with no principle to name.
 
 ## Consequences
 
-- `principle:one-meaning-applied-the-same-everywhere` is added to this module and its index; it is a draft until this Decision is ratified, and the module's next release carries it.
+- `principle:one-meaning-applied-the-same-everywhere` is added to this module and its index. It is in force once this Decision is ratified, and the module's next release carries it.
 - Standards and Decisions may name it in `principles`; existing ones that rest on it can be updated to name it as they are next changed.
-- A rule whose reach depends on unrelated context, or a term used in more than one meaning, can now be challenged by citing a principle; the fix is one meaning, or a named exception with its reason.
+- A rule whose reach depends on unrelated context, or a term used in more than one meaning, can now be challenged by citing `principle:one-meaning-applied-the-same-everywhere`.
 
 ## Authors and Contributors
 
