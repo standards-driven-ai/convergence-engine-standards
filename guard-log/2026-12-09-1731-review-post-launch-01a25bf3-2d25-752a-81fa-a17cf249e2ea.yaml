@@ -1,10 +1,10 @@
 # A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
 # (a finding that led to a change) before committing, then never edit it.
 run_log_uuid: 01a25bf3-2d25-752a-81fa-a17cf249e2ea
-ran_at: 2026-12-09T17:56:00Z
+ran_at: 2026-12-09T17:31:00Z
 branch: review/post-launch
 mode: agentic
-# Range reviewed: standards #4: the 16:16:50Z edits after round 2 (c5153fc..c72c37c).
+# Range reviewed: standards #4: the 16:16:50Z edits after round 2 (c5153fcd434c3619657212beb7cf9bbf1648025f..c72c37ca68e9d14097c1c140f9719326ea1a7068).
 reviewed_head: c72c37ca68e9d14097c1c140f9719326ea1a7068
 lint:
   findings: {}

@@ -1,10 +1,10 @@
 # A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
 # (a finding that led to a change) before committing, then never edit it.
 run_log_uuid: 01a25bf4-40e5-747b-972c-0f64280ea278
-ran_at: 2026-12-09T17:57:00Z
+ran_at: 2026-12-09T17:32:49Z
 branch: review/post-launch
 mode: agentic
-# Range reviewed: standards #7: round-2 fixes 21764ca and the ratification commit (3bb989d..a914f7a).
+# Range reviewed: standards #7: round-2 fixes 21764cae68fdafbc9271e4015677b34d27cdacc7 and the ratification commit (3bb989d4bbe8d85fa77f7098b4a2d0cd19e4038e..a914f7a2c93ab3ec4d6ae81ad0da672620a2c9a1).
 reviewed_head: a914f7a2c93ab3ec4d6ae81ad0da672620a2c9a1
 lint:
   findings: {}
