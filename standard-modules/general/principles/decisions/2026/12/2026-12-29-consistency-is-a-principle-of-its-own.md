@@ -8,7 +8,7 @@ decided_on: 2026-12-29
 concerns: [vocabulary, standards-packages]
 principles:
   - {record_kind: principle, record_uuid: af2dc17e-1b44-450f-8b0b-458b95b15511, record_title: "One Meaning, Applied the Same Everywhere"}
-ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2027-01-01, stated_at: "2027-01-01T01:31:53Z"}
 related_paths: [standard-modules/general/principles/principles/one-meaning-applied-the-same-everywhere.md]
 ---
 
@@ -16,16 +16,16 @@ related_paths: [standard-modules/general/principles/principles/one-meaning-appli
 
 ## Challenge Statement
 
-The maintainer has asked, more than once, for consistency of a particular kind, and asked whether a principle covers it (request 01a27cc1-6a21-72aa-b14b-cdf3a0253245). None of the twelve in this module does. Two cases show what is meant:
+Consistency of a particular kind keeps being needed, and none of the twelve principles in this module covers it. Two cases show what is meant:
 
-- **A term with more than one meaning.** `scope` should mean the same thing in every record and file that uses it; a term whose meaning shifts with where it appears must be relearned at each use.
-- **A rule whose application depended on unrelated context.** Backlog items were to be versioned only when the Change that edited them also covered other records, so whether an edit to a backlog item raised its version depended on what else happened to be in the same Change, not on the edit itself.
+- **A term with more than one meaning.** `scope` should mean the same thing in every record and file that uses it, which `decision:2026-12-03-a-selectable-standard-is-a-module-marked-by-scope` § Rationale already relies on ("keeping `scope` to one meaning"); a term whose meaning shifts with where it appears must be relearned at each use.
+- **A rule whose application depended on unrelated context.** The kernel's `guideline:versioning` § A Record's Number, rule 3, in kernel pull request #17 at 2c2cc36b03905dbf8c0c1431112bfdf1cacec6c2, gave a backlog item a version only when the Change that edited it also covered other records ("A backlog item a Change alters beside other records takes a version as any record does"). Whether an edit to a backlog item raised its version depended on what else happened to be in the same Change, not on the edit itself. Commit 5ad7bc4756b584ed1ce3277101323d5a1d535993 on that pull request replaced the rule: a backlog item takes no version.
 
 Without a principle to name, each such case is argued afresh, and standards and Decisions that rest on this value cannot say so (`guideline:principles` § Naming the Principles Something Rests On).
 
 ## Decision
 
-- **A new principle, `principle:one-meaning-applied-the-same-everywhere`,** in this module: a term, field or rule means and does the same thing wherever it applies; whether it applies to a thing depends only on that thing, never on unrelated things beside it; an exception is a rule of its own, named, with its own reason.
+- **A new principle, `principle:one-meaning-applied-the-same-everywhere`,** in this module; its record holds the statement and reason.
 - **It is not folded into `principle:single-home-per-fact` or `principle:names-self-describe`**; the closed questions below say why.
 - **No tension is declared.** No existing principle was found whose observance could require breaking this one.
 
@@ -45,8 +45,6 @@ The first closed question of `guideline:principles` § Adding a Principle, asked
 The second closed question (can following this ever require breaking that?) found no case: naming an exception as its own rule fits `principle:follow-the-precedent-or-explain-the-deviation`, and giving two meanings two names fits `principle:names-self-describe` and `principle:share-what-changes-together`. So no tension record is drafted.
 
 **When to revisit:** if a standard finds it must apply one term or rule differently by context and a named exception cannot carry the difference, or if a later principle comes to state the same value.
-
-**When to revisit:** {The evidence or conditions that would justify reopening it.}
 
 ## Options Considered
 
