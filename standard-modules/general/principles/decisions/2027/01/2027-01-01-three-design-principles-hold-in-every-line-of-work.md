@@ -10,6 +10,7 @@ principles:
   - {record_kind: principle, record_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420, record_title: "Fail Closed"}
   - {record_kind: principle, record_uuid: 50217f3e-3904-4e53-bccf-0bcf7d29ef47, record_title: "Reject, Don't Coerce"}
   - {record_kind: principle, record_uuid: 81103e5e-9dc7-46ef-840a-309f35ca8bd6, record_title: "Prefer Releases Proven by Time"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2027-01-01, stated_at: "2027-01-01T01:54:54Z"}
 related_paths: [standard-modules/general/principles/principles/fail-closed.md, standard-modules/general/principles/principles/reject-dont-coerce.md, standard-modules/general/principles/principles/prefer-releases-proven-by-time.md]
 ---
 
