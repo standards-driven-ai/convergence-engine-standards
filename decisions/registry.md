@@ -27,6 +27,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-08-aws-is-registered-as-an-ecosystem` | The technology domain's sub-classification is the ecosystem, and AWS is registered as one |
 | `decision:2026-12-09-a-principle-set-aside-is-named-in-the-kernels-principles-set-aside` | A principle set aside is named in the kernel's principles_set_aside |
 | `decision:2026-12-09-a-cross-over-part-is-keyed-to-a-facet-instance` | A cross-over part is keyed to the facet instance under which its rule applies, never to a slot or a particular standard |
+| `decision:2027-01-01-sort-key-shapes-race-free-writes-and-one-type-per-meaning-are-in-force` | The sort-key shape registry, race-free writes and one type per meaning are in force |
 
 ## In the `use-case` Module
 
@@ -88,6 +89,14 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | Decision | Title |
 | --- | --- |
 | `decision:2026-12-08-events-share-a-payload-floor-and-consumers-prove-handling` | Events share a payload floor and named sources, and every consumer proves it handled an event |
+
+## In the `persisted-state` Module
+
+`standard-modules/technology/general/persisted-state/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2027-01-01-general-rules-of-persisted-state-live-in-their-own-module` | The general rules of persisted state live in a module of their own, which the store and event modules cite |
 
 ## In the `dynamodb-item-design` Module
 
