@@ -3,7 +3,7 @@ principle_uuid: 50217f3e-3904-4e53-bccf-0bcf7d29ef47
 principle_slug: reject-dont-coerce
 title: "Reject, Don't Coerce"
 record_schema_version: 1
-scope: design-principles
+scope: principles
 standing: active
 ---
 
