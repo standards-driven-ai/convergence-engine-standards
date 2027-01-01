@@ -1,0 +1,18 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2d302-b30f-7775-bddd-cfcb930aa754
+ran_at: 2027-01-01T20:46:07Z
+# Limited review of ab1047dc9edd8ece19eba36e30fc1371cb052071..45601c4f975e23c566ae4ef21348c2b9752fc509 only (the LOG-1 hash corrections); the pinned kernel tool has no --since-reviewed-head.
+branch: gap1-external-claims-guard
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - external-claims
+  - privacy-and-forbidden-names
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: external-claims, class: advisory, note: "the LOG-1 ruling was held only in a sentence; added to the description's questions asked"}
