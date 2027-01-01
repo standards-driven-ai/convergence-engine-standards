@@ -3,7 +3,7 @@ principle_uuid: 81103e5e-9dc7-46ef-840a-309f35ca8bd6
 principle_slug: prefer-releases-proven-by-time
 title: "Prefer Releases Proven by Time"
 record_schema_version: 1
-scope: design-principles
+scope: principles
 standing: active
 ---
 

@@ -18,3 +18,6 @@ The principles that hold in every line of work. Each is one record in `principle
 | `principle:share-what-changes-together` | Share What Changes Together |
 | `principle:least-surprise` | Least Surprise |
 | `principle:disclose-friction-where-it-is-met` | Disclose Friction Where It Is Met |
+| `principle:fail-closed` | Fail Closed |
+| `principle:reject-dont-coerce` | Reject, Don't Coerce |
+| `principle:prefer-releases-proven-by-time` | Prefer Releases Proven by Time |

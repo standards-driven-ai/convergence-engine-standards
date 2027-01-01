@@ -3,7 +3,7 @@ principle_uuid: 8aa48de5-81ac-4da0-a342-8498551f0420
 principle_slug: fail-closed
 title: "Fail Closed"
 record_schema_version: 1
-scope: design-principles
+scope: principles
 standing: active
 ---
 
