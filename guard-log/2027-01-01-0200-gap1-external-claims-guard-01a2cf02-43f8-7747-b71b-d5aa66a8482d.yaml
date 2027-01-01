@@ -1,0 +1,30 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2cf02-43f8-7747-b71b-d5aa66a8482d
+ran_at: 2027-01-01T02:00:47Z
+branch: gap1-external-claims-guard
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - external-claims
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: intake-completeness, class: violation, note: "the description said no questions were asked; it now lists STD13-1 and RUN-1 with the owners checked first"}
+  - {by: external-claims, class: violation, note: "the description stated the kernel's plan for the supplier rule at a moved head; it now cites the kernel Decision added on pull request #17 at head 49472966adebfc10ca7b53890c0670153be20d86, unmerged and unratified"}
+  - {by: external-claims, class: violation, note: "the description called ALW-1 the kernel's rule; it is now the maintainer's ruling, marked TODO(owner: maintainer), with the search that did not find it on pull request #17"}
+  - {by: ruling-conformance, class: escalation, note: "earlier run logs cite commits by shortened hash against guideline:versioning § Names rule 2; committed logs are not edited, so whether to correct them is put to the maintainer; this log writes full hashes"}
