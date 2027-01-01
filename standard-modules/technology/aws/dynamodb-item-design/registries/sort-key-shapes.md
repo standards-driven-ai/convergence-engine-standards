@@ -6,7 +6,7 @@ record_schema_version: 1
 standing: active
 governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
-  - {record_kind: decision, record_uuid: b48d6828-2db4-4a4d-a965-05679d90b916, record_title: "DynamoDB sort-key shapes are a registered set, and writes are race-free by construction"}
+  - {record_kind: decision, record_uuid: b48d6828-2db4-4a4d-a965-05679d90b916, record_title: "DynamoDB item design gives the rules it relied on a home of their own"}
 ---
 
 # Sort-Key Shapes

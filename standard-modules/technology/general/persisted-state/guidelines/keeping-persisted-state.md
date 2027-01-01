@@ -13,7 +13,7 @@ governed_by:
 
 # Keeping Persisted State
 
-How anything persisted is written and read, whatever the store or format: a database record or item, an event payload, a file a tool generates. Read it before designing a stored shape, a payload or a generated format, or changing how one is written or read. A module about one store or transport cites these statements and adds only what its store or transport needs. Why: `decision:2027-01-01-general-rules-of-persisted-state-live-in-their-own-module`.
+How anything persisted is written and read, whatever the store or format: a database record or item, an event payload, a file a tool generates. The schema-version statements bind stored records or items and message payloads. Read it before designing a stored shape, a payload or a generated format, or changing how one is written or read. A module about one store or transport cites these statements and adds only what its store or transport needs. Why: `decision:2027-01-01-general-rules-of-persisted-state-live-in-their-own-module`.
 
 Each statement carries a permanent identifier, written `persisted-state#{words}`, never renamed or reused.
 
@@ -27,5 +27,5 @@ Each statement carries a permanent identifier, written `persisted-state#{words}`
 
 ## Schema Versions
 
-- `persisted-state#schema-version-carried` Every stored record or item and every message payload carries the version of the schema it was written to, in its own content, so a reader can tell which shape it holds. A machine-read file the kernel governs follows the kernel's shape rule instead (`decision:2026-12-08-a-shape-changes-by-new-key-names-and-kernel-migrations`).
+- `persisted-state#schema-version-carried` Every stored record or item and every message payload carries the version of the schema it was written to, in its own content, so a reader can tell which shape it holds. It does not bind a machine-read file the kernel governs, which follows the kernel's shape rule (`decision:2026-12-08-a-shape-changes-by-new-key-names-and-kernel-migrations`).
 - `persisted-state#unknown-schema-version-rejected` A reader that meets a schema version it does not know rejects the record loudly rather than guessing at its shape.

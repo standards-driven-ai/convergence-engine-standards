@@ -105,7 +105,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | Decision | Title |
 | --- | --- |
 | `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns` | DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes |
-| `decision:2027-01-01-dynamodb-sort-key-shapes-are-registered-and-writes-are-race-free` | DynamoDB sort-key shapes are a registered set, and writes are race-free by construction |
+| `decision:2027-01-01-dynamodb-item-design-gives-the-rules-it-relied-on-a-home` | DynamoDB item design gives the rules it relied on a home of their own |
 
 ## In the `technology-facets` Module
 

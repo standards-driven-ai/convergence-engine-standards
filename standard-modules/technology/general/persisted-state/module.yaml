@@ -6,7 +6,7 @@
 module_uuid: 0ade4abc-2784-49ef-872b-fce792460c44
 module_slug: persisted-state
 module_name: "Persisted state"
-module_purpose: "The rules every persisted record, stored item, payload or generated file keeps, on any store: writes that cannot race, absence over sentinels, and a schema version a reader checks."
+module_purpose: "The rules every persisted record, stored item, payload or generated file keeps, on any store: writes that cannot race, absence over sentinels, and, for stored data and messages, a schema version a reader checks."
 standing: active
 classifications:
   domain: [technology]

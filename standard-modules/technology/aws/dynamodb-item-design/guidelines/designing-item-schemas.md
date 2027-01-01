@@ -10,7 +10,7 @@ principles:
   - {record_kind: principle, record_uuid: bddd75fe-4982-4723-9b22-ca1ff81b193a, record_title: "Correct Design Over Shortcuts"}
 governed_by:
   - {record_kind: decision, record_uuid: 978af05f-fe6b-48a8-9548-e61c502207ea, record_title: "DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes"}
-  - {record_kind: decision, record_uuid: b48d6828-2db4-4a4d-a965-05679d90b916, record_title: "DynamoDB sort-key shapes are a registered set, and writes are race-free by construction"}
+  - {record_kind: decision, record_uuid: b48d6828-2db4-4a4d-a965-05679d90b916, record_title: "DynamoDB item design gives the rules it relied on a home of their own"}
 ---
 
 # Designing DynamoDB Item Schemas
@@ -65,7 +65,7 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 
 ## Shaping What an Item Holds
 
-A missing optional part of an entity follows `persisted-state#absence-over-sentinels`: its whole nested record is absent, or a state field says so, never filled with stand-in values. This module adds nothing to that rule, so its own statement for it, with the words absent-substructure, is retired in its favour.
+A missing optional part of an entity follows `persisted-state#absence-over-sentinels`.
 
 - `dynamodb-item-design#conditional-sub-records` Variation in a few fields of one small record is carried by a sub-record present only for its discriminator value, never by one record padded with every variant's fields left null. Variation in the whole shape takes a distinct sort key per shape.
 - `dynamodb-item-design#external-identifiers` An identifier from an outside system sits inside the record that already groups that provider's data. On a schema that concerns one provider only, it is a plain field; on a schema that spans providers, it is a top-level field naming it as the external event's identifier.

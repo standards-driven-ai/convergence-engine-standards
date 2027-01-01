@@ -1,7 +1,7 @@
 ---
 decision_uuid: b48d6828-2db4-4a4d-a965-05679d90b916
-decision_slug: 2027-01-01-dynamodb-sort-key-shapes-are-registered-and-writes-are-race-free
-title: "DynamoDB sort-key shapes are a registered set, and writes are race-free by construction"
+decision_slug: 2027-01-01-dynamodb-item-design-gives-the-rules-it-relied-on-a-home
+title: "DynamoDB item design gives the rules it relied on a home of their own"
 record_schema_version: 1
 scope: dynamodb-item-design
 decided_on: 2027-01-01
@@ -16,7 +16,7 @@ related_records:
 related_paths: [standard-modules/technology/aws/dynamodb-item-design/registries/sort-key-shapes.md, standard-modules/technology/aws/dynamodb-item-design/guidelines/designing-item-schemas.md]
 ---
 
-# DynamoDB sort-key shapes are a registered set, and writes are race-free by construction
+# DynamoDB item design gives the rules it relied on a home of their own
 
 ## Challenge Statement
 
