@@ -10,7 +10,7 @@ decision_form: directive
 principles:
   - {record_kind: principle, record_uuid: 68d9acf4-735f-4f71-8b5b-033a9a4cc50e, record_title: "Disclose Friction Where It Is Met"}
   - {record_kind: principle, record_uuid: 7e5bb47b-7f99-424e-9765-69df96be9a0e, record_title: "Least Surprise"}
-ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2027-01-01, stated_at: "2027-01-01T01:31:53Z"}
 ---
 
 # Friction a default adds is disclosed where it is met, with the change offered
@@ -23,7 +23,7 @@ No principle in this module or in the `design-principles` module says that the p
 
 ## Decision
 
-- **`principle:disclose-friction-where-it-is-met` is added to this module:** when a default adds friction, the person who meets it is told, the first time, that it can be turned off or changed and plainly what the risk of turning it off is, and is offered the change there rather than pointed elsewhere to make it. The principle record holds its statement and reason.
+- **`principle:disclose-friction-where-it-is-met` is added to this module.** The principle record holds its statement and reason.
 - **It holds in every line of work.** It covers a product's users and a group's members working through an engine alike, so it lives in this module (`guideline:principles` § A Principle and Its Home).
 - **The risk is always stated.** Wherever a person is told that a frictional default can be turned off or changed, they are also told plainly what turning it off risks: what the default protects against, and what can go wrong without it. An offer to turn off a protection without its risk is not a disclosure.
 - **It is disclosed once per person and default,** at the first encounter, and not repeated at later encounters or until dismissed. Being told again at every encounter would be friction of its own.
@@ -31,7 +31,7 @@ No principle in this module or in the `design-principles` module says that the p
 
 ## Rationale
 
-A default is chosen for most people, so it is wrong for some. The friction usually exists because the default protects something, so the choice is only informed when the person learns what they would give up along with what they would save. The moment a person feels the cost is the moment they can best judge it, because the reason is in front of them. Offering the change in the same place turns the knowledge into a choice they can act on. Pointing them to a file or a settings page leaves most of them where they were.
+Why the disclosure is made where the friction is met is `principle:disclose-friction-where-it-is-met` § Reason. The risk is always stated because the friction usually exists to protect something, so the choice is only informed when the person learns what they would give up along with what they would save.
 
 The two closed questions of `guideline:principles` § Adding a Principle were asked of every existing principle.
 
@@ -53,7 +53,7 @@ No alternative was weighed: this Decision records a directive.
 ## Consequences
 
 - `principle:disclose-friction-where-it-is-met` joins this module's principles and its README index. It is in force once this Decision is ratified.
-- Standards and tools that add a frictional default carry a notice shown once, at the first encounter, that states the risk of turning the default off and offers the change. Each default that does not yet do so is a gap in that tool or standard. It is recorded and fixed in the repository that owns it (`principle:work-conforms-to-standards`).
+- Standards and tools that add a frictional default carry a notice shown once, at the first encounter, that states the risk of turning the default off and offers the change. Each default that does not yet do so is a gap in that tool or standard (for a tool, `principle:work-conforms-to-standards`). It is recorded and fixed in the repository that owns it (`decision:2026-12-19-tools-conform-to-standards-never-the-reverse` § Decision; the kernel's `guideline:repository-routing` § When Work Needs a Change Elsewhere).
 - No tension record is added.
 
 ## Authors and Contributors

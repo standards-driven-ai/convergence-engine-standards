@@ -11,7 +11,7 @@ standing: active
 
 ## Statement
 
-Work conforms to its standards, never the reverse; what is already done or deployed is evidence of drift, and what a tool does not support yet is a gap in the tool, never authority to change the standard.
+Work conforms to its standards, never the reverse; what is already done or deployed is evidence of drift and what a tool does not support yet is a gap in the tool; neither is authority to change the standard.
 
 ## Reason
 

@@ -9,7 +9,7 @@ concerns: [change-control, standards-packages]
 decision_form: directive
 principles:
   - {record_kind: principle, record_uuid: 7e5bb47b-7f99-424e-9765-69df96be9a0e, record_title: "Least Surprise"}
-ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2026-12-31, stated_at: "2026-12-31T23:11:01Z"}
+ratified: {member_uuid: d34b098e-07cd-4331-9010-6bf509f0f0dc, capability: ratify-decision, ratified_on: 2027-01-01, stated_at: "2027-01-01T01:31:53Z"}
 ---
 
 # Least surprise is a principle that holds in every line of work
@@ -60,7 +60,7 @@ Standards and Decisions that need to forbid either kind of surprise would each r
 
 ## Rationale
 
-People act on what they expect: a control used by habit, an interface called by its name, an approval given to what was shown. When behaviour departs from that, the departure is misused or misread, whether it was designed in or arrived with an unannounced change. Either way the harm is done where it is least visible, and the fault surfaces later, far from its cause. Both halves come from one value, so they are one principle. The established sources above state the first half for interfaces, and the second extends it from how a thing behaves to how it changes. Naming the value once lets every standard and Decision that guards against surprise cite it rather than restate it (`principle:single-home-per-fact`).
+Why people's expectations matter is `principle:least-surprise` § Reason. Both halves come from one value, so they are one principle. The established sources above state the first half for interfaces, and the second extends it from how a thing behaves to how it changes. Naming the value once lets every standard and Decision that guards against surprise cite it rather than restate it (`principle:single-home-per-fact`).
 
 The two closed questions of `guideline:principles` § Adding a Principle were asked of every existing principle.
 
