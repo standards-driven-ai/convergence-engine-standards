@@ -31,7 +31,7 @@ Without a principle to name, each such case is argued afresh, and standards and 
 
 ## Rationale
 
-The value is the predictability `principle:one-meaning-applied-the-same-everywhere` § Reason describes. That is a different value from those the nearest principles hold, so it gets its own record rather than a stretched reading of one of them.
+The value is the predictability `principle:one-meaning-applied-the-same-everywhere` § Reason describes. `principle:follow-the-precedent-or-explain-the-deviation` also serves predictability, but differs in reach and in what it asks of an exception, as its bullet below says; the other principles hold different values. So it gets its own record rather than a stretched reading of one of them.
 
 The first closed question of `guideline:principles` § Adding a Principle, asked against each existing principle (is this the same value in other words?):
 
@@ -44,11 +44,11 @@ The first closed question of `guideline:principles` § Adding a Principle, asked
 
 The same question asked of each principle in the `design-principles` module, which requires this one:
 
-- `principle:one-order-of-validation` and `principle:validate-once-at-the-boundary`: no, though near. They fix one order and one place for validating input, so the same input meets the same verdict; they are instances of this value for validation, not the value itself, which covers any term, field or rule.
-- `principle:reject-dont-coerce`, `principle:fail-closed`, `principle:the-system-resolves-what-it-knows` and `principle:typed-errors-translated-at-the-edge`: no; they value refusing to guess at input, denying when a check cannot decide, taking known values from the system's own records, and one vocabulary of failures, not a meaning kept across uses.
+- `principle:one-order-of-validation`, `principle:validate-once-at-the-boundary` and `principle:typed-errors-translated-at-the-edge`: no, though near. They fix one order and one place for validating input, so the same input meets the same verdict, and one vocabulary of failures, translated once; they are instances of this value for validation and for failures, not the value itself, which covers any term, field or rule.
+- `principle:reject-dont-coerce`, `principle:fail-closed` and `principle:the-system-resolves-what-it-knows`: no; they value refusing to guess at input, denying when a check cannot decide, and taking known values from the system's own records, not a meaning kept across uses.
 - `principle:responsibility-is-the-unit-of-separation`, `principle:single-responsibility-first`, `principle:macro-services-by-default`, `principle:vendor-independence`, `principle:prefer-releases-proven-by-time` and `principle:checks-report-the-full-picture`: no; each values something else (how code is divided, how systems are sized, independence from vendors, when releases are adopted, what checks report).
 
-The second closed question (can following this ever require breaking that?) was asked of every principle in both modules and found no case: naming an exception as its own rule fits `principle:follow-the-precedent-or-explain-the-deviation`, and giving two meanings two names fits `principle:names-self-describe` and `principle:share-what-changes-together`. The `design-principles` principles each fix one meaning or one rule for their own subject, which this principle asks for rather than opposes. So no tension record is drafted.
+The second closed question (can following this ever require breaking that?) was asked of every principle in both modules and found no case: naming an exception as its own rule fits `principle:follow-the-precedent-or-explain-the-deviation`, and giving two meanings two names fits `principle:names-self-describe` and `principle:share-what-changes-together`. Where a `design-principles` principle allows an exception, it names it with its reason, as this principle asks: `principle:fail-closed` and `principle:reject-dont-coerce` require a documented reason, and `principle:prefer-releases-proven-by-time` names its security-patch exception. `principle:macro-services-by-default` leaves its reach to a project's election and to the stacks it fits; this principle asks only that a project's election be recorded as a named choice with its reason, which that principle does not forbid. So no tension record is drafted.
 
 **When to revisit:** if a standard finds it must apply one term or rule differently by context and a named exception cannot carry the difference, or if a later principle comes to state the same value.
 
