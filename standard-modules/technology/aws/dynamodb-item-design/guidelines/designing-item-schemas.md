@@ -65,7 +65,8 @@ Criteria are sorted by the kernel's `registry:trade-off-tiers`: a fixed guarante
 
 ## Shaping What an Item Holds
 
-- `dynamodb-item-design#absent-substructure` When an optional part of an entity is missing, the whole nested record is absent (or a state field says so); its fields are never filled with sentinels such as `0` (`persisted-state#absence-over-sentinels`).
+A missing optional part of an entity follows `persisted-state#absence-over-sentinels`: its whole nested record is absent, or a state field says so, never filled with stand-in values. This module adds nothing to that rule, so its own statement for it, with the words absent-substructure, is retired in its favour.
+
 - `dynamodb-item-design#conditional-sub-records` Variation in a few fields of one small record is carried by a sub-record present only for its discriminator value, never by one record padded with every variant's fields left null. Variation in the whole shape takes a distinct sort key per shape.
 - `dynamodb-item-design#external-identifiers` An identifier from an outside system sits inside the record that already groups that provider's data. On a schema that concerns one provider only, it is a plain field; on a schema that spans providers, it is a top-level field naming it as the external event's identifier.
 - `dynamodb-item-design#named-slots` A small fixed set of slots (the parties to an agreement, the seats at a table) is held as one item with one named record per slot, an absent record meaning the slot is unfilled. Move to one item per relation once there are more than roughly ten to fifteen slots, once a query asks for one slot alone, or once slots' lifecycles part.

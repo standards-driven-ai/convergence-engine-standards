@@ -25,7 +25,7 @@ related_paths: [standard-modules/technology/general/persisted-state/guidelines/k
 ## Decision
 
 - **A new module, `persisted-state`,** in `technology/general/`, holds the rules in `guideline:keeping-persisted-state`: `persisted-state#race-free-writes`, `persisted-state#absence-over-sentinels`, `persisted-state#schema-version-carried` and `persisted-state#unknown-schema-version-rejected`.
-- **The store and event modules cite them.** `dynamodb-item-design` and `events-and-messaging` require `persisted-state`, and their statements cite the general one and keep only what DynamoDB or an event transport adds. Their identifiers are kept.
+- **The store and event modules cite them.** `dynamodb-item-design` and `events-and-messaging` require `persisted-state`, and their statements cite the general one and keep only what DynamoDB or an event transport adds. Their identifiers are kept, except where a store statement would add nothing to the general one: it is retired in the general statement's favour.
 - **A schema version is carried by stored data and messages.** `persisted-state#schema-version-carried` binds a stored record or item and a message payload. A machine-read file the kernel governs follows the kernel's shape rule (`decision:2026-12-08-a-shape-changes-by-new-key-names-and-kernel-migrations`), which leaves a format integer in such files unruled, and this module does not rule it.
 
 ## Rationale
@@ -71,7 +71,7 @@ The rules are facts about persisting anything, not about one store, so they are 
 ## Consequences
 
 - `backlog:persisted-state-rules` is resolved and removed.
-- The race-free-writes and absent-substructure statements of `guideline:designing-item-schemas`, and the identity-in-payload and unknown-schema-version statements of `pattern:event-payload-floor`, cite the general statements.
+- The race-free-writes statement of `guideline:designing-item-schemas`, and the identity-in-payload and unknown-schema-version statements of `pattern:event-payload-floor`, cite the general statements. The guideline's absent-substructure statement added nothing to `persisted-state#absence-over-sentinels` and is retired in its favour (`dynamodb-item-design`'s `retired_statements`).
 - A later module for another store or format requires `persisted-state` and cites it rather than restating the rules.
 - The module and its guideline are `draft` until this Decision is ratified.
 
