@@ -27,5 +27,5 @@ Each statement carries a permanent identifier, written `persisted-state#{words}`
 
 ## Schema Versions
 
-- `persisted-state#schema-version-carried` Every persisted record, payload or generated file carries the version of the schema it was written to, in its own content, so a reader can tell which shape it holds.
+- `persisted-state#schema-version-carried` Every stored record or item and every message payload carries the version of the schema it was written to, in its own content, so a reader can tell which shape it holds. A machine-read file the kernel governs follows the kernel's shape rule instead (`decision:2026-12-08-a-shape-changes-by-new-key-names-and-kernel-migrations`).
 - `persisted-state#unknown-schema-version-rejected` A reader that meets a schema version it does not know rejects the record loudly rather than guessing at its shape.

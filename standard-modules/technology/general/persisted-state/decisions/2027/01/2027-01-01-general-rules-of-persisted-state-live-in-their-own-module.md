@@ -26,10 +26,11 @@ related_paths: [standard-modules/technology/general/persisted-state/guidelines/k
 
 - **A new module, `persisted-state`,** in `technology/general/`, holds the rules in `guideline:keeping-persisted-state`: `persisted-state#race-free-writes`, `persisted-state#absence-over-sentinels`, `persisted-state#schema-version-carried` and `persisted-state#unknown-schema-version-rejected`.
 - **The store and event modules cite them.** `dynamodb-item-design` and `events-and-messaging` require `persisted-state`, and their statements cite the general one and keep only what DynamoDB or an event transport adds. Their identifiers are kept.
+- **A schema version is carried by stored data and messages.** `persisted-state#schema-version-carried` binds a stored record or item and a message payload. A machine-read file the kernel governs follows the kernel's shape rule (`decision:2026-12-08-a-shape-changes-by-new-key-names-and-kernel-migrations`), which leaves a format integer in such files unruled, and this module does not rule it.
 
 ## Rationale
 
-The rules are facts about persisting anything, not about one store, so they are stated once where every store and format can cite them (`principle:single-home-per-fact`). A reader that meets an unknown shape and guesses, or a stand-in value read as real data, loses work without a sign (`principle:fail-loud-never-silent-loss`). They are rules a design follows, with statements a review cites, not values, so they are a guideline's statements rather than principles (`guideline:principles` § A Principle and Its Home: a principle holds no procedure).
+The rules are facts about persisting anything, not about one store, so they are stated once where every store and format can cite them (`principle:single-home-per-fact`). A reader that meets an unknown shape and guesses, or a stand-in value read as real data, loses work without a sign (`principle:fail-loud-never-silent-loss`). They are rules a design follows, with statements a review cites, not values, so they are a guideline's statements rather than principles (`guideline:principles` § A Principle and Its Home: a principle holds no procedure). The kernel owns the shape of the files it governs, so the schema-version rule stops at them rather than ruling what the kernel has left open.
 
 **When to revisit:** if a store or format turns out to need one of these rules broken, which would be a named exception in that store's module; or if a second general module about persisted state is proposed, when the two are weighed together.
 
