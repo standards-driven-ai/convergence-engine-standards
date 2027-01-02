@@ -1,0 +1,28 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2d30e-37ef-702e-b73a-75391ab8a5ed
+ran_at: 2027-01-01T20:53:10Z
+# Limited review of ccd57deaeb7209c799e069242121940127690b6f..6c2fe391ce4288456c2a4d87ab9331393fab6336 only (the LOG-1, D1, schema-version and substructure changes); the pinned kernel tool has no --since-reviewed-head.
+branch: review/post-launch
+mode: agentic
+reviewed_head: ce998a4e3013e82128300887f80f9b67c7bd188f
+lint:
+  findings:
+    MODULE_DEPTH: 11
+guardrails:
+  ran:
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: standards-conformance, class: violation, note: "the DynamoDB directive's title listed both parts of its ruling; retitled (ce998a4e3013e82128300887f80f9b67c7bd188f)"}
+  - {by: reference-integrity, class: violation, note: "the guideline restated the retirement its manifest and Decision hold; cut to the pointer (ce998a4e3013e82128300887f80f9b67c7bd188f)"}
+  - {by: ratification-backing, class: escalation, note: "the persisted-state Decision's retirement sentence read as a standing rule; narrowed to the one statement the ruling retired (ce998a4e3013e82128300887f80f9b67c7bd188f)"}
+  - {by: reference-semantics, class: advisory, note: "the schema-version bullet left out the kernel's interim rule; restated (ce998a4e3013e82128300887f80f9b67c7bd188f)"}
+  - {by: reference-integrity, class: advisory, note: "the module's purpose and the guideline's introduction still bound every generated file to a schema version; narrowed (ce998a4e3013e82128300887f80f9b67c7bd188f)"}

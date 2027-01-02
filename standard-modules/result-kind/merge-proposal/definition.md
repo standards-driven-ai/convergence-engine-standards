@@ -77,9 +77,9 @@ One family: rule-based checks, stated so a program implements them exactly, and 
 
 | Check | Fails when |
 | --- | --- |
-| `MERGE_PROPOSAL_FIELDS` | A field or sub-field marked always present is missing; a field or sub-field the shape does not name appears; a field that holds sub-fields is not a mapping; `checked_against.standards` is not a mapping; `checks` is not a list of at least one entry, or an entry is not a mapping of `check` and `outcome` |
-| `MERGE_PROPOSAL_IMPLEMENTS` | `implements` is not a mapping; it holds neither form, sub-fields of both, or a sub-field of neither; a sub-field of its form is missing; `design_uuid` is not a UUID; `fulfils` is not a list of at least one id; `standard` is not a standard citation in its form (below); `scope` is not one line of text |
-| `MERGE_PROPOSAL_VALUES` | A commit is not a full commit hash; `proposal.id`, a branch, `repository.clone`, `repository.workspace_reference` or a check's name is not text; `proposal.address` is not an `https://` or `http://` address; a standard module's slug is not words joined by hyphens, or its value is neither a version nor a full commit hash; a check's name repeats; an `outcome` is not `passed` or `failed`; `status` is not one of the four |
+| `MERGE_PROPOSAL_FIELDS` | A field or sub-field marked always present is missing; a field or sub-field the shape does not name appears; a field that holds sub-fields is not a mapping; `checked_against.standards` is not a list; `checks` is not a list of at least one entry, or an entry is not a mapping of `check` and `outcome` |
+| `MERGE_PROPOSAL_IMPLEMENTS` | `implements` is not a mapping; it holds neither form, sub-fields of both, or a sub-field of neither; a sub-field of its form is missing; `design_uuid` is not a UUID; `fulfils` is not a list of at least one id; `standard` is not a standard citation in its form (§ Shape); `scope` is not one line of text |
+| `MERGE_PROPOSAL_VALUES` | A commit is not a full commit hash; `proposal.id`, a branch, `repository.clone`, `repository.workspace_reference` or a check's name is not text; `proposal.address` is not an `https://` or `http://` address; an entry of `checked_against.standards` is not a standard citation in its form; a check's name repeats; an `outcome` is not `passed` or `failed`; `status` is not one of the four |
 | `MERGE_PROPOSAL_STATE` | `status` is `merged` and `merge_commit` is missing; `merge_commit` is present and `status` is not `merged` |
 
 Text means a string that is not empty. A check reports nothing about a field that another check has found missing or of the wrong form, so each defect is reported once.
@@ -102,7 +102,7 @@ Whether each listed check was in fact run on `head.commit`; whether the result w
 
 ## Versioning This Definition
 
-This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design carries no stored version: git holds its history, so a result names the design by its UUID alone, and semver is kept for interfaces and packages (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`). No citation in a result names a commit other than the head, base, kernel and merge commits it describes.
+This definition's version is carried only by the module's release tag, `merge-proposal-{MAJOR.MINOR.PATCH}`; no file in the module holds it. A technical design carries no stored version, since git holds a record's history and semver is kept for interfaces and packages (the kernel's `decision:2026-12-03-git-holds-version-history-and-semver-is-for-interfaces-and-packages`); a result names the design by its UUID alone (`decision:2026-12-09-the-merge-proposal-result-is-a-result-kind`). No citation in a result names a commit other than the head, base, kernel and merge commits it describes.
 
 | Change | Before 1.0.0 | From 1.0.0 |
 | --- | --- | --- |

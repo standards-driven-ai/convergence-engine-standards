@@ -1,0 +1,35 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2cf09-6b3b-75a5-ab95-eea6ee6c8c7e
+ran_at: 2027-01-01T02:05:47Z
+branch: review/post-launch
+mode: agentic
+reviewed_head: 7f50de502d0d92b2fec5a13e5357c3ec6154f5e7
+lint:
+  findings:
+    MODULE_DEPTH: 11
+guardrails:
+  ran:
+  - decision-retrospective
+  - explain-back
+  - intake-completeness
+  - privacy-and-forbidden-names
+  - ratification-backing
+  - reference-integrity
+  - reference-semantics
+  - ruling-conformance
+  - standards-conformance
+  - token-efficiency
+  - versioning-semantics
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: intake-completeness, class: violation, note: "the manifest check predated the persisted-state module; re-run with all twelve modules at 7f50de502d0d92b2fec5a13e5357c3ec6154f5e7 and stated in the description"}
+  - {by: intake-completeness, class: advisory, note: "the activation row listed files main's pull request #10 had already changed, and five asks shared one row; both rewritten in the description"}
+  - {by: standards-conformance, class: violation, note: "the directive Decision's title lists every part of its ruling; a retitle edits marked text, so it is put to the maintainer"}
+  - {by: ruling-conformance, class: violation, note: "the directive Decision sits at the root while module records name it in governed_by; split or waive, put to the maintainer"}
+  - {by: ruling-conformance, class: violation, note: "dynamodb-item-design#absent-substructure repeats persisted-state#absence-over-sentinels and adds nothing of its own; put to the maintainer"}
+  - {by: ruling-conformance, class: violation, note: "the seven 2026-12-09 run logs' ran_at are when each log was written, not when its run started; committed logs are not edited, so put to the maintainer"}
+  - {by: ruling-conformance, class: escalation, note: "whether persisted-state#schema-version-carried binds machine-read files the kernel governs"}
+  - {by: ratification-backing, class: escalation, note: "the sealed merge-proposal Decision was reworded for privacy after its mark; whether the mark covers it"}
+  - {by: reference-semantics, class: escalation, note: "the persisted-state Decision says every technology module requires design-principles; lambda-functions does not; the fix edits marked text"}

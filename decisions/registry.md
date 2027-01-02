@@ -26,6 +26,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | `decision:2026-12-08-principles-are-defined-once-and-named-by-what-rests-on-them` | Principles are defined once, in principles modules, and named by every standard and Decision that rests on them |
 | `decision:2026-12-08-aws-is-registered-as-an-ecosystem` | The technology domain's sub-classification is the ecosystem, and AWS is registered as one |
 | `decision:2026-12-09-a-principle-set-aside-is-named-in-the-kernels-principles-set-aside` | A principle set aside is named in the kernel's principles_set_aside |
+| `decision:2026-12-09-a-cross-over-part-is-keyed-to-a-facet-instance` | A cross-over part is keyed to the facet instance under which its rule applies, never to a slot or a particular standard |
 
 ## In the `use-case` Module
 
@@ -95,6 +96,15 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | Decision | Title |
 | --- | --- |
 | `decision:2026-12-08-events-share-a-payload-floor-and-consumers-prove-handling` | Events share a payload floor and named sources, and every consumer proves it handled an event |
+| `decision:2027-01-01-an-event-type-has-one-meaning` | An event type has one meaning |
+
+## In the `persisted-state` Module
+
+`standard-modules/technology/general/persisted-state/decisions/`.
+
+| Decision | Title |
+| --- | --- |
+| `decision:2027-01-01-general-rules-of-persisted-state-live-in-their-own-module` | The general rules of persisted state live in a module of their own, which the store and event modules cite |
 
 ## In the `dynamodb-item-design` Module
 
@@ -103,6 +113,7 @@ This repository's Decisions, in the kernel's Decision format (the kernel's `arti
 | Decision | Title |
 | --- | --- |
 | `decision:2026-12-08-dynamodb-item-schemas-are-designed-from-access-patterns` | DynamoDB item schemas are designed from their access patterns, with keys from one catalogue of shapes |
+| `decision:2027-01-01-dynamodb-item-design-gives-the-rules-it-relied-on-a-home` | DynamoDB item design gives the rules it relied on a home of their own |
 
 ## In the `technology-facets` Module
 

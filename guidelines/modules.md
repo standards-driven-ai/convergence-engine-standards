@@ -2,14 +2,14 @@
 guideline_uuid: 9c24ad21-df35-428f-a69e-fa04376f5440
 guideline_slug: modules
 title: "Modules, Slots and References"
-record_schema_version: 1
+record_schema_version: 2
 standing: active
 principles:
   - {record_kind: principle, record_uuid: 2b2ca66e-657c-465c-a12a-6513860300da, record_title: "Single Home per Fact"}
   - {record_kind: principle, record_uuid: 0a65e499-6850-40c0-8951-9321e22f6d17, record_title: "Share What Changes Together"}
   - {record_kind: principle, record_uuid: f82da0eb-1dca-46b2-a682-ded1e1d2f513, record_title: "Vocabularies Are Closed, Registered Sets"}
   - {record_kind: principle, record_uuid: 3d3c3922-ff86-46f2-a1a5-0d41a2eba505, record_title: "Snapshot at the Boundary"}
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 4b392d66-dfef-4246-8bf0-02d345db0021, record_title: "Official standards shared between engines live in one open-source repository"}
   - {record_kind: decision, record_uuid: bb71f465-c833-4208-9be4-5afe76841309, record_title: "A selectable standard is a module marked by scope; a shared standard holds what every engine must read alike"}
   - {record_kind: decision, record_uuid: 2f995835-9ad9-41a6-8b36-32f860b8ebe5, record_title: "A path is never an identifier, and a module is retired, never deleted"}

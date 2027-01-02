@@ -1,0 +1,15 @@
+# A standard module of the technology domain (the kernel's artifact-types/registry.md § Module Manifest). It holds the
+# general rules of persisted state, which hold on any store and in any persisted format: race-free writes, absence over
+# sentinels, and schema versions. It is tied to no ecosystem, so it sits in technology/general/; the store and event
+# modules cite it and keep only what their store or transport adds. Its version is carried only by the release tag
+# persisted-state-{MAJOR.MINOR.PATCH}.
+module_uuid: 0ade4abc-2784-49ef-872b-fce792460c44
+module_slug: persisted-state
+module_name: "Persisted state"
+module_purpose: "The rules every persisted record, stored item, payload or generated file keeps, on any store: writes that cannot race, absence over sentinels, and, for stored data and messages, a schema version a reader checks."
+standing: active
+classifications:
+  domain: [technology]
+requires:
+  - {module_uuid: 38ef1e46-1eba-4a01-addd-451cb9d9b9b2, module_slug: principles}
+  - {module_uuid: 1693f4c4-fb7b-497c-9911-b42ecf36e73d, module_slug: design-principles}

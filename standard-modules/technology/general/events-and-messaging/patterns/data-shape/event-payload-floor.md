@@ -2,12 +2,13 @@
 pattern_uuid: 0295ac4e-9e9d-48f8-805e-ed0a0cb2b3b7
 pattern_slug: event-payload-floor
 title: "The Event Payload Floor"
-record_schema_version: 1
+record_schema_version: 2
 scope: events-and-messaging
 standing: active
 pattern_type: data-shape
-related_records:
+governed_by:
   - {record_kind: decision, record_uuid: 23b4ec45-7b2b-4958-8958-b2fd018bf5c6, record_title: "Events share a payload floor and named sources, and every consumer proves it handled an event"}
+  - {record_kind: decision, record_uuid: 935cfdb5-f892-495a-b541-d977a67ff740, record_title: "An event type has one meaning"}
 ---
 
 # The Event Payload Floor
@@ -29,11 +30,12 @@ The fields every published event's payload builds on, whatever the event type. T
 | `transaction_uuid` | The transaction record the event correlates to | Recommended, where there is one |
 | the values the event fixes | The facts a consumer needs to act | As the contract declares |
 
-- `events-and-messaging#identity-in-payload` The event's identity and schema version travel in the payload, never only in the transport's envelope: a transport may assign a new envelope identifier each time it delivers or a producer relays, and a consumer must see the same `event_uuid` for the same fact whatever carried it.
-- `events-and-messaging#unknown-schema-version-rejected` A consumer that receives a `schema_version` it does not know rejects the event loudly, to its dead-letter queue, rather than guessing at its shape.
+- `events-and-messaging#identity-in-payload` The event's identity and schema version (`persisted-state#schema-version-carried`) travel in the payload, never only in the transport's envelope: a transport may assign a new envelope identifier each time it delivers or a producer relays, and a consumer must see the same `event_uuid` for the same fact whatever carried it.
+- `events-and-messaging#unknown-schema-version-rejected` A consumer that receives a `schema_version` it does not know rejects the event loudly, to its dead-letter queue, rather than guessing at its shape (`persisted-state#unknown-schema-version-rejected`).
 - `events-and-messaging#recommended-names-exact` Where a recommended field applies, it takes exactly the name above.
 - `events-and-messaging#self-contained` A payload is self-contained: a consumer acts on it without calling the publisher back. Assume several consumers, and never shape a payload around one of them.
 - `events-and-messaging#facts-not-commands` An event states a fact in the past tense, never a command. A command goes to the service that carries it out, never onto the bus.
+- `events-and-messaging#one-type-per-meaning` An event type has one meaning: one kind of fact, never two kinds told apart by a field of its payload, so a consumer subscribes to exactly the facts it acts on.
 
 ## Example
 
