@@ -29,7 +29,7 @@ A designer reading the DynamoDB guideline cannot tell that an item must carry it
 
 ## Context to Resume
 
-- **Found by** the review battery over pull request #8 on 2027-01-01: an advisory from decision-retrospective, which a run log does not keep (a log records catches only). Pull request #8's description lists it under "Awaiting approval".
+- **Found by** the review battery over pull request #8 on 2027-01-01, as an advisory finding, which a run log does not keep: a log records each catch, a finding that led to a change (the kernel's `guideline:review-battery` § Run Log). Pull request #8's description lists it under "Awaiting approval".
 - The general statements are in the persisted-state module's guideline keeping-persisted-state (pull request #8, at 70ceb2585bf155d727ea749322782a8cf2e43c60); the schema-version statement binds stored records or items and message payloads, and a file the kernel governs follows the kernel's shape rule.
 - Options: a `dynamodb-item-design` statement naming the field; an amendment to `dynamodb-item-design#standard-fields` plus a specification parameter; or both.
 
