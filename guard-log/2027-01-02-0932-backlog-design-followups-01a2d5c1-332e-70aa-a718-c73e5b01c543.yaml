@@ -1,0 +1,23 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2d5c1-332e-70aa-a718-c73e5b01c543
+ran_at: 2027-01-02T09:32:26Z
+# Limited review of 0d991deb5f6aed10283df083777ecde142335953..7f5591b36270fc7b0d95d5ab7bd5c4db493bb2d4 only.
+branch: backlog/design-followups
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - external-claims
+  - privacy-and-forbidden-names
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: external-claims, class: violation, note: "an absence claim about AWS's documentation was wider than the pages read; narrowed to the pages cited (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
+  - {by: external-claims, class: violation, note: "AWS citations lacked the title, owner, URL and date-read form; each now takes it (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
+  - {by: external-claims, class: advisory, note: "the premise that NULL is a scalar type was cited to the wrong page; cites the data types page (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
+  - {by: external-claims, class: advisory, note: "an inference about nested-map updates read as AWS's; marked as this repository's reasoning beside the AWS remedy (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
+  - {by: external-claims, class: advisory, note: "a type-table mapping was called a default; the word is dropped (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
+  - {by: external-claims, class: advisory, note: "a pull request #8 sentence was cited without a commit; pinned to its commit (f9793c5ee9d7b617ef16dd317463b17cc8cfd9b2)"}
