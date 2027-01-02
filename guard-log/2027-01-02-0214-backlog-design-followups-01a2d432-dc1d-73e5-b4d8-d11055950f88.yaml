@@ -1,0 +1,21 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2d432-dc1d-73e5-b4d8-d11055950f88
+ran_at: 2027-01-02T02:14:57Z
+branch: backlog/design-followups
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - external-claims
+  - privacy-and-forbidden-names
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: external-claims, class: violation, note: "the macro-services item reported a maintainer statement uncited; dated and marked TODO(owner: maintainer) (0a4bdc09364bd7c2c3219fb86b49955e6e985336)"}
+  - {by: external-claims, class: violation, note: "the absence claim was wider than its search; all ten engine repositories and the kernel searched and named (0a4bdc09364bd7c2c3219fb86b49955e6e985336)"}
+  - {by: external-claims, class: violation, note: "the event-floor item predicted what the context tool will read; dropped (0a4bdc09364bd7c2c3219fb86b49955e6e985336)"}
+  - {by: external-claims, class: violation, note: "the description stated the pinned kernel tool's behaviour uncited; cites the kernel commit and find_record"}
+  - {by: external-claims, class: advisory, note: "the schema-version item cited a run log for an advisory it does not keep; cites pull request #8's description (0a4bdc09364bd7c2c3219fb86b49955e6e985336)"}

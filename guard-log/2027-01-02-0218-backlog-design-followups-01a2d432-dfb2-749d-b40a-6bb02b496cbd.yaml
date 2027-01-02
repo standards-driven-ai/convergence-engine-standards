@@ -1,0 +1,18 @@
+# A review-battery run (guideline:review-battery § Run Log). Written by `engine-review new-run-log`; add each catch
+# (a finding that led to a change) before committing, then never edit it.
+run_log_uuid: 01a2d432-dfb2-749d-b40a-6bb02b496cbd
+ran_at: 2027-01-02T02:18:31Z
+# Limited re-check of a29ed19c1bd033461b1bc6360244d32f841bbe8b..0a4bdc09364bd7c2c3219fb86b49955e6e985336 only.
+branch: backlog/design-followups
+mode: agentic
+lint:
+  findings:
+    MODULE_DEPTH: 10
+guardrails:
+  ran:
+  - external-claims
+  not_applicable:
+  - hidden-choice
+catches:
+  - {by: external-claims, class: violation, note: "the rule that a run log keeps catches only was stated uncited; cites guideline:review-battery § Run Log (c963daeaa9c37e895a2a9043a5dbb74c5f542d87)"}
+  - {by: external-claims, class: advisory, note: "the advisory was attributed to a guardrail no record names; attribution dropped (c963daeaa9c37e895a2a9043a5dbb74c5f542d87)"}
