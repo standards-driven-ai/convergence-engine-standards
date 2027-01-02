@@ -23,7 +23,7 @@ At each place `pattern:event-payload-floor` cites a `persisted-state` statement 
 
 ## Why It Matters
 
-A reader of the floor should be able to apply each rule to a payload from the floor's own words, and know why the floor depends on the general rule, without reading the general guideline in full. How a standard marks that it depends on another module's statement is not yet ruled, and the wording should follow that ruling.
+A reader of the floor should be able to apply each rule to a payload from the floor's own words, and know why the floor depends on the general rule, without reading the general guideline in full. How a standard marks that it depends on another module's statement is for the maintainer to rule (`TODO(owner: maintainer)`, put to the maintainer on 2027-01-02), and the wording should follow that ruling.
 
 **Known gap meanwhile:** the floor cites the general statements without saying how they apply to a payload.
 
@@ -31,7 +31,7 @@ A reader of the floor should be able to apply each rule to a payload from the fl
 
 - **Found during** the how-and-why pass over the DynamoDB guideline on pull request #8, 2027-01-02, which drafted that treatment for its two citations and left the event floor's citations untouched.
 - The citations were added on pull request #8 (at 70ceb2585bf155d727ea749322782a8cf2e43c60), when the persisted-state module took the general rules.
-- Waiting on: the maintainer's ruling on how a dependence on another module's statement is marked, which the context tool will read.
+- Waiting on: the maintainer's ruling on how a dependence on another module's statement is marked.
 
 ## Intended Shape
 
